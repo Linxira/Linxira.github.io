@@ -1,897 +1,233 @@
 ---
-import DataStamp from "../../components/DataStamp.astro";
 import Navbar from "../../components/Navbar.astro";
-import "../../styles/linxira-theme.css";
-import "../../styles/linxira-fonts.css";
-import "../../styles/linxira-components.css";
-import "../../styles/signal-room.css";
+import SiteShared from "../../components/SiteShared.astro";
+import HeroFx from "../../components/HeroFx.astro";
+import DataStamp from "../../components/DataStamp.astro";
 import { getAllPosts } from "../../data/allPosts";
 import { releases } from "../../data/releases";
 import { ecosystem } from "../../data/ecosystem";
 import { bioSdk } from "../../data/bio-sdk";
-import HeroFx from "../../components/HeroFx.astro";
+
 const pageDescription = `Linxira OS — Agent 原生的 Arch Linux 桌面：KDE Plasma、${ecosystem.catalogTotal} 条软件目录（${ecosystem.catalogReviewed} 条已审核）、签名仓库 [linxira]、双内核兜底，以及为 Agent 工作流准备的终端与工具链。最新镜像 ${releases.iso.label}（${releases.iso.sizeHuman}）。`;
-const blogPosts = await getAllPosts();
+const blogPosts = (await getAllPosts()).slice(0, 3);
+
+const commands = [
+  ["sudo pacman -Syu", "滚动更新系统与安全补丁"],
+  ["linxira-config status", "查看当前系统与配置状态"],
+  ["linxira-config headless on now", "切换到无头模式，释放桌面资源"],
+  ["linxira-config ssh on", "按需开启 SSH 远程访问"],
+  ["linxira-config timeshift status", "查看快照与回滚状态"],
+];
+
+const features = [
+  {
+    num: "01",
+    title: "原生 Arch + KDE Plasma",
+    desc: "KDE Plasma 直接基于 Arch 官方仓库构建，软件保持最新；双内核（linux + linux-lts）为滚动更新提供兜底。中文安装自动配置 Fcitx5/Rime，游戏基础组件开箱即用。",
+  },
+  {
+    num: "02",
+    title: "Agent 原生工作流",
+    desc: "Agent 通过终端、文件与审核软件目录参与工作，而不是被关在聊天框里；一条命令切换到无头模式释放桌面资源，能做什么、给多少权限由你决定。",
+  },
+  {
+    num: "03",
+    title: "签名仓库与可回滚更新",
+    desc: "自研包通过签名仓库 [linxira] 发布并由 pacman 跟踪；Timeshift 快照、grub-btrfs 回滚与双内核共同兜底，滚动更新也有恢复路径。",
+  },
+  {
+    num: "04",
+    title: "审核软件目录",
+    desc: `内置 ${ecosystem.catalogTotal} 条软件目录（${ecosystem.catalogReviewed} 条已审核），覆盖办公、开发、容器、科研与 AI 工作流；以官方仓库与审核目录为准，不鼓励盲目启用野生 AUR。`,
+  },
+];
 ---
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script is:inline>
-    // 首帧前按用户上次选择设置主题（与 SiteShared 同一套键）。
-    // 之前首页没有这段，导致在首页切主题后一刷新又回深色。
-    (function () {
-      document.documentElement.classList.add('js');
-      var saved = null;
-      try { saved = localStorage.getItem('linxira-theme'); } catch (e) {}
-      document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
-    })();
-  </script>
-  <title>Linxira OS — Agent 原生的 Arch Linux 桌面</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <meta name="description" content={pageDescription}>
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Linxira OS">
-  <meta property="og:title" content="Linxira OS — Agent 原生的 Arch Linux 桌面" />
-  <meta property="og:description" content={pageDescription}>
-  <meta property="og:locale" content="zh_CN">
-  <link rel="canonical" href={`https://linxira.github.io/zh/`}>
-  <meta name="theme-color" content="#0E1417" media="(prefers-color-scheme: dark)">
-  <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <style is:global>
-    /* 低特异性复位：避免页面 scoped 的 [data-astro-cid] 规则覆盖 .lx-* 组件的 padding
-       （例如 .lx-notice 的左竖条压到正文）。 */
-    *, *::before, *::after { box-sizing: border-box; }
-    * { margin: 0; padding: 0; }
-  </style>
-  <style>
-    /* ==========================================================================
-       Linxira 官网首页 — 科技感 + 苹果液态玻璃
-       配色沿用品牌色系（teal var(--t-brand) / coral var(--t-signal) / 深底 var(--t-bg-deep)）保持不变。
-       新增：粒子网络背景、产品平级双卡、滚动揭示、统计数字动画、液态玻璃卡片。
-       ========================================================================== */
-    :root {
-      --bg: var(--t-bg); --bg-deep: var(--t-bg-deep); --bg-alt: var(--t-surface);
-      --ink: var(--t-text); --ink-strong: var(--t-text);
-      --muted: var(--t-text-muted); --faint: var(--t-text-muted); --soft: var(--t-text-secondary);
-      --line: var(--t-border-subtle);
-      --teal: var(--t-brand); --coral: var(--t-signal);
-      --grid-line: color-mix(in oklab, var(--t-brand) 4%, transparent);
-      --glass-a: rgba(255,255,255,0.06); --glass-b: rgba(255,255,255,0.02); --glass-c: rgba(14,20,23,0.12);
-      --glass-border: rgba(255,255,255,0.08);
-      --glass-hi: rgba(255,255,255,0.18); --glass-hi2: rgba(255,255,255,0.06);
-      --glass-sheen: rgba(255,255,255,0.10); --glass-glow: rgba(255,255,255,0.07);
-      --glow-teal: color-mix(in oklab, var(--t-brand) 12%, transparent); --glow-coral: color-mix(in oklab, var(--t-signal) 10%, transparent);
-      --term-bg: rgba(2,6,10,0.55); --term-bar: rgba(0,0,0,0.35);
-    }
-    body { font-family: var(--t-font-sans); background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
-
-    /* ==========================================================================
-       液态玻璃（Apple Liquid Glass）基元 —— 区别于毛玻璃：
-       高度透明，背景动效从中透出；顶部/左侧高光描边 + 对角光泽 + 内部辉光。
-       ========================================================================== */
-    /* 卡片改成实心面 + 1px 描边：不再用 backdrop-filter 液态玻璃。
-       backdrop-filter: blur()/saturate() 在 1080p 下会让卡片内文字发虚，
-       而且性能开销大；实心面在深浅两套主题下都更清晰。 */
-    .glass {
-      position: relative;
-      background: var(--t-surface);
-      border: 1px solid var(--t-border-subtle);
-      box-shadow: 0 0 0 1px var(--t-border-subtle), 0 18px 40px -34px rgba(0,0,0,.35);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-    .glass::before { display: none; }
-
-    /* ---------- 滚动揭示动画 ---------- */
-    /* 滚动揭示已移除：内容一律直接可见。
-       原因：依赖 IntersectionObserver + opacity 过渡时，一旦脚本被拦、
-       过渡不触发或合成层没刷新，整块内容就是"看得见轮廓、读不清字"。
-       版面清晰优先于入场动画。 */
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .reveal.in { opacity: 1; transform: none; }
-    .reveal-d1 { transition-delay: 0.08s; }
-    .reveal-d2 { transition-delay: 0.16s; }
-    .reveal-d3 { transition-delay: 0.24s; }
-    .reveal-d4 { transition-delay: 0.32s; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-
-    /* ---------- Hero ---------- */
-    @property --border-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-    @keyframes rotating-border { from { --border-angle: 0deg; } to { --border-angle: 360deg; } }
-    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8rem 2rem 5rem; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; top: -40%; left: -20%; width: 80vw; height: 80vw; background: radial-gradient(circle, var(--glow-teal) 0%, transparent 70%); animation: drift 20s ease-in-out infinite alternate; pointer-events: none; }
-    .hero::after { content: ''; position: absolute; bottom: -30%; right: -15%; width: 70vw; height: 70vw; background: radial-gradient(circle, var(--glow-coral) 0%, transparent 70%); animation: drift 25s ease-in-out infinite alternate-reverse; pointer-events: none; }
-    @keyframes drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px,-30px) scale(1.05); } }
-    .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 60px 60px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent), linear-gradient(180deg, transparent 0, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent), linear-gradient(180deg, transparent 0, #000 15%, #000 85%, transparent); -webkit-mask-composite: source-in, xor; mask-composite: intersect; pointer-events: none; }
-    /* 粒子网络画布 */
-    #particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.7; pointer-events: none; }
-    .prism-deco { position: absolute; width: 0; height: 0; border-left: 80px solid transparent; border-right: 80px solid transparent; border-bottom: 140px solid var(--grid-line); top: 15%; left: 8%; transform: rotate(15deg); pointer-events: none; }
-    .prism-deco-2 { position: absolute; width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 100px solid var(--grid-line); bottom: 20%; right: 10%; transform: rotate(-20deg); pointer-events: none; }
-    .beam { position: absolute; height: 2px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--t-brand) 15%, transparent), color-mix(in oklab, var(--t-signal) 15%, transparent), transparent); pointer-events: none; }
-    .beam-1 { top: 30%; left: 0; width: 100%; transform: rotate(-5deg); }
-    .beam-2 { top: 60%; left: 0; width: 100%; transform: rotate(3deg); }
-    .beam-3 { top: 45%; left: 0; width: 100%; transform: rotate(-2deg); opacity: 0.5; }
-
-    .hero-content { position: relative; z-index: 1; max-width: 1000px; }
-    .hero-logo { width: 130px; height: 130px; margin-bottom: 1.8rem; filter: drop-shadow(0 0 40px color-mix(in oklab, var(--t-brand) 35%, transparent)); animation: floaty 6s ease-in-out infinite; }
-    /* 浅色主题用官方深墨版 mark（同一图形的两版资产），不重绘 */
-    .hero-logo.logo-light { display: none; }
-    html[data-theme="light"] .hero-logo.logo-dark { display: none; }
-    html[data-theme="light"] .hero-logo.logo-light { display: block; }
-    @keyframes floaty { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-8px);} }
-    .hero h1 { font-size: 3.5rem; font-weight: 700; background: linear-gradient(135deg, var(--teal), var(--ink), var(--coral)); background-size: 200% 200%; animation: gradient-shift 6s ease infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem; }
-    @keyframes gradient-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    .tagline { font-size: 1.3rem; color: var(--muted); margin-bottom: 0.3rem; }
-    .tagline .caret-ty { display: inline-block; width: 2px; height: 1.3em; margin-left: 2px; vertical-align: text-bottom; background: var(--t-brand); animation: blink-ty 1s step-end infinite; }
-    @keyframes blink-ty { 0%,49%{opacity:1} 50%,100%{opacity:0} }
-    .en-tagline { font-size: 1rem; color: var(--faint); margin-bottom: 2rem; letter-spacing: 3px; text-transform: uppercase; }
-    .hero-desc { max-width: 760px; margin: 0 auto 2.5rem; color: var(--soft); font-size: 1.02rem; }
-    .hero-desc strong { color: var(--t-brand); }
-    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.8rem; }
-    .home-callout { max-width: 1000px; margin: 0 auto; padding: 2rem 2rem 0; }
-    .home-callout a { color: var(--t-brand); }
-    .cta { display: inline-flex; align-items: center; justify-content: center; position: relative; height: 42px; padding: 0 24px; background: var(--t-brand); color: var(--t-brand-ink); font-weight: 560; font-size: .94rem; border-radius: 999px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; box-shadow: 0 4px 20px -12px var(--t-brand); }
-    .cta:hover { background: var(--t-brand-hover); }
-    /* 旋转渐变描边（hover 亮起 · DeepSeek 同款：conic-gradient + mask exclude） */
-    .cta::before {
-      content: ''; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
-      background: conic-gradient(from var(--border-angle, 0deg), color-mix(in oklab, var(--t-brand) 20%, transparent) 0%, color-mix(in oklab, var(--t-brand) 75%, transparent) 25%, color-mix(in oklab, var(--t-signal) 20%, transparent) 50%, color-mix(in oklab, var(--t-brand) 75%, transparent) 75%, color-mix(in oklab, var(--t-brand) 20%, transparent) 100%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0; transition: opacity .3s ease;
-      animation: rotating-border 6s linear infinite;
-    }
-    .cta:hover::before { opacity: 1; }
-    .cta:hover { transform: translateY(-2px); box-shadow: 0 6px 30px color-mix(in oklab, var(--t-brand) 40%, transparent); text-decoration: none; }
-    .cta-ghost { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 20px; color: var(--t-text); border: 1px solid var(--t-border-strong); border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .92rem; transition: all 0.2s; }
-    .cta-ghost:hover { border-color: var(--t-signal); color: var(--t-text); text-decoration: none; }
-
-    /* ---------- 终端演示（一行命令，掌控一切） ---------- */
-    .terminal-section { position: relative; overflow: hidden; }
-    .terminal-section::before { content: ''; position: absolute; top: 50%; left: 50%; width: 90vw; height: 90vw; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(46,96,159,0.12) 0%, transparent 60%); pointer-events: none; }
-    .terminal { max-width: 740px; margin: 0 auto; border-radius: 14px; overflow: hidden; text-align: left; }
-    .term-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.7rem 1rem; background: var(--term-bar); border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .term-dot { width: 11px; height: 11px; border-radius: 50%; }
-    .term-dot.red { background: var(--t-danger); } .term-dot.yellow { background: var(--t-warning); } .term-dot.green { background: var(--t-success); }
-    .term-title { margin-left: 0.5rem; font-size: 0.8rem; color: var(--t-text-muted); font-family: var(--t-font-mono); }
-    .term-body { padding: 1.1rem 1.2rem; min-height: 250px; font-family: var(--t-font-mono); font-size: 0.92rem; overflow-y: auto; background: var(--term-bg); }
-    .term-line { color: var(--t-text-secondary); margin-bottom: 0.35rem; white-space: pre-wrap; }
-    .term-prompt { color: var(--t-brand); font-weight: 700; }
-    .term-out { color: var(--t-text-muted); margin-bottom: 0.95rem; }
-    .term-typing::after { content: '▍'; color: var(--t-brand); animation: blink-ty 1s step-end infinite; }
-
-    /* ---------- 产品平级双卡（Zeta + Bio SDK） ---------- */
-    .product-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; max-width: 860px; margin: 0 auto 2.6rem; text-align: left; perspective: 1200px; }
-    .pcard { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.6rem 1.7rem; border-radius: 20px; text-decoration: none; overflow: hidden; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; transform-style: preserve-3d; will-change: transform; }
-    .pcard::after { content: ''; position: absolute; inset: 0; border-radius: 20px; background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%), color-mix(in oklab, var(--t-brand) 12%, transparent), transparent 45%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-    .pcard.zeta::after { background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%), color-mix(in oklab, var(--t-signal) 14%, transparent), transparent 45%); }
-    .pcard:hover { border-color: rgba(255,255,255,0.18); box-shadow: 0 22px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12); }
-    .pcard:hover::after { opacity: 1; }
-    .pcard .pmark { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border-radius: 10px; font-weight: 800; font-size: 1.1rem; }
-    .pcard.zeta .pmark { color: var(--t-signal); background: color-mix(in oklab, var(--t-signal) 12%, transparent); }
-    .pcard.sdk .pmark { color: var(--t-brand); background: color-mix(in oklab, var(--t-brand) 14%, transparent); }
-    .pcard h3 { color: var(--ink-strong); font-size: 1.18rem; font-weight: 600; }
-    .pcard p { color: var(--muted); font-size: 0.88rem; line-height: 1.55; flex: 1; }
-    .pcard .pgo { font-size: 0.85rem; font-weight: 600; }
-    .pcard.zeta .pgo { color: var(--t-signal); }
-    .pcard.sdk .pgo { color: var(--t-brand); }
-
-    .badges { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-    .badge { font-size: 0.8rem; background: color-mix(in oklab, var(--t-brand) 12%, transparent); color: var(--t-brand); padding: 0.35rem 1rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--t-brand) 25%, transparent); }
-    .badge-coral { background: color-mix(in oklab, var(--t-signal) 12%, transparent); color: var(--t-signal); border-color: color-mix(in oklab, var(--t-signal) 25%, transparent); }
-
-    /* ---------- Hero 主打卡（开始使用下方 · 单张 Zeta） ---------- */
-        .product-feature { max-width: 560px; margin: 0 auto 2.6rem; text-align: left; perspective: 1200px; }
-
-    /* ---------- Linxira WSL 专区 ---------- */
-    .wsl-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.4rem; align-items: stretch; }
-    .wsl-text, .wsl-cmd { padding: 1.8rem 2rem; border-radius: 20px; }
-    .wsl-text p { color: var(--soft); line-height: 1.75; }
-    .wsl-text ul { margin: 1rem 0 1.4rem; padding-left: 1.1rem; }
-    .wsl-text li { color: var(--soft); margin-bottom: 0.5rem; line-height: 1.6; }
-    .wsl-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
-    .wsl-cmd-title { font-weight: 700; margin-bottom: 0.8rem; color: var(--ink); }
-    .wsl-cmd pre { background: rgba(2,6,12,0.65); border: 1px solid var(--t-border-subtle); border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; }
-    .wsl-cmd pre code { background: none; color: var(--t-brand-soft); font-size: 0.86rem; }
-    .wsl-note { margin-top: 0.8rem; font-size: 0.82rem; color: var(--t-text-muted); line-height: 1.7; }
-    .wsl-note code { color: var(--t-text-secondary); }
-    @media (max-width: 900px) { .wsl-grid { grid-template-columns: 1fr; } }
-
-
-    /* ---------- 自研产品大区（Zeta + Bio SDK 大展示卡 · 沉浸科技感） ---------- */
-    .section-products { position: relative; overflow: hidden; }
-    .section-products::before {
-      content: ''; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 56px 56px;
-      -webkit-mask-image: radial-gradient(80% 85% at 50% 40%, #000, transparent);
-      mask-image: radial-gradient(80% 85% at 50% 40%, #000, transparent);
-      pointer-events: none;
-    }
-    .scanline { position: absolute; left: 0; right: 0; height: 240px; top: -240px; pointer-events: none;
-      background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--t-brand) 7%, transparent), transparent);
-      animation: scan 8s linear infinite; mix-blend-mode: screen; }
-    @keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(calc(100vh + 240px)); } }
-    .product-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; perspective: 1400px; }
-    .show-card { position: relative; display: flex; flex-direction: column; gap: 1rem; padding: 2rem 2.1rem; border-radius: 26px; text-decoration: none; transform-style: preserve-3d; will-change: transform; overflow: hidden; }
-    .show-top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.2rem; }
-    .show-mark { display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; height: 3.2rem; border-radius: 14px; font-weight: 800; font-size: 1.3rem; }
-    .show-tag { font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); border: 1px solid rgba(255,255,255,0.14); padding: 0.28rem 0.85rem; border-radius: 999px; }
-    .show-card.zeta .show-mark { color: var(--t-signal); background: color-mix(in oklab, var(--t-signal) 12%, transparent); overflow: hidden; }
-    .show-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .show-card.sdk .show-mark { color: var(--t-brand); background: transparent; }
-    .show-card h3 { font-size: 1.9rem; font-weight: 700; color: var(--ink-strong); }
-    .show-sub { font-size: 0.86rem; color: var(--faint); letter-spacing: 1px; text-transform: uppercase; }
-    .show-card .show-desc { color: var(--muted); font-size: 0.97rem; line-height: 1.6; flex: 1; }
-    .show-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .show-chips span { font-size: 0.78rem; color: var(--soft); background: color-mix(in oklab, var(--t-brand) 10%, transparent); border: 1px solid color-mix(in oklab, var(--t-brand) 22%, transparent); padding: 0.3rem 0.85rem; border-radius: 999px; }
-    .show-card.zeta .show-chips span { background: color-mix(in oklab, var(--t-signal) 10%, transparent); border-color: color-mix(in oklab, var(--t-signal) 24%, transparent); }
-    .show-stats { display: flex; gap: 1.6rem; margin-top: 0.2rem; }
-    .show-stats .num { font-size: 1.5rem; font-weight: 700; color: var(--ink-strong); }
-    .show-stats .lbl { font-size: 0.76rem; color: var(--faint); }
-    .show-cta { font-weight: 600; font-size: 0.95rem; margin-top: 0.4rem; }
-    .show-card.zeta .show-cta { color: var(--t-signal); }
-    .show-card.sdk .show-cta { color: var(--t-brand); }
-    .show-card.linxira { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 260px); align-items: center; gap: clamp(1.2rem, 3vw, 2.5rem); }
-    .show-linxira-copy { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
-    .show-card.linxira .show-mark { color: var(--t-brand); background: transparent; overflow: hidden; }
-    .show-card.linxira .show-chips span { background: color-mix(in oklab, var(--t-brand) 10%, transparent); border-color: color-mix(in oklab, var(--t-brand) 22%, transparent); }
-    .show-card.linxira .show-cta { color: var(--t-brand); }
-    .show-card.linxira::after { background: radial-gradient(620px circle at var(--mx,50%), color-mix(in oklab, var(--t-brand) 14%, transparent), transparent 45%); }
-    .show-linxira-art { display: flex; align-items: center; justify-content: center; height: 100%; max-height: 380px; min-height: 280px; overflow: hidden; border-radius: 18px; border: 1px solid var(--sr-line); background: #f4f7f6; }
-    .show-linxira-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-    .show-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(620px circle at var(--mx,50%) var(--my,50%), color-mix(in oklab, var(--t-brand) 12%, transparent), transparent 45%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-    .show-card.zeta::after { background: radial-gradient(620px circle at var(--mx,50%) var(--my,50%), color-mix(in oklab, var(--t-signal) 14%, transparent), transparent 45%); }
-    .show-card:hover::after { opacity: 1; }
-    .show-card:hover { border-color: rgba(255,255,255,0.24); }
-
-    /* ---------- 区块 ---------- */
-    .section-block { padding: 5rem 0; }
-    .section-block-alt { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%); }
-    .section-block-alt2 { background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%); }
-    .section { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-    .section-header { text-align: center; margin-bottom: 3rem; }
-    .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--t-brand), var(--t-signal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .section-subtitle { color: var(--faint); font-size: 1rem; }
-    .section-divider { width: 60px; height: 3px; margin: 1rem auto 0; background: linear-gradient(90deg, var(--t-brand), var(--t-signal)); border-radius: 2px; }
-
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
-    .feature { padding: 1.4rem 1.5rem; border-radius: 18px; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
-    .feature:hover { transform: translateY(-4px); border-color: color-mix(in oklab, var(--t-brand) 40%, transparent); }
-    .feature .feature-icon { font-size: 1.6rem; margin-bottom: 0.7rem; display: block; }
-    .feature h3 { color: var(--t-brand); margin-bottom: 0.5rem; font-size: 1.08rem; }
-    .feature p { color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
-
-    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
-    .about-text h3 { color: var(--ink-strong); font-size: 1.4rem; margin-bottom: 1rem; }
-    .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
-    .about-text strong { color: var(--t-brand); }
-    .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .stat-num { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, var(--t-brand), var(--t-signal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .stat-label { color: var(--t-text-secondary); font-size: 0.875rem; margin-top: 0.35rem; }
-    .stat-card { padding: 1.2rem 0.8rem; border-radius: 16px; text-align: center; }
-
-    .release-card { padding: 2.5rem 2rem; border-radius: 20px; text-align: center; }
-    .blog-card { display: block; padding: 1.5rem; border-radius: 16px; text-decoration: none; transition: transform 0.3s, border-color 0.3s; }
-
-    .ecosystem-link { display: block; text-align: center; padding: 2.4rem 2rem; border-radius: 20px; text-decoration: none; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
-    .ecosystem-link:hover { transform: translateY(-4px); border-color: color-mix(in oklab, var(--t-brand) 50%, transparent); }
-    .ecosystem-link h3 { color: var(--t-brand); font-size: 1.3rem; margin-bottom: 0.6rem; }
-    .ecosystem-link p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.8rem; }
-    .ecosystem-tags { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-    .eco-tag { font-size: 0.78rem; background: color-mix(in oklab, var(--t-brand) 10%, transparent); color: var(--t-brand); border: 1px solid color-mix(in oklab, var(--t-brand) 20%, transparent); padding: 0.25rem 0.8rem; border-radius: 999px; }
-
-    .blog-section { background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%); padding: 5rem 0; }
-    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-    .blog-card:hover { transform: translateY(-4px); border-color: color-mix(in oklab, var(--t-brand) 40%, transparent); }
-    .blog-date { font-size: 0.8rem; color: var(--faint); margin-bottom: 0.5rem; }
-    .blog-title { font-size: 1.2rem; font-weight: 600; color: var(--ink-strong); margin-bottom: 0.5rem; }
-    .blog-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
-    .blog-tag { display: inline-block; font-size: 0.7rem; background: color-mix(in oklab, var(--t-brand) 15%, transparent); color: var(--t-brand); padding: 0.2rem 0.6rem; border-radius: 4px; margin-top: 0.75rem; }
-    .blog-tag.tech { background: rgba(139,92,246,0.15); color: var(--t-signal); }
-
-    .release-section { padding: 4rem 0; }
-    .release-card h3 { color: var(--ink-strong); font-size: 1.4rem; margin-bottom: 0.8rem; }
-    .release-card p { color: var(--muted); margin-bottom: 1.2rem; font-size: 0.95rem; }
-    .release-status-line { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.2rem; }
-    .release-item { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
-
-    .site-footer { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; padding: 3rem 2rem 2.7rem; border-top: 1px solid var(--sr-line); background: var(--t-bg-deep); color: var(--t-text-muted); font-size: 0.8rem; line-height: 1.8; text-align: center; }
-    .site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.35rem; margin-bottom: 0.35rem; font-family: var(--t-font-mono); font-size: 0.72rem; letter-spacing: 0.04em; }
-    .site-footer__links a { color: var(--t-brand); text-decoration: none; }
-    .site-footer__links a:hover { color: var(--t-brand-hover); text-decoration: underline; text-underline-offset: 3px; }
-    .site-footer__legal { margin: 0; max-width: 78ch; text-wrap: pretty; }
-
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
-      .about-grid { grid-template-columns: 1fr; }
-      .about-stats { grid-template-columns: repeat(3, 1fr); }
-      .blog-grid { grid-template-columns: 1fr; }
-      .features { grid-template-columns: 1fr; }
-      .product-duo { grid-template-columns: 1fr; }
-      .product-showcase { grid-template-columns: 1fr; }
-      .show-card.linxira { grid-template-columns: 1fr; }
-      .show-linxira-art { max-width: 240px; width: 100%; min-height: 0; max-height: none; margin: 0 auto; }
-      .show-linxira-art img { width: 100%; height: auto; }
-    }
-
-    /* ---------- 数据状态条（水平滚动 · hover 暂停） ---------- */
-    .ticker-wrap { overflow: hidden; border-top: 1px solid var(--t-border-subtle); border-bottom: 1px solid var(--t-border-subtle); background: var(--t-bg-deep); }
-    .ticker { display: flex; width: max-content; animation: ticker-scroll 44s linear infinite; }
-    .ticker-wrap:hover .ticker { animation-play-state: paused; }
-    .ticker-item { display: flex; align-items: center; gap: 0.55rem; padding: 0.72rem 2rem; white-space: nowrap; font-family: var(--t-font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--t-text-secondary); }
-    .ticker-item b { color: var(--t-text); font-weight: 600; }
-    .ticker-item .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-brand); box-shadow: none; flex: none; }
-    @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-wrap { overflow-x: auto; }
-      .ticker { animation: none; }
-    }
-
-    /* ---------- 实机亮点轮播（模拟界面 · 自动播放） ---------- */
-    .slideshow { position: relative; max-width: 900px; margin: 0 auto; border-radius: 22px; user-select: none; }
-    .slide { position: absolute; inset: 0; opacity: 0; transform: scale(0.982); transition: opacity 0.9s ease, transform 0.9s ease; pointer-events: none; }
-    .slide.active { position: relative; opacity: 1; transform: none; pointer-events: auto; }
-    .slide-frame { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,0.5); border: 1px solid var(--glass-border); }
-    .slide-frame svg { display: block; width: 100%; height: auto; }
-    .slide-caption { position: absolute; left: 1.5rem; bottom: 1.3rem; z-index: 2; display: flex; flex-direction: column; gap: 0.15rem; }
-    .slide-caption .c-t { font-size: 1.2rem; font-weight: 700; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.65); }
-    .slide-caption .c-s { font-size: 0.85rem; color: rgba(255,255,255,0.88); text-shadow: 0 1px 8px rgba(0,0,0,0.65); }
-    .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(10,15,26,0.55); color: var(--ink-strong); cursor: pointer; font-size: 1.05rem; line-height: 1; transition: all 0.2s; }
-    .nav-btn:hover { border-color: var(--t-brand); color: var(--t-brand); background: rgba(10,15,26,0.8); }
-    .nav-prev { left: 1.1rem; } .nav-next { right: 1.1rem; }
-    .slide-dots { position: absolute; bottom: 1.1rem; right: 1.5rem; z-index: 3; display: flex; gap: 0.45rem; }
-    .slide-dots button { width: 9px; height: 9px; border-radius: 999px; border: none; background: rgba(255,255,255,0.4); cursor: pointer; padding: 0; transition: all 0.3s; }
-    .slide-dots button.active { width: 26px; background: var(--t-brand); }
-
-    /* ---------- 生态分类 / 软件双行滚动 ---------- */
-    .eco-marquee { position: relative; overflow: hidden; margin-top: 1.7rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .eco-marquee + .eco-marquee { margin-top: 0.7rem; }
-    .eco-track { display: flex; width: max-content; gap: 0.7rem; animation: eco-scroll 44s linear infinite; }
-    .eco-track.rev { animation-direction: reverse; animation-duration: 54s; }
-    .eco-marquee:hover .eco-track { animation-play-state: paused; }
-    .eco-track span { flex: none; font-size: 0.82rem; color: var(--soft); background: color-mix(in oklab, var(--t-brand) 8%, transparent); border: 1px solid color-mix(in oklab, var(--t-brand) 20%, transparent); padding: 0.45rem 1.15rem; border-radius: 999px; white-space: nowrap; }
-    .eco-track.rev span { background: color-mix(in oklab, var(--t-signal) 7%, transparent); border-color: color-mix(in oklab, var(--t-signal) 20%, transparent); }
-    @keyframes eco-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-    @media (prefers-reduced-motion: reduce) {
-      .eco-track { animation: none; width: 100%; flex-wrap: wrap; }
-      .slide { position: relative; opacity: 1; transform: none; pointer-events: auto; }
-      .slide + .slide { display: none; }
-    }
-
-    /* ---------- 现代化动效增强 ---------- */
-    /* 顶部滚动进度条 */
-    .scroll-progress { position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 1200; background: linear-gradient(90deg, var(--t-brand), var(--t-signal)); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
-    /* 返回顶部按钮 */
-    .back-top { position: fixed; right: 1.6rem; bottom: 1.6rem; z-index: 900; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: rgba(10,15,26,0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink-strong); font-size: 1.1rem; line-height: 1; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .3s, transform .3s, visibility .3s, border-color .2s, color .2s, box-shadow .3s; }
-    .back-top.show { opacity: 1; visibility: visible; transform: none; }
-    .back-top:hover { border-color: var(--t-brand); color: var(--t-brand); box-shadow: 0 8px 24px color-mix(in oklab, var(--t-brand) 25%, transparent); }
-    /* feature 卡片光标追光 */
-    .feature { position: relative; overflow: hidden; }
-    .feature::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--fx,50%) var(--fy,50%), color-mix(in oklab, var(--t-brand) 10%, transparent), transparent 45%); opacity: 0; transition: opacity .3s; pointer-events: none; }
-    .feature:hover::after { opacity: 1; }
-    /* 区块分隔线生长动画 */
-    .section-divider { transform: scaleX(0); transform-origin: center; transition: transform .8s cubic-bezier(.22,.61,.36,1) .25s; }
-    .reveal.in .section-divider { transform: scaleX(1); }
-    /* hero 内容鼠标视差 */
-    .hero-content { transition: transform .5s cubic-bezier(.22,.61,.36,1); will-change: transform; }
-    /* 终端窗口 hover 微浮 */
-    .terminal { transition: transform .35s ease, box-shadow .35s ease; }
-    .terminal:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 var(--glass-hi), inset 1px 0 0 var(--glass-hi2), 0 26px 70px rgba(0,0,0,0.55); }
-    @media (prefers-reduced-motion: reduce) {
-      .scroll-progress { display: none; }
-      .section-divider { transform: none; transition: none; }
-      .feature::after { display: none; }
-      .terminal:hover { transform: none; }
-    }
-    /* ==========================================================================
-       Hero（两栏：文案 + 终端窗口），替换原先的居中单列封面
-       ========================================================================== */
-    .hero--split { min-height: auto; display: block; text-align: left; padding: 8.5rem 0 4.5rem; }
-    .hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px); }
-    .hero-shell { display: grid; grid-template-columns: 1.14fr .86fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-    .hero-copy { min-width: 0; }
-    /* 指标条与上方两栏拉开呼吸，别贴着 */
-    .hero-fx--metrics { margin-top: clamp(2.6rem, 5vw, 3.8rem); }
-    .hero--split { padding-bottom: 5.5rem; }
-    .hero-kicker { margin-bottom: 1rem; }
-    .hero h1.hero-title {
-      font-size: clamp(34px, 5vw, 72px); line-height: 1.06; letter-spacing: -.03em;
-      font-weight: 700; margin: 0 0 1.4rem;
-      background: none; -webkit-text-fill-color: currentColor; color: var(--t-text); animation: none;
-    }
-    .hero-title .ln { display: block; }
-    .hero-title .grad {
-      background: linear-gradient(92deg in oklab, var(--t-brand) 0%,
-        color-mix(in oklab, var(--t-brand) 55%, var(--t-signal)) 45%, var(--t-signal) 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-lede { max-width: 48ch; margin: 0 0 2rem; color: var(--t-text-secondary); font-size: clamp(1rem, 1.35vw, 1.12rem); line-height: 1.75; }
-    .hero-lede strong { color: var(--t-text); }
-    .hero-lede code { font-family: var(--t-font-mono); font-size: .9em; color: var(--t-brand); }
-    .hero--split .hero-ctas { margin-bottom: 0; justify-content: flex-start; }
-    .hero-aside { min-width: 0; }
-    @media (max-width: 1000px) {
-      .hero-shell { grid-template-columns: 1fr; }
-      .hero--split { padding-top: 7rem; }
-      .hero-lede { max-width: none; }
-      .hero-title .ln { white-space: normal; }
-    }
-
-    /* ==========================================================================
-       区块标题：与 hero 左对齐语言统一——实心标题 + 品牌菱形 + 左侧短线
-       （渐变字在中文大字上会发虚，标题改实色，渐变只留给 hero 的一个词）
-       ========================================================================== */
-    .section-header { text-align: left; margin-bottom: 2.6rem; }
-    .section-title {
-      position: relative; display: flex; align-items: center; gap: .7rem;
-      font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -.02em;
-      margin-bottom: .55rem; color: var(--t-text);
-      background: none; -webkit-text-fill-color: currentColor; animation: none;
-    }
-    .section-title::before {
-      content: ""; width: 7px; height: 7px; flex: none;
-      background: var(--t-brand); transform: rotate(45deg);
-    }
-    .section-subtitle { color: var(--t-text-secondary); font-size: .98rem; max-width: 60ch; }
-    .section-divider { width: 56px; height: 2px; margin: .9rem 0 0; background: var(--t-brand); border-radius: 2px; }
-    /* 卡片内的居中排版保持居中（统计卡 / 发布卡），只在区块头上左对齐 */
-    .section-block { padding: clamp(3.5rem, 6vw, 5rem) 0; }
-    .section { max-width: 1120px; padding: 0 clamp(16px, 4vw, 24px); }
-
-    /* 浅色主题下光束/棱镜会变成靠白的污渍，隐藏掉，只留网格与渐变 */
-    [data-theme="light"] .scanline,
-    [data-theme="light"] .beam,
-    [data-theme="light"] .prism-deco,
-    [data-theme="light"] .prism-deco-2 { display: none; }
-    [data-theme="light"] .hero::after { display: none; }
-    @media (max-width: 760px) {
-      /* 手机上终端窗口按内容高度，别留一大片空 */
-      .hero-term__body { min-height: 0; }
-    }
-
-  </style>
-
+  <SiteShared
+    title="Linxira OS — Agent 原生的 Arch Linux 桌面"
+    description={pageDescription}
+    lang="zh"
+    canonical="https://linxira.github.io/zh/"
+  />
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <Navbar lang="zh" active="home" themeToggle />
 
-  <section class="hero hero--split">
-    <div class="grid-bg"></div>
-    <canvas id="particles"></canvas>
-    <div class="prism-deco"></div>
-    <div class="prism-deco-2"></div>
-    <div class="beam beam-1"></div>
-    <div class="beam beam-2"></div>
-    <div class="beam beam-3"></div>
-    <div class="hero-inner">
-      <div class="hero-shell">
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="lx-kicker hero-kicker reveal in">Linxira OS · Arch Linux · Agent 原生</p>
-          <h1 class="hero-title reveal in">
-            <span class="ln" data-hero-scramble>从内核到像素，</span>
-            <span class="ln">都由你<span class="grad">掌握</span></span>
-          </h1>
-          <p class="hero-lede reveal in reveal-d1">基于 Arch Linux 的 Agent 原生桌面：开箱即用的 KDE Plasma、<strong>{ecosystem.catalogTotal} 条软件目录</strong>、签名仓库 <code>[linxira]</code> 与双内核兜底。Agent 不是外挂的聊天框，而是通过终端、文件与软件目录参与工作的一等用户；装什么、给多少权限，始终由你决定。</p>
-          <div class="hero-ctas reveal in reveal-d3">
-            <a href="/zh/download/" class="cta">下载 ISO</a>
-            <a href="/zh/docs/" class="cta-ghost">阅读文档 →</a>
-            <a href="/zh/docs/ecosystem/" class="cta-ghost">浏览软件生态</a>
+          <p class="lx-kicker">Linxira OS · Arch Linux · Agent 原生</p>
+          <h1>从内核到像素，<br />都由你<span class="hero-accent">掌握</span></h1>
+          <p class="hero-lede">
+            基于 Arch Linux 的 Agent 原生桌面：开箱即用的 KDE Plasma、<strong>{ecosystem.catalogTotal} 条审核软件目录</strong>、签名仓库 <code>[linxira]</code> 与双内核兜底。Agent 通过终端、文件与软件目录参与工作，权限始终由你决定。
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="/zh/download/">下载 ISO</a>
+            <a class="cta-ghost" href="/zh/docs/">阅读文档 →</a>
           </div>
         </div>
-        <div class="hero-aside reveal in reveal-d2">
-          <HeroFx lang="zh" variant="hero" />
-        </div>
-      </div>
-      <HeroFx lang="zh" variant="metrics" />
-      <DataStamp lang="zh" />
-    </div>
-  </section>
-
-  <section class="home-callout" aria-label="Linux 新手提示">
-    <div class="lx-notice">
-      <span><strong>Linux 新手？</strong> 我们强烈推荐先从 <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a> 入门。熟悉一定 Linux 之后，建议先使用 <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> 等 Arch Linux 发行版，再来使用 Linxira OS——我们更接近原生 Arch Linux 的体验，需要一定的 Linux 经验。</span>
-    </div>
-  </section>
-
-  <!-- 数据状态条（水平滚动 · hover 暂停） -->
-  <div class="ticker-wrap">
-    <div class="ticker">
-      {[0, 1].map(() => (
-        <>
-          <span class="ticker-item"><span class="tdot"></span><b>最新镜像批次</b> {releases.iso.label} · {releases.iso.sizeHuman}</span>
-          <span class="ticker-item"><span class="tdot"></span>软件目录 <b>{ecosystem.catalogTotal}</b> 条 · 已审核 <b>{ecosystem.catalogReviewed}</b> 条 · <b>{ecosystem.catalogCategories}</b> 个分类</span>
-          <span class="ticker-item"><span class="tdot"></span>自研包 <b>{ecosystem.packageTotal}</b> 个，其中 <b>{ecosystem.groupTotal}</b> 个并入 pacman 组 <b>linxira</b></span>
-          <span class="ticker-item"><span class="tdot"></span>签名仓库 <b>[linxira]</b> · SigLevel = Required DatabaseOptional</span>
-          <span class="ticker-item"><span class="tdot"></span>双内核 + Timeshift 快照回滚</span>
-          <span class="ticker-item"><span class="tdot"></span>中 / 英 / 繁三语文档与社区</span>
-        </>
-      ))}
-    </div>
-  </div>
-
-  <!-- 终端演示：只列真实命令，不伪造输出 -->
-  <section class="section-block terminal-section">
-    <div class="section">
-      <div class="section-header">
-        <h2 class="section-title">一行命令，掌控一切</h2>
-        <p class="section-subtitle">无头切换、SSH、更新与快照——都是 linxira-config 里真实存在的子命令</p>
-        <div class="section-divider"></div>
-      </div>
-      <div class="terminal glass" id="terminal">
-        <div class="term-bar">
-          <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
-          <span class="term-title">linxira — zsh</span>
-        </div>
-        <div class="term-body" id="termBody">
-          <div class="term-line"><span class="term-prompt">$</span> sudo pacman -Syu</div>
-          <div class="term-line"><span class="term-prompt">$</span> linxira-config status</div>
-          <div class="term-line"><span class="term-prompt">$</span> linxira-config headless on now</div>
-          <div class="term-line"><span class="term-prompt">$</span> linxira-config ssh on</div>
-          <div class="term-line"><span class="term-prompt">$</span> linxira-config timeshift status</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 自研产品（Zeta + Bio SDK 大展示区） -->
-  <section class="section-block section-products">
-    <div class="scanline"></div>
-    <div class="section">
-      <div class="section-header reveal">
-        <h2 class="section-title">自研产品</h2>
-        <p class="section-subtitle">我们独立构建的核心产品与已立项的 Personal Agent 扮演模式</p>
-        <div class="section-divider"></div>
-      </div>
-      <div class="product-showcase">
-        <a href="/zeta/zh/" class="show-card zeta glass reveal reveal-d1">
-          <div class="show-top">
-            <span class="show-mark"><img src="/assets/zeta-logo.svg" alt="" width="51" height="51" loading="lazy" /></span>
-            <span class="show-tag">Terminal-first ADE · 面向 Agent</span>
-          </div>
-          <h3>Zeta</h3>
-          <p class="show-desc">终端优先的 ADE：zetacode 是 Agent CLI/TUI 与 machine-wide Host，zetaide 是 Rust 终端 IDE，Zeta Terminal 把 panes、真实 PTY、内嵌 Chromium 与 TSP 呈现宿主放进同一个终端。Linux 主力，Windows x64 支持。</p>
-          <div class="show-chips">
-            <span>Zeta Terminal</span><span>zetacode</span><span>zetaide</span><span>Linux + Windows</span>
-          </div>
-          <span class="show-cta">探索 Zeta →</span>
-        </a>
-        <a href="/bio-sdk/" class="show-card sdk glass reveal reveal-d2">
-          <div class="show-top">
-            <span class="show-mark"><img src="/assets/bio-sdk-logo.svg" alt="" width="51" height="51" loading="lazy" /></span>
-            <span class="show-tag">本地生信分析平台</span>
-          </div>
-          <h3>Bio SDK</h3>
-          <p class="show-desc">本地优先生物信息学分析工作台：数据、工具链与流程全部在本地运行。已收录到 Bioconda（linxira-bio {bioSdk.bioconda?.version ?? "—"}，linux-64），Python SDK 发布在 PyPI（{bioSdk.pypi?.package ?? "linxira-bio-sdk"} {bioSdk.pypi?.version ?? "—"}）；原生桌面 UI 由 GitHub Releases 提供。</p>
-          <div class="show-chips">
-            <span>Bioconda {bioSdk.bioconda?.version ?? "—"}</span><span>PyPI SDK {bioSdk.pypi?.version ?? "—"}</span><span>本地优先</span><span>流程复现</span>
-          </div>
-          <span class="show-cta">进入 Bio SDK →</span>
-        </a>
-        <a href="/zh/characters/linxira/" class="show-card linxira glass reveal">
-          <div class="show-linxira-copy">
-            <div class="show-top">
-              <span class="show-mark"><img src="/assets/favicon.svg" alt="" width="51" height="51" loading="lazy" /></span>
-              <span class="show-tag">Personal Agent · 扮演模式已立项</span>
+        <div class="hero-aside">
+          <div class="install-card glass">
+            <div class="install-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>linxira@workstation — zsh</span>
             </div>
-            <h3>Linxira 林曦冉</h3>
-            <p class="show-desc">Zeta 已立项 Personal Agent 扮演模式，支持与林曦冉进行长久互动。林曦冉是 Linxira OS、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色；角色档案收录视觉设定、使用政策与当前角色图像。页面图像由 Nano Banana 3 生成初稿，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。</p>
-            <div class="show-chips">
-              <span>Personal Agent</span><span>扮演模式 · 已立项</span><span>长久互动</span><span>Nano Banana 3 初稿</span>
+            <pre><code><span>$</span> sudo pacman -Syu
+<span>$</span> sudo pacman -S --needed linxira
+<span>$</span> pacman -Sg linxira | wc -l
+{ecosystem.groupTotal}
+<span>$</span> linxira-welcome</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-metrics">
+        <HeroFx lang="zh" variant="metrics" />
+        <DataStamp lang="zh" />
+      </div>
+    </section>
+
+    <section class="section">
+      <header class="section-head">
+        <p class="eyebrow">01 · 命令行</p>
+        <h2>一行命令，掌控一切</h2>
+        <p>无头切换、SSH、更新与快照——都是 <code>linxira-config</code> 里真实存在的子命令。</p>
+      </header>
+      <div class="command-card glass">
+        <div class="command-bar">
+          <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>linxira — zsh</span>
+        </div>
+        <div class="command-list">
+          {commands.map(([cmd, desc]) => (
+            <div class="command-row">
+              <code><span>$</span> {cmd}</code>
+              <span>{desc}</span>
             </div>
-            <span class="show-cta">进入角色档案 →</span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <header class="section-head">
+        <p class="eyebrow">02 · 工具链</p>
+        <h2>自研工具与生态</h2>
+        <p>围绕 Linxira OS 构建的终端、生信工作台与官方角色资产。</p>
+      </header>
+      <div class="product-grid">
+        <a class="product-card glass" href="/zeta/zh/">
+          <div class="product-head">
+            <img src="/assets/zeta-logo.svg" alt="" width="36" height="36" loading="lazy" />
+            <h3>Zeta</h3>
           </div>
-          <div class="show-linxira-art" aria-hidden="true">
-            <img src="/assets/characters/linxira/linxira-main-clean-v2.webp" alt="" width="864" height="1152" loading="lazy" />
+          <p>终端优先的 ADE：Agent CLI/TUI 与 Host zetacode、终端 IDE zetaide 与 Zeta Terminal；Linux 主力，Windows 支持。</p>
+          <span class="link-arrow">探索 Zeta →</span>
+        </a>
+        <a class="product-card glass" href="/bio-sdk/">
+          <div class="product-head">
+            <img src="/assets/bio-sdk-logo.svg" alt="" width="36" height="36" loading="lazy" />
+            <h3>Bio SDK</h3>
           </div>
+          <p>本地优先生物信息学分析工作台：数据、工具链与流程全部在本地运行。Bioconda {bioSdk.bioconda?.version ?? "—"} · PyPI {bioSdk.pypi?.version ?? "—"}。</p>
+          <span class="link-arrow">进入 Bio SDK →</span>
+        </a>
+        <a class="product-card glass" href="/zh/characters/linxira/">
+          <div class="product-head">
+            <img src="/assets/favicon.svg" alt="" width="36" height="36" loading="lazy" />
+            <h3>林曦冉</h3>
+          </div>
+          <p>Linxira OS、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色；查看角色档案、视觉设定与使用政策。</p>
+          <span class="link-arrow">进入角色档案 →</span>
         </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 实机亮点（模拟界面轮播 · 自动播放） -->
-  <section class="section-block section-block-alt2">
-    <div class="section">
-      <div class="section-header reveal">
-        <h2 class="section-title">开箱即用</h2>
-        <p class="section-subtitle">桌面、无头运行与本地工作台——一台机器，多种姿态</p>
-        <div class="section-divider"></div>
+    <section class="section">
+      <header class="section-head">
+        <p class="eyebrow">03 · 为什么选择 Linxira</p>
+        <h2>为什么选择 Linxira</h2>
+        <p>以完整桌面为基底，把 Agent 放进系统的一等位置。</p>
+      </header>
+      <div class="feature-grid">
+        {features.map((item) => (
+          <article class="feature glass">
+            <span class="feature-num">{item.num}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
       </div>
-      <div class="slideshow glass reveal" id="slideshow">
-        <!-- Slide 1 · KDE Plasma 桌面 -->
-        <div class="slide active">
-          <div class="slide-frame">
-            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="dsk-bg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#070908"/><stop offset="0.55" stop-color="#0D1210"/><stop offset="1" stop-color="#070908"/>
-                </linearGradient>
-                <linearGradient id="win-g" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#2A2F2D"/><stop offset="1" stop-color="#121615"/>
-                </linearGradient>
-              </defs>
-              <rect width="960" height="540" fill="url(#dsk-bg)"/>
-              <line x1="0" y1="46" x2="960" y2="46" stroke="#000" stroke-width="46" opacity="0.55"/>
-              <circle cx="30" cy="23" r="7" fill="#2F5BFF"/>
-              <text x="48" y="27" fill="#EDE8DA" font-size="14" font-family="sans-serif">启动器</text>
-              <text x="860" y="27" fill="#EDE8DA" font-size="13" font-family="sans-serif" text-anchor="end">9:41 · 8月14日 周五</text>
-              <!-- 桌面终端窗口 -->
-              <rect x="120" y="120" width="520" height="300" rx="0" fill="url(#win-g)" stroke="#3A403D" stroke-width="1"/>
-              <rect x="120" y="120" width="520" height="34" rx="0" fill="#151A18"/>
-              <circle cx="148" cy="137" r="6" fill="#ff5f57"/><circle cx="168" cy="137" r="6" fill="#febc2e"/><circle cx="188" cy="137" r="6" fill="#28c840"/>
-              <text x="380" y="142" fill="#8C857F" font-size="12" font-family="sans-serif" text-anchor="middle">linxira — zsh</text>
-              <text x="140" y="185" fill="#2F5BFF" font-size="14" font-family="monospace">$</text>
-              <text x="160" y="185" fill="#EDE8DA" font-size="14" font-family="monospace">linxira-config headless on now</text>
-              <text x="140" y="210" fill="#8C857F" font-size="13" font-family="monospace">→ 已切换无头模式：内存全给计算 ✓</text>
-              <text x="140" y="240" fill="#2F5BFF" font-size="14" font-family="monospace">$</text>
-              <text x="160" y="240" fill="#EDE8DA" font-size="14" font-family="monospace">linxira-update</text>
-              <text x="140" y="265" fill="#8C857F" font-size="13" font-family="monospace">→ 已是最新：上游补丁 0 个待装 ✓</text>
-              <text x="140" y="300" fill="#2F5BFF" font-size="14" font-family="monospace">$</text>
-              <text x="160" y="300" fill="#EDE8DA" font-size="14" font-family="monospace">▍</text>
-              <!-- 右侧文件管理器 -->
-              <rect x="680" y="140" width="230" height="200" rx="0" fill="url(#win-g)" stroke="#3A403D" stroke-width="1"/>
-              <rect x="680" y="140" width="230" height="30" rx="0" fill="#151A18"/>
-              <text x="795" y="160" fill="#8C857F" font-size="12" font-family="sans-serif" text-anchor="middle">文件管理器</text>
-              <rect x="696" y="182" width="198" height="18" rx="4" fill="#121615"/>
-              <text x="704" y="195" fill="#8C857F" font-size="11" font-family="sans-serif">~/research/RNA-seq</text>
-              <rect x="696" y="208" width="198" height="16" rx="3" fill="#2F5BFF" opacity="0.14"/>
-              <text x="704" y="220" fill="#EDE8DA" font-size="11" font-family="sans-serif">sample_R1.fastq.gz</text>
-              <rect x="696" y="228" width="198" height="16" rx="3" fill="#2F5BFF" opacity="0.10"/>
-              <text x="704" y="240" fill="#EDE8DA" font-size="11" font-family="sans-serif">sample_R2.fastq.gz</text>
-              <rect x="696" y="248" width="198" height="16" rx="3" fill="#2F5BFF" opacity="0.07"/>
-              <text x="704" y="260" fill="#EDE8DA" font-size="11" font-family="sans-serif">results/</text>
-              <!-- 任务栏 -->
-              <line x1="0" y1="502" x2="960" y2="502" stroke="#000" stroke-width="38" opacity="0.55"/>
-              <circle cx="40" cy="521" r="9" fill="#2F5BFF"/>
-              <rect x="70" y="512" width="26" height="18" rx="4" fill="#EDE8DA" opacity="0.9"/>
-              <rect x="110" y="512" width="26" height="18" rx="4" fill="#5B79FF" opacity="0.9"/>
-              <rect x="430" y="509" width="100" height="24" rx="0" fill="#2F5BFF" opacity="0.25"/>
-              <text x="480" y="526" fill="#5B79FF" font-size="11" font-family="sans-serif" text-anchor="middle">终端 · 活跃</text>
-            </svg>
-          </div>
-          <div class="slide-caption"><span class="c-t">KDE Plasma 桌面</span><span class="c-s">开箱即用：蓝牙 / WiFi / 打印 / 中文输入法</span></div>
-        </div>
-        <!-- Slide 2 · 无头计算模式 -->
-        <div class="slide">
-          <div class="slide-frame">
-            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#070908"/><stop offset="1" stop-color="#0B0F0E"/>
-                </linearGradient>
-              </defs>
-              <rect width="960" height="540" fill="url(#hbg)"/>
-              <text x="48" y="60" fill="#2F5BFF" font-size="15" font-family="monospace">linxira — 无头计算模式 · headless</text>
-              <rect x="48" y="90" width="864" height="1" fill="#2A2F2D"/>
-              <text x="48" y="130" fill="#2F5BFF" font-size="14" font-family="monospace">$ systemctl status linxira-headless</text>
-              <text x="48" y="158" fill="#A8ADA9" font-size="13" font-family="monospace">● headless.service — 计算模式守护进程</text>
-              <text x="48" y="178" fill="#EDE8DA" font-size="13" font-family="monospace">     Active: active (running) since 08:02:14</text>
-              <text x="48" y="198" fill="#EDE8DA" font-size="13" font-family="monospace">     Memory: 桌面已停止 · 释放 11.2 GiB</text>
-              <rect x="48" y="218" width="560" height="14" rx="7" fill="#2A2F2D"/>
-              <rect x="48" y="218" width="470" height="14" rx="7" fill="#2F5BFF"/>
-              <text x="622" y="230" fill="#A8ADA9" font-size="12" font-family="monospace">84% 给计算</text>
-              <text x="48" y="266" fill="#2F5BFF" font-size="14" font-family="monospace">$ nvidia-smi</text>
-              <text x="48" y="294" fill="#EDE8DA" font-size="13" font-family="monospace">RTX 5090 · 32 GB · 功耗 412 W · 温度 61°C</text>
-              <text x="48" y="314" fill="#EDE8DA" font-size="13" font-family="monospace">进程: python3 train.py — 显存 27.9 / 32 GB</text>
-              <rect x="48" y="330" width="560" height="14" rx="7" fill="#2A2F2D"/>
-              <rect x="48" y="330" width="486" height="14" rx="7" fill="#EDE8DA"/>
-              <text x="622" y="342" fill="#A8ADA9" font-size="12" font-family="monospace">87% 利用率</text>
-              <text x="48" y="390" fill="#2F5BFF" font-size="14" font-family="monospace">$ linxira-config timeshift status</text>
-              <text x="48" y="418" fill="#A8ADA9" font-size="13" font-family="monospace">快照：每日 3 份 · 启动 3 份 · 更新前自动快照 ✓</text>
-              <text x="48" y="458" fill="#2F5BFF" font-size="14" font-family="monospace">$ linxira-config headless off</text>
-              <text x="48" y="486" fill="#A8ADA9" font-size="13" font-family="monospace">→ 已回到桌面模式 · 欢迎回来 ✓</text>
-            </svg>
-          </div>
-          <div class="slide-caption"><span class="c-t">无头计算模式</span><span class="c-s">一条命令切换：桌面零占用，内存与 GPU 全给计算</span></div>
-        </div>
-        <!-- Slide 3 · Bio SDK 分析台 -->
-        <div class="slide">
-          <div class="slide-frame">
-            <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="bw-g" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#121615"/><stop offset="1" stop-color="#070908"/>
-                </linearGradient>
-              </defs>
-              <rect width="960" height="540" fill="#070908"/>
-              <rect x="0" y="0" width="200" height="540" fill="#0B0F0E"/>
-              <text x="24" y="40" fill="#2F5BFF" font-size="15" font-family="sans-serif" font-weight="700">Bio SDK</text>
-              <rect x="20" y="62" width="160" height="28" rx="0" fill="#2F5BFF" opacity="0.16"/>
-              <text x="32" y="81" fill="#5B79FF" font-size="12" font-family="sans-serif">▸ 分析流程</text>
-              <rect x="20" y="98" width="160" height="28" rx="0" fill="none"/>
-              <text x="32" y="117" fill="#A8ADA9" font-size="12" font-family="sans-serif">  数据文件</text>
-              <rect x="20" y="134" width="160" height="28" rx="0" fill="none"/>
-              <text x="32" y="153" fill="#A8ADA9" font-size="12" font-family="sans-serif">  结果报告</text>
-              <!-- 主区：统计图 -->
-              <text x="240" y="40" fill="#EDE8DA" font-size="14" font-family="sans-serif" font-weight="600">样本质控 · fastq.qc.v1</text>
-              <rect x="240" y="58" width="330" height="250" rx="0" fill="url(#bw-g)" stroke="#2A2F2D"/>
-              <text x="260" y="90" fill="#8C857F" font-size="11" font-family="sans-serif">碱基质量分布 (Q-score)</text>
-              <rect x="260" y="190" width="16" height="90" rx="2" fill="#2F5BFF" opacity="0.9"/>
-              <rect x="282" y="170" width="16" height="110" rx="2" fill="#2F5BFF" opacity="0.8"/>
-              <rect x="304" y="150" width="16" height="130" rx="2" fill="#2F5BFF" opacity="0.7"/>
-              <rect x="326" y="140" width="16" height="140" rx="2" fill="#EDE8DA" opacity="0.85"/>
-              <rect x="348" y="130" width="16" height="150" rx="2" fill="#EDE8DA" opacity="0.75"/>
-              <rect x="370" y="125" width="16" height="155" rx="2" fill="#EDE8DA" opacity="0.65"/>
-              <rect x="392" y="122" width="16" height="158" rx="2" fill="#5B79FF" opacity="0.9"/>
-              <rect x="414" y="128" width="16" height="152" rx="2" fill="#5B79FF" opacity="0.8"/>
-              <line x1="252" y1="280" x2="560" y2="280" stroke="#3A403D" stroke-width="1"/>
-              <text x="252" y="296" fill="#8C857F" font-size="10" font-family="sans-serif">1</text>
-              <text x="430" y="296" fill="#8C857F" font-size="10" font-family="sans-serif">150</text>
-              <!-- 右侧：流程卡片 -->
-              <rect x="600" y="58" width="310" height="120" rx="0" fill="url(#bw-g)" stroke="#2A2F2D"/>
-              <text x="620" y="84" fill="#EDE8DA" font-size="13" font-family="sans-serif" font-weight="600">分析流程</text>
-              <circle cx="630" cy="108" r="5" fill="#2F5BFF"/><text x="644" y="112" fill="#A8ADA9" font-size="12" font-family="sans-serif">读取 FASTQ 数据</text>
-              <circle cx="630" cy="132" r="5" fill="#2F5BFF"/><text x="644" y="136" fill="#A8ADA9" font-size="12" font-family="sans-serif">质控统计</text>
-              <rect x="600" y="196" width="310" height="112" rx="0" fill="url(#bw-g)" stroke="#2A2F2D"/>
-              <text x="620" y="222" fill="#EDE8DA" font-size="13" font-family="sans-serif" font-weight="600">运行日志</text>
-              <text x="620" y="246" fill="#8C857F" font-size="11" font-family="monospace">✓ 20,000 条序列读取完成</text>
-              <text x="620" y="266" fill="#8C857F" font-size="11" font-family="monospace">✓ 平均质量 Q36.2 · 通过</text>
-              <text x="620" y="286" fill="#A8ADA9" font-size="11" font-family="monospace">▍等待下一个步骤</text>
-              <!-- 底部状态 -->
-              <rect x="240" y="320" width="670" height="180" rx="0" fill="url(#bw-g)" stroke="#2A2F2D"/>
-              <text x="260" y="348" fill="#EDE8DA" font-size="13" font-family="sans-serif" font-weight="600">对比表 · 物种：Homo sapiens</text>
-              <rect x="260" y="362" width="630" height="24" rx="4" fill="#2A2F2D"/>
-              <text x="276" y="379" fill="#8C857F" font-size="11" font-family="sans-serif">样本</text><text x="420" y="379" fill="#8C857F" font-size="11" font-family="sans-serif">序列数</text><text x="560" y="379" fill="#8C857F" font-size="11" font-family="sans-serif">平均质量</text><text x="700" y="379" fill="#8C857F" font-size="11" font-family="sans-serif">状态</text>
-              <rect x="260" y="392" width="630" height="24" rx="4" fill="#121615"/>
-              <text x="276" y="409" fill="#EDE8DA" font-size="11" font-family="sans-serif">sample_A</text><text x="420" y="409" fill="#EDE8DA" font-size="11" font-family="sans-serif">20,000</text><text x="560" y="409" fill="#EDE8DA" font-size="11" font-family="sans-serif">Q36.2</text><text x="700" y="409" fill="#5B79FF" font-size="11" font-family="sans-serif">✓ 通过</text>
-              <rect x="260" y="420" width="630" height="24" rx="4" fill="#121615"/>
-              <text x="276" y="437" fill="#EDE8DA" font-size="11" font-family="sans-serif">sample_B</text><text x="420" y="437" fill="#EDE8DA" font-size="11" font-family="sans-serif">18,420</text><text x="560" y="437" fill="#EDE8DA" font-size="11" font-family="sans-serif">Q35.8</text><text x="700" y="437" fill="#5B79FF" font-size="11" font-family="sans-serif">✓ 通过</text>
-            </svg>
-          </div>
-          <div class="slide-caption"><span class="c-t">Bio SDK 本地分析台</span><span class="c-s">数据不出本机：质控 / 比对 / 富集全流程可视化</span></div>
-        </div>
-        <button class="nav-btn nav-prev" aria-label="上一屏">‹</button>
-        <button class="nav-btn nav-next" aria-label="下一屏">›</button>
-        <div class="slide-dots"><button class="active" aria-label="第 1 屏"></button><button aria-label="第 2 屏"></button><button aria-label="第 3 屏"></button></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-
-  <!-- Linxira WSL（Windows 上的 Linxira 工具链） -->
-  <section class="section-block section-block-alt2">
-    <div class="section">
-      <div class="section-header reveal">
-        <h2 class="section-title">Linxira WSL — Windows 上的 Linxira</h2>
-        <p class="section-subtitle">不装新系统，把 Linxira 工具链整个搬进 WSL2</p>
-        <div class="section-divider"></div>
-      </div>
-      <div class="wsl-grid">
-        <div class="wsl-text glass reveal reveal-d1">
-          <p>同一套工具链登陆 <strong>WSL2</strong>：<strong>systemd</strong> 就绪，<code>linxira-config stack</code> 一条命令装好 <strong>Python / Java / LaTeX / 容器</strong>，CLI、TUI、GUI（<strong>WSLg</strong>）三形态——适合在 Windows 上开发、跑 Agent 工作流，又想要一套 Linux 工具链的用户。</p>
-          <ul>
-            <li>纯 CLI 工具链 + WSLg 图形工具 · x86_64 · 约 {releases.wsl.sizeHuman}</li>
-            <li>systemd 已启用；签名软件仓库 [linxira] 可直接追踪更新</li>
-            <li>与桌面版共享同一套软件目录与自研包</li>
-          </ul>
-          <div class="wsl-actions">
-            <a class="cta" href="https://github.com/Linxira/linxira-wsl/releases" target="_blank" rel="noopener">获取 WSL 镜像 →</a>
-            <a class="cta-ghost" href="/zh/download/">前往下载页</a>
-          </div>
-        </div>
-        <div class="wsl-cmd glass reveal reveal-d2">
-          <div class="wsl-cmd-title">导入到 WSL2</div>
-          <pre><code>wsl --import linxira C:\wsldata ^
-  {releases.wsl.filename} ^
-  --version 2
-wsl -d linxira</code></pre>
-          <p class="wsl-note">SHA256 见 Release 附件 <code>*.sha256</code>；首次进入后 <code>linxira-config stack</code> 一键补齐工具链。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 核心特性 -->
-  <section class="section-block section-block-alt">
-    <div class="section">
-      <div class="section-header reveal">
-        <h2 class="section-title">为什么选择 Linxira</h2>
-        <p class="section-subtitle">以完整桌面为基底，把 Agent 放进系统的一等位置</p>
-        <div class="section-divider"></div>
-      </div>
-      <div class="features">
-        <div class="feature glass reveal reveal-d1"><span class="feature-icon">🖥️</span><h3>Direct Arch 桌面</h3><p>KDE Plasma 桌面直接基于 Arch 官方仓库构建，软件最新、性能最优。双内核（linux + linux-lts）作为滚动更新的兜底。</p></div>
-        <div class="feature glass reveal reveal-d2"><span class="feature-icon">📦</span><h3>{ecosystem.catalogTotal} 条软件目录</h3><p>内置经过审核的软件目录：容器、开发工具、AI Agent、科研应用……安装器里勾选即装，无需自己翻仓库。</p></div>
-        <div class="feature glass reveal reveal-d3"><span class="feature-icon">🔐</span><h3>签名仓库 [linxira]</h3><p>{ecosystem.packageTotal} 个自研包全部通过自有签名密钥发布，pacman 可直接追踪更新——从 Welcome 到 Config Hub，一条链路管到底。</p></div>
-        <div class="feature glass reveal reveal-d1"><span class="feature-icon">⚠️</span><h3>严谨的软件来源</h3><p>以官方仓库与审核目录为准。野生 AUR 包未经审核、由用户个人维护，常存在质量问题与安全隐患，请勿随意启用。</p></div>
-        <div class="feature glass reveal reveal-d2"><span class="feature-icon">🛡️</span><h3>滚动更新 · 紧跟安全补丁</h3><p>上游一发布补丁，滚动更新即可跟进修复高危 CVE，无需等待发行版统一调度。配合 Timeshift 快照 + grub-btrfs 回滚 + 双内核，安全与稳定兼得。</p></div>
-        <div class="feature glass reveal reveal-d2"><span class="feature-icon">🤖</span><h3>Agent 原生，不是聊天框</h3><p>Agent 通过终端、文件与软件目录参与真实工作；权限边界、快照与回滚由系统兜底。装什么、给多少权限，由你决定。</p></div>
-        <div class="feature glass reveal reveal-d3"><span class="feature-icon">⚡</span><h3>无头模式</h3><p>需要长任务或 Agent 运行时一条命令切到命令行模式，桌面零占用、资源全给任务；用完随时回到桌面。</p></div>
-        <div class="feature glass reveal reveal-d1"><span class="feature-icon">🎮</span><h3>游戏开箱即用</h3><p>Steam 与游戏基础组件默认装载，开源 GPU 运行时开箱即用——工作学习之外，娱乐也认真对待。</p></div>
-        <div class="feature glass reveal reveal-d2"><span class="feature-icon">🈶</span><h3>中文开箱即用</h3><p>以中文安装系统即自动配好 Fcitx5 输入法；中、英、繁三语文档与社区全程跟进。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 定位介绍 -->
-  <section class="section-block">
-    <div class="section">
+    <section class="section section-muted">
       <div class="about-grid">
-        <div class="about-text reveal">
-          <h3>为谁而建</h3>
+        <div class="about-copy">
+          <p class="eyebrow">04 · 适用人群</p>
+          <h2>为谁而建</h2>
           <p>Linxira 面向 <strong>开发者、研究者与重度桌面用户</strong>：你希望 Agent 在自己的机器上直接干活，而不是把代码、数据与工作流交给一个封闭的云端工作区；同时桌面、输入法、游戏与日常软件也要完整。</p>
-          <p>很多系统要么只为人类桌面设计，要么把 Agent 锁在浏览器里。Linxira 的思路是：<strong>桌面完整保留</strong>（蓝牙 / WiFi / 打印 / 图形界面全部开箱即用），同时让 Agent 通过终端、文件与软件目录参与工作；<strong>权限边界、无头模式与快照回滚</strong>由系统兜底。它不是「给桌面加一个 AI 按钮」，而是把 Agent 当成一等用户。</p>
-          <p><strong>离线开箱即用，联网更完整</strong>：ISO 附带 Plasma 桌面与预装软件，无网也能进入可用系统；但绝大多数额外应用与第三方桌面仍需<strong>联网安装</strong>。校园网、内网环境请先确认网络可达。</p>
+          <p>很多系统要么只为人类桌面设计，要么把 Agent 锁在浏览器里。Linxira 保留完整桌面，同时让 Agent 通过终端、文件与软件目录参与工作，并用权限边界、无头模式与快照回滚兜底。<strong>离线开箱即用，联网更完整</strong>：ISO 附带 Plasma 桌面与预装软件，额外应用与第三方桌面需联网安装。</p>
         </div>
-        <div class="about-stats">
-          <div class="stat-card glass reveal reveal-d1"><div class="stat-num" data-count={ecosystem.catalogTotal}>0</div><div class="stat-label">软件目录</div></div>
-          <div class="stat-card glass reveal reveal-d2"><div class="stat-num" data-count={ecosystem.catalogReviewed}>0</div><div class="stat-label">已审核</div></div>
-          <div class="stat-card glass reveal reveal-d3"><div class="stat-num" data-count={ecosystem.packageTotal}>0</div><div class="stat-label">自研包</div></div>
-        </div>
+        <aside class="newbie-note">
+          <strong>Linux 新手？</strong>
+          <p>建议先从 <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a> 入门；熟悉 Linux 后，可先使用 <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> 等 Arch Linux 发行版，再使用 Linxira OS。推荐仅为独立建议，不代表隶属或背书。</p>
+        </aside>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 软件生态 -->
-  <section class="section-block section-block-alt">
-    <div class="section">
-      <div class="section-header">
-        <h2 class="section-title">软件生态</h2>
-        <p class="section-subtitle">审核目录覆盖日常、开发与 Agent 工作流</p>
-        <div class="section-divider"></div>
-      </div>
-      <a href="/zh/docs/ecosystem/" class="ecosystem-link glass reveal">
-        <h3>浏览完整软件目录 →</h3>
-        <p>{ecosystem.catalogTotal} 条软件目录（{ecosystem.catalogReviewed} 条已审核），{ecosystem.catalogCategories} 个分类：从浏览器办公到生信分析，从容器复现到 AI 编码与 Agent 工作流</p>
-        <div class="ecosystem-tags">
-          <span class="eco-tag">容器</span><span class="eco-tag">开发工具</span><span class="eco-tag">生信工作流</span><span class="eco-tag">科学计算</span><span class="eco-tag">AI 编码</span><span class="eco-tag">办公</span><span class="eco-tag">游戏</span>
+    <section class="section">
+      <header class="section-head">
+        <p class="eyebrow">05 · 软件生态</p>
+        <h2>软件生态</h2>
+        <p>审核目录覆盖日常、开发与 Agent 工作流。</p>
+      </header>
+      <a class="ecosystem-card glass" href="/zh/docs/ecosystem/">
+        <div>
+          <h3>浏览完整软件目录 →</h3>
+          <p>{ecosystem.catalogTotal} 条软件目录（{ecosystem.catalogReviewed} 条已审核），{ecosystem.catalogCategories} 个分类：从浏览器办公到生信分析，从容器复现到 AI 编码与 Agent 工作流。</p>
         </div>
-        <div class="eco-marquee">
-          <div class="eco-track">
-            <span>网络与浏览器</span><span>邮件与通信</span><span>办公</span><span>文档与阅读</span><span>密码与个人数据</span><span>图形、摄影与 CAD</span><span>视频与音频创作</span><span>媒体播放</span><span>文件与同步工具</span><span>开发应用</span><span>教育与地理</span><span>科学桌面应用</span><span>游戏</span><span>系统工具</span>
-            <span>网络与浏览器</span><span>邮件与通信</span><span>办公</span><span>文档与阅读</span><span>密码与个人数据</span><span>图形、摄影与 CAD</span><span>视频与音频创作</span><span>媒体播放</span><span>文件与同步工具</span><span>开发应用</span><span>教育与地理</span><span>科学桌面应用</span><span>游戏</span><span>系统工具</span>
-          </div>
-        </div>
-        <div class="eco-marquee">
-          <div class="eco-track rev">
-            <span>Firefox</span><span>Chromium</span><span>Thunderbird</span><span>LibreOffice</span><span>Krita</span><span>GIMP</span><span>Blender</span><span>OBS Studio</span><span>VLC</span><span>Syncthing</span><span>Nextcloud</span><span>Kate</span><span>Code - OSS</span><span>Docker</span><span>Podman</span><span>Distrobox</span><span>R</span><span>Python</span><span>Julia</span><span>Jupyter</span><span>RStudio</span><span>Steam</span><span>KeePassXC</span><span>DBeaver</span>
-            <span>Firefox</span><span>Chromium</span><span>Thunderbird</span><span>LibreOffice</span><span>Krita</span><span>GIMP</span><span>Blender</span><span>OBS Studio</span><span>VLC</span><span>Syncthing</span><span>Nextcloud</span><span>Kate</span><span>Code - OSS</span><span>Docker</span><span>Podman</span><span>Distrobox</span><span>R</span><span>Python</span><span>Julia</span><span>Jupyter</span><span>RStudio</span><span>Steam</span><span>KeePassXC</span><span>DBeaver</span>
-          </div>
+        <div class="tag-list">
+          <span>容器</span><span>开发工具</span><span>生信工作流</span><span>科学计算</span><span>AI 编码</span><span>办公</span><span>游戏</span>
         </div>
       </a>
-    </div>
-  </section>
+    </section>
 
-  <!-- 发布状态 -->
-  <section class="release-section">
-    <div class="section">
-      <div class="release-card glass reveal">
-        <h3>发布状态</h3>
-        <p><b>当前测试镜像</b>：<b>{releases.iso.filename}</b>（{releases.iso.sizeHuman}）。本版修复 Plasma 安装失败：catalog 3.6.1 把 <code>plasma-login-manager</code> 纳入 <code>desktop-plasma</code>，安装器不再报 <code>display manager unit is missing: plasmalogin.service</code>；中文安装继续默认启用 Fcitx5/Rime，Calamares 3.3.14-19 保持 <code>noexpand</code> 800x520 品牌布局。本版仍为测试镜像：GUI 安装与 UEFI 启动仍需实机复测。产品附加策略已明确：Zeta 仅桌面版通过 <code>linxira-zeta</code> 全家桶预装，服务器/最小安装和 WSL 不装；Bio SDK 不进入任何默认镜像。当前已发布镜像的附带状态以下载页为准。<b>WSL 镜像</b>（{releases.wsl.date}）同步发布。Arch 为滚动更新，旧镜像不保留、不提供下载。</p>
-        <a href="/zh/roadmap/" class="cta-ghost" style="padding:0.8rem 1.8rem;">查看发布路线图 →</a>
-        <a href="/zh/releases/" class="cta-ghost" style="padding:0.8rem 1.8rem;">发布日志</a>
-        <a href="/zh/gallery/" class="cta-ghost" style="padding:0.8rem 1.8rem;">亮点画廊</a>
-        <a href="/zh/security/" class="cta-ghost" style="padding:0.8rem 1.8rem;">安全中心</a>
-        <div class="release-status-line">
-          <span class="release-item">✅ 最新镜像批次完成（ISO {releases.iso.label} + WSL {releases.wsl.date}）</span>
-          <span class="release-item">🛠️ 后续版本由源码自建（<a href="/zh/docs/building/" style="color:var(--t-brand);">构建指南</a>）</span>
-          <span class="release-item">📦 {releases.iso.label} ISO 已上架 GitCode（LFS 直传）</span>
+    <section class="section section-muted">
+      <header class="section-head">
+        <p class="eyebrow">06 · 下载与发布</p>
+        <h2>下载与发布</h2>
+      </header>
+      <div class="release-card glass">
+        <span class="eyebrow">当前测试镜像</span>
+        <h3>{releases.iso.filename}</h3>
+        <p>{releases.iso.sizeHuman} · 桌面版预装 KDE Plasma、Fcitx5/Rime 与 Zeta；Bio SDK 不进入默认镜像。GUI 安装与 UEFI 启动仍在实机复测，详细修复项与已知问题见发布日志。WSL 镜像（{releases.wsl.date}）同步提供；Arch 为滚动更新，旧镜像不保留。</p>
+        <div class="release-actions">
+          <a class="cta" href="/zh/download/">下载 ISO</a>
+          <a class="cta-ghost" href="/zh/releases/">发布日志</a>
+          <a class="cta-ghost" href="/zh/roadmap/">路线图</a>
+          <a class="cta-ghost" href="/zh/security/">安全中心</a>
         </div>
+        <p class="release-extra">
+          Windows 用户：<a href="https://github.com/Linxira/linxira-wsl/releases" target="_blank" rel="noopener">获取 Linxira WSL 镜像（{releases.wsl.date}）→</a>
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Blog -->
-  <section class="blog-section">
-    <div class="section">
-      <div class="section-header">
-        <h2 class="section-title">最新动态</h2>
-        <p class="section-subtitle">项目公告和技术文章</p>
-        <div class="section-divider"></div>
-      </div>
+    <section class="section">
+      <header class="section-head section-head--row">
+        <div>
+          <p class="eyebrow">07 · 最新动态</p>
+          <h2>最新动态</h2>
+          <p>项目公告和技术文章 · 默认展示最近 3 篇</p>
+        </div>
+        <a class="view-all" href="/zh/blog/">查看全部文章 →</a>
+      </header>
       <div class="blog-grid">
         {blogPosts.map((p) => (
-          <a href={`/zh/blog/${p.slug}/`} class="blog-card glass reveal">
+          <a href={`/zh/blog/${p.slug}/`} class="blog-card glass">
             <div class="blog-date">{p.date}</div>
             <div class="blog-title">{p.zh.title}</div>
             <div class="blog-desc">{p.zh.desc}</div>
@@ -899,260 +235,113 @@ wsl -d linxira</code></pre>
           </a>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <nav class="site-footer__links" aria-label="页脚链接">
       <a href="/zh/docs/brand-assets/">品牌资产政策</a>
       <a href="/zh/characters/linxira/">林曦冉角色档案</a>
-      <a href="https://github.com/Linxira/.github/discussions" target="_blank" rel="noopener">GitHub Discussions（仅组织主页仓）</a>
+      <a href="https://github.com/Linxira/.github/discussions" target="_blank" rel="noopener">GitHub Discussions</a>
     </nav>
-    <p class="site-footer__legal">Linxira OS™ · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。</p>
+    <p class="site-footer__legal">© 2026 Linxira OS Project · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。</p>
     <p class="site-footer__legal">Linxira OS 直接基于 Arch Linux 构建，与 Arch Linux、Arch Linux ARM 无隶属关系，也未经其官方认可。Linux 是 Linus Torvalds 的注册商标。</p>
-    <p class="site-footer__legal">其他第三方名称、商标与标识归各自所有者。</p>
+    <p class="site-footer__legal">其他第三方名称、商标与标识归各自所有者；对 Linux Mint、CachyOS 等第三方项目的提及仅为独立建议，不代表隶属或背书。</p>
   </footer>
-
-  <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
-
-  <script>
-    // ---------- 滚动揭示 ----------
-    const revealEls = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      revealEls.forEach((el) => io.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add('in'));
-    }
-    // 兜底：任何原因导致观察器没触发（隐私插件、脚本被拦、极速跳转），
-    // 2.5s 后把视口内仍未显示的元素直接显示，绝不留空白区块。
-    setTimeout(() => {
-      document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
-      });
-    }, 2500);
-
-
-    // ---------- 粒子网络背景（+鼠标引力交互） ----------
-    const canvas = document.getElementById('particles');
-    if (canvas) {
-      const ctx = canvas.getContext('2d');
-      let W = 0, H = 0, particles = [];
-      const COUNT = window.innerWidth < 768 ? 40 : 80;
-      const LINK = 120;
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const mouse = { x: -9999, y: -9999 };
-
-      function resize() {
-        W = canvas.width = canvas.offsetWidth;
-        H = canvas.height = canvas.offsetHeight;
-      }
-      function spawn() {
-        particles = Array.from({ length: COUNT }, () => ({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          r: Math.random() * 1.6 + 0.8,
-        }));
-      }
-      function draw() {
-        ctx.clearRect(0, 0, W, H);
-        for (const p of particles) {
-          // 鼠标引力：靠近时轻微加速（科技互动感）
-          const dx = mouse.x - p.x, dy = mouse.y - p.y;
-          const md = Math.hypot(dx, dy);
-          if (md < 160 && md > 0.001) {
-            p.vx += (dx / md) * 0.02;
-            p.vy += (dy / md) * 0.02;
-          }
-          p.vx *= 0.99; p.vy *= 0.99;
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > W) p.vx *= -1;
-          if (p.y < 0 || p.y > H) p.vy *= -1;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(32,184,176,0.55)';
-          ctx.fill();
-        }
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const d = Math.hypot(dx, dy);
-            if (d < LINK) {
-              const a = 1 - d / LINK;
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = `rgba(32,184,176,${0.16 * a})`;
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
-          }
-        }
-        if (!reduceMotion) requestAnimationFrame(draw);
-      }
-      resize(); spawn(); draw();
-      window.addEventListener('resize', () => { resize(); spawn(); });
-      canvas.addEventListener('mousemove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-      });
-      canvas.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
-    }
-
-    // ---------- 终端打字机演示（循环执行命令序列） ----------
-    const termBody = document.getElementById('termBody');
-    // dataset 防重入: HMR/脚本重载不会叠加多个循环实例
-    if (termBody && !termBody.dataset.started && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      termBody.dataset.started = '1';
-      // 只列真实存在的命令（linxira-config 由 linxira-config-hub 包提供，
-      // headless/ssh/timeshift 都是它的真实子命令）。这里不伪造输出文本。
-      const termScript = [
-        { cmd: 'sudo pacman -Syu', out: '' },
-        { cmd: 'linxira-config status', out: '' },
-        { cmd: 'linxira-config headless on now', out: '' },
-        { cmd: 'linxira-config ssh on', out: '' },
-        { cmd: 'linxira-config timeshift status', out: '' },
-      ];
-      const typeSpeed = 26, holdMs = 1300, gapMs = 350, fullShowMs = 4500;
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-      (async () => {
-        while (true) {
-          termBody.innerHTML = ''; // 每轮干净起始
-          for (const s of termScript) {
-            const line = document.createElement('div');
-            line.className = 'term-line';
-            line.innerHTML = '<span class="term-prompt">$</span> <span class="term-typing"></span>';
-            termBody.appendChild(line);
-            const t = line.querySelector('.term-typing');
-            for (const ch of s.cmd) { t.textContent += ch; await sleep(typeSpeed); }
-            await sleep(gapMs);
-            const out = document.createElement('div');
-            out.className = 'term-out';
-            out.textContent = s.out;
-            termBody.appendChild(out);
-            termBody.scrollTop = termBody.scrollHeight;
-            await sleep(holdMs);
-          }
-          // 全部命令列完: 完整停留, 让人看清
-          await sleep(fullShowMs);
-        }
-      })();
-    }
-
-    // ---------- 数字滚动动画（count-up） ----------
-    const statEls = document.querySelectorAll('.stat-num[data-count]');
-    if (statEls.length && 'IntersectionObserver' in window) {
-      const animate = (el) => {
-        const target = parseInt(el.dataset.count, 10);
-        const dur = 1200;
-        const t0 = performance.now();
-        const step = (now) => {
-          const p = Math.min((now - t0) / dur, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      };
-      const sio = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { animate(e.target); sio.unobserve(e.target); } });
-      }, { threshold: 0.4 });
-      statEls.forEach((el) => sio.observe(el));
-    } else {
-      statEls.forEach((el) => { el.textContent = el.dataset.count; });
-    }
-
-    // ---------- 产品卡片 3D 倾斜跟随 + 光晕定位（hero 主打卡 + 大区卡） ----------
-    const cards = document.querySelectorAll('.pcard, .show-card');
-    if (cards.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      cards.forEach((card) => {
-        const onMove = (ev) => {
-          const r = card.getBoundingClientRect();
-          const px = (ev.clientX - r.left) / r.width;
-          const py = (ev.clientY - r.top) / r.height;
-          card.style.setProperty('--mx', `${px * 100}%`);
-          card.style.setProperty('--my', `${py * 100}%`);
-          const rx = (0.5 - py) * 10;
-          const ry = (px - 0.5) * 10;
-          card.style.transform = `translateY(-5px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        };
-        const onLeave = () => { card.style.transform = ''; };
-        card.addEventListener('mousemove', onMove);
-        card.addEventListener('mouseleave', onLeave);
-      });
-    }
-
-    // ---------- 亮点轮播（自动播放 · 箭头 / 指示点 / hover 暂停） ----------
-      const slideshow = document.getElementById('slideshow');
-    if (slideshow && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const slides = Array.from(slideshow.querySelectorAll('.slide'));
-      const dots = Array.from(slideshow.querySelectorAll('.slide-dots button'));
-      const prev = slideshow.querySelector('.nav-prev');
-      const next = slideshow.querySelector('.nav-next');
-      let cur = 0, timer = null;
-      const go = (n) => {
-        cur = (n + slides.length) % slides.length;
-        slides.forEach((s, i) => s.classList.toggle('active', i === cur));
-        dots.forEach((d, i) => d.classList.toggle('active', i === cur));
-      };
-      const play = () => { if (!timer) timer = setInterval(() => go(cur + 1), 5200); };
-      const pause = () => { if (timer) { clearInterval(timer); timer = null; } };
-      dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-      prev.addEventListener('click', () => go(cur - 1));
-      next.addEventListener('click', () => go(cur + 1));
-      slideshow.addEventListener('mouseenter', pause);
-      slideshow.addEventListener('mouseleave', play);
-      play();
-    }
-
-    // ---------- 滚动进度条 ----------
-    const progressBar = document.getElementById('scrollProgress');
-    const updateProgress = () => {
-      if (!progressBar) return;
-      const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      progressBar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
-
-    // ---------- 返回顶部按钮 ----------
-    const backTop = document.getElementById('backTop');
-    if (backTop) {
-      window.addEventListener('scroll', () => {
-        backTop.classList.toggle('show', window.scrollY > 600);
-      }, { passive: true });
-      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    }
-
-    // ---------- feature 卡片光标追光 ----------
-    const featureEls = document.querySelectorAll('.feature');
-    if (featureEls.length) {
-      featureEls.forEach((el) => {
-        el.addEventListener('mousemove', (ev) => {
-          const r = el.getBoundingClientRect();
-          el.style.setProperty('--fx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-          el.style.setProperty('--fy', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-        });
-      });
-    }
-
-    // ---------- hero 鼠标视差（微幅反向位移） ----------
-    const heroEl = document.querySelector('.hero');
-    const heroContent = document.querySelector('.hero-content');
-    if (heroEl && heroContent && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroEl.addEventListener('mousemove', (ev) => {
-        const r = heroEl.getBoundingClientRect();
-        const nx = (ev.clientX - r.left) / r.width - 0.5;
-        const ny = (ev.clientY - r.top) / r.height - 0.5;
-        heroContent.style.transform = 'translate(' + (nx * -12).toFixed(1) + 'px,' + (ny * -8).toFixed(1) + 'px)';
-      });
-      heroEl.addEventListener('mouseleave', () => { heroContent.style.transform = ''; });
-    }
-  </script>
 </body>
 </html>
+
+<style is:global>
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px); }
+  main { display: block; }
+  .hero { padding: clamp(6.5rem, 10vw, 8.5rem) 0 2.5rem; border-bottom: 1px solid var(--t-border-subtle); background: var(--t-bg); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .hero-copy { min-width: 0; }
+  .hero-copy h1 { margin: 0 0 1.25rem; font-size: clamp(2.35rem, 4.8vw, 3.5rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
+  .hero-accent { color: var(--t-brand) !important; }
+  .hero-lede { max-width: 58ch; margin: 0 0 1.75rem; color: var(--t-text-secondary); font-size: 1rem; line-height: 1.75; }
+  .hero-lede strong { color: var(--t-text); }
+  .hero-lede code { font-family: var(--t-font-mono); font-size: .9em; color: var(--t-brand); background: var(--t-surface-2); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .hero-aside { min-width: 0; }
+  .install-card { overflow: hidden; }
+  .install-bar { display: flex; align-items: center; gap: .6rem; padding: .75rem 1rem; border-bottom: 1px solid var(--t-border-subtle); background: var(--t-surface-2); color: var(--t-text-muted); font-family: var(--t-font-mono); font-size: 12px; }
+  .install-card pre { margin: 0; padding: 1.1rem 1.15rem; background: var(--t-code-bg); overflow-x: auto; }
+  .install-card code { background: none; padding: 0; color: var(--t-text-secondary); font-family: var(--t-font-mono); font-size: .84rem; line-height: 1.9; }
+  .install-card code span { color: var(--t-brand); font-weight: 700; }
+  .hero-metrics { margin-top: clamp(2rem, 4vw, 3rem); }
+  .section { max-width: 1120px; margin: 0 auto; padding: clamp(3.5rem, 6vw, 5rem) clamp(16px, 4vw, 24px); }
+  .section-muted { background: var(--t-bg-deep); max-width: none; padding-left: 0; padding-right: 0; }
+  .section-muted > * { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: clamp(16px, 4vw, 24px); padding-right: clamp(16px, 4vw, 24px); }
+  .section-head { margin-bottom: 1.75rem; }
+  .section-head--row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .eyebrow { margin: 0 0 .55rem; color: var(--t-brand); font-family: var(--t-font-mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .section-head h2, .about-copy h2 { margin: 0 0 .5rem; font-size: clamp(1.65rem, 2.6vw, 2.15rem); line-height: 1.2; letter-spacing: -.025em; }
+  .section-head > p:last-child, .section-head > div > p:last-child { margin: 0; color: var(--t-text-secondary); font-size: .96rem; line-height: 1.65; max-width: 68ch; }
+  .command-card { overflow: hidden; }
+  .command-bar { display: flex; align-items: center; gap: .6rem; padding: .75rem 1rem; border-bottom: 1px solid var(--t-border-subtle); background: var(--t-surface-2); color: var(--t-text-muted); font-family: var(--t-font-mono); font-size: 12px; }
+  .term-dots { display: inline-flex; gap: 6px; }
+  .term-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--t-border-strong); display: block; }
+  .term-dots i:first-child { background: var(--t-danger); }
+  .term-dots i:nth-child(2) { background: var(--t-warning); }
+  .term-dots i:nth-child(3) { background: var(--t-success); }
+  .command-list { display: flex; flex-direction: column; }
+  .command-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1rem; align-items: baseline; padding: .9rem 1.15rem; border-bottom: 1px solid var(--t-border-subtle); }
+  .command-row:last-child { border-bottom: 0; }
+  .command-row code { background: none; color: var(--t-text); font-family: var(--t-font-mono); font-size: .84rem; white-space: pre-wrap; word-break: break-word; }
+  .command-row code span { color: var(--t-brand); font-weight: 700; }
+  .command-row > span { color: var(--t-text-secondary); font-size: .875rem; line-height: 1.55; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .product-card { display: flex; flex-direction: column; gap: .65rem; padding: 1.35rem; text-decoration: none; min-width: 0; }
+  .product-head { display: flex; align-items: center; gap: .65rem; }
+  .product-head img { width: 36px; height: 36px; border-radius: 8px; object-fit: contain; }
+  .product-head h3 { margin: 0; color: var(--t-text); font-size: 1.08rem; font-weight: 600; }
+  .product-card p { margin: 0; flex: 1; color: var(--t-text-secondary); font-size: .9rem; line-height: 1.65; }
+  .link-arrow { color: var(--t-brand); font-size: .84rem; font-weight: 600; }
+  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .feature { padding: 1.4rem; }
+  .feature-num { display: inline-block; margin-bottom: .75rem; padding: .18rem .45rem; border: 1px solid var(--t-border-subtle); border-radius: 6px; color: var(--t-brand); font-family: var(--t-font-mono); font-size: 11px; letter-spacing: .06em; }
+  .feature h3 { margin: 0 0 .45rem; color: var(--t-text); font-size: 1.05rem; font-weight: 600; }
+  .feature p { margin: 0; color: var(--t-text-secondary); font-size: .9rem; line-height: 1.7; }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .about-copy p:not(.eyebrow) { margin: 0 0 1rem; color: var(--t-text-secondary); font-size: .96rem; line-height: 1.75; }
+  .about-copy strong { color: var(--t-text); }
+  .newbie-note { padding: 1.2rem 1.25rem; border: 1px solid var(--t-border-subtle); border-left: 3px solid var(--t-brand); border-radius: 8px; background: var(--t-surface); }
+  .newbie-note strong { display: block; margin-bottom: .4rem; color: var(--t-text); font-size: .95rem; }
+  .newbie-note p { margin: 0; color: var(--t-text-secondary); font-size: .875rem; line-height: 1.7; }
+  .ecosystem-card { display: flex; flex-direction: column; gap: 1rem; padding: 1.4rem; text-decoration: none; }
+  .ecosystem-card h3 { margin: 0 0 .35rem; color: var(--t-text); font-size: 1.08rem; font-weight: 600; }
+  .ecosystem-card p { margin: 0; color: var(--t-text-secondary); font-size: .92rem; line-height: 1.65; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .tag-list span, .blog-tag { display: inline-block; padding: .2rem .6rem; border: 1px solid var(--t-border-subtle); border-radius: 999px; background: color-mix(in oklab, var(--t-brand) 8%, transparent); color: var(--t-brand); font-size: .75rem; font-weight: 500; }
+  .release-card { padding: 1.5rem; }
+  .release-card h3 { margin: 0 0 .5rem; color: var(--t-text); font-size: 1.2rem; font-weight: 600; word-break: break-word; }
+  .release-card > p { margin: 0 0 1rem; color: var(--t-text-secondary); font-size: .92rem; line-height: 1.7; max-width: 82ch; }
+  .release-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1rem; }
+  .release-extra { margin: 0 !important; font-size: .875rem !important; }
+  .release-extra a { color: var(--t-brand); font-weight: 500; text-decoration: none; }
+  .release-extra a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .view-all { color: var(--t-brand); font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .view-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .blog-card { display: flex; flex-direction: column; padding: 1.25rem; text-decoration: none; min-width: 0; }
+  .blog-date { margin-bottom: .45rem; color: var(--t-text-muted); font-family: var(--t-font-mono); font-size: .72rem; }
+  .blog-title { margin-bottom: .45rem; color: var(--t-text); font-size: 1.02rem; font-weight: 600; line-height: 1.45; }
+  .blog-desc { flex: 1; color: var(--t-text-secondary); font-size: .875rem; line-height: 1.65; }
+  .blog-tag { align-self: flex-start; margin-top: .85rem; }
+  .blog-tag.tech { background: color-mix(in oklab, var(--t-signal) 10%, transparent); color: var(--t-signal); border-color: color-mix(in oklab, var(--t-signal) 22%, transparent); }
+  .site-footer { padding: 2.5rem 1.5rem 2.7rem; border-top: 1px solid var(--t-border-subtle); background: var(--t-bg-deep); color: var(--t-text-muted); text-align: center; font-size: .8rem; line-height: 1.75; }
+  .site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.35rem; margin-bottom: .6rem; font-size: .82rem; }
+  .site-footer__links a { color: var(--t-brand); text-decoration: none; }
+  .site-footer__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .site-footer__legal { margin: .25rem auto; max-width: 82ch; }
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .product-grid, .blog-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .command-row { grid-template-columns: 1fr; gap: .25rem; }
+    .section-head--row { flex-direction: column; align-items: flex-start; }
+  }
+</style>

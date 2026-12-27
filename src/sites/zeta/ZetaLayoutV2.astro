@@ -2,7 +2,7 @@
 import Navbar from "../../components/Navbar.astro";
 import "../../styles/linxira-theme.css";
 import "../../styles/linxira-fonts.css";
-import "../../styles/signal-room.css";
+import "../../styles/linxira-clean.css";
 interface Props {
 	lang: "zh" | "en";
 	title: string;
@@ -46,7 +46,7 @@ const base = zh ? "/zeta/zh" : "/zeta/en";
 		(function () {
 			var saved = null;
 			try { saved = localStorage.getItem('linxira-theme'); } catch (e) {}
-			document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+			document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
 			document.documentElement.classList.add('js');
 		})();
 	</script>

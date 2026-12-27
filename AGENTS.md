@@ -35,6 +35,7 @@ src/
   posts/                     新博客 Markdown 唯一来源：<slug>.zh.md + <slug>.en.md
   content/                   Astro 内容集合：仅 docs/（文档页内容）；_legacy/ 为已迁移旧稿，不生成路由
 public/                      静态资源（`public/bio-sdk/`、`public/packages/` 为独立产物，不经 Astro 编译；`public/assets/characters/linxira/` 存放 V2 当前主图、额外展示预览与 LICENSE.md，`archive/v1-deprecated/` 存放 CC BY-NC-SA 4.0 的 V1 废稿存档）
+styles/linxira-clean.css    非 BioSDK 页面统一风格层（StyleKit Corporate Clean × Linxira 品牌色；浅色默认 + 深色第二主题）。BioSDK 不导入此文件，保持自身样式。
 .github/workflows/deploy.yml 推送 master 自动构建部署
 ```
 

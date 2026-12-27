@@ -16,7 +16,7 @@ interface Props {
 import "../styles/linxira-theme.css";
 import "../styles/linxira-fonts.css";
 import "../styles/linxira-components.css";
-import "../styles/signal-room.css";
+import "../styles/linxira-clean.css";
 const { title, lang = "zh", canonical } = Astro.props;
 const zh = lang === "zh";
 const siteDefault = zh
@@ -39,11 +39,11 @@ const description = Astro.props.description?.trim() || siteDefault;
 <link rel="alternate" type="application/rss+xml" title="Linxira OS Blog (English)" href="/en/rss.xml" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <script is:inline>
-  /* 首帧前应用主题，避免刷新闪白。默认深色；用户手动切换后记住选择。 */
+  /* 首帧前应用主题，避免刷新闪白。默认浅色（Corporate Clean）；用户手动切换后记住选择。 */
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('linxira-theme'); } catch (e) {}
-    document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
     document.documentElement.classList.add('js');
   })();
 </script>
