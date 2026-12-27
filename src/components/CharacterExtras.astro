@@ -15,27 +15,26 @@ const registerUrl = "https://github.com/Linxira/linxira-artwork/blob/master/char
 
 const copy = zh
   ? {
-      title: "林曦冉 V2 额外展示 — 干净图、待补槽位与编号",
-      description: "林曦冉 V2 额外展示：仅展示无 Logo 干净版 V2-08/09/10/13-16；V2-17 主视图、V2-18 标准证件照、V2-19 Live2D 主底稿为待补编号槽位。",
+      title: "林曦冉 V2 额外展示 — 干净图、主视图/证件照与待补槽位",
+      description: "林曦冉 V2 额外展示：仅展示无 Logo 干净版 V2-17 主视图、V2-18 标准证件照、V2-08/09/10/13-16；仅 V2-19 Live2D 主底稿为待补编号槽位。",
       kicker: "EXTRA SHOWCASE · CLEAN ONLY",
       heading: "额外展示（默认仅干净版）",
       intro: "V2 角色档案的扩展内容。默认公开展示面只放无 Logo 干净图；带发夹、胸牌、挂绳工牌的旧图已从公开页面撤下，保留在美术源仓。",
       cleanTitle: "展示规则：默认只放无 Logo 干净版",
-      cleanNotice: "官网默认展示面只使用无 Logo、无发夹、无胸牌、无挂绳工牌的干净图。带标识的 V2-01～V2-07、V2-11、V2-12 仅保留在美术源仓，不在公开页展示。已预留编号槽位：V2-17 主视图、V2-18 标准证件照、V2-19 Live2D 主底稿，待补后按位替换。",
+      cleanNotice: "官网默认展示面只使用无 Logo、无发夹、无胸牌、无挂绳工牌的干净图。带标识的 V2-01～V2-07、V2-11、V2-12 仅保留在美术源仓，不在公开页展示。V2-17 主视图与 V2-18 标准证件照已补入；仅剩 V2-19 Live2D 主底稿待补，当前以编号占位显示。",
       backCta: "返回 V2 角色档案 →",
       archiveCta: "V1 废稿存档（CC BY-NC-SA 4.0）→",
       licenseCta: "角色美术许可 LICENSE.md",
       registerCta: "图像编号与登记表",
-      mainTitle: "主宣传人设图 · V2-08",
-      mainDesc: "当前公开的主宣传/主力人设图：无 Logo 干净长狼尾三视图。V2-17 无 Logo 单张主视图待补，到位后替换角色页主图槽位，并与本图共同承担主宣传。",
-      mainCaption: "V2-08 · 主宣传人设图（干净版）",
-      mainAlt: "林曦冉 V2 主宣传人设三视图，无 Logo 干净版：正面、侧面、背面长狼尾造型",
-      pendingTitle: "待补干净版槽位（V2-17 / V2-18 / V2-19）",
-      pendingDesc: "后续将补入无 Logo 主视图、无 Logo 标准证件照、无 Logo Live2D 主底稿；当前以编号占位显示，不放置带标识旧图。",
+      mainTitle: "主视图 · V2-17",
+      mainDesc: "角色档案页顶部主图 / 主宣传主位：无 Logo 干净版单张主视图（864×1152）。",
+      mainImage: `${artBase}/linxira-main-clean-v2.webp`,
+      mainCaption: "V2-17 · 主视图（无 Logo 干净版）",
+      mainAlt: "林曦冉 V2 主视图，无 Logo 干净版：动态站姿手持透明平板，蜜桃杏狼尾长发与奶白深墨机能外套",
+      pendingTitle: "待补干净版槽位 · V2-19",
+      pendingDesc: "仅剩无 Logo Live2D 主底稿 V2-19 待补；当前以编号占位显示，不放置带标识旧图。现有 V2-10 耳机配件干净透明底稿继续公开作为备用。",
       pending: [
-        ["V2-17", "主视图", "单张无 Logo 主视觉 · 待补", "角色档案页顶部主图 / 主宣传主位"],
-        ["V2-18", "标准证件照", "无 Logo 干净版 · 待补", "角色档案页 01 标准证件页"],
-        ["V2-19", "Live2D 主底稿", "无 Logo 透明底稿 · 待补", "额外展示 Live2D 主槽位；现有 V2-10 耳机版备用"],
+        ["V2-19", "Live2D 主底稿", "无 Logo 透明底稿 · 待补", "额外展示 Live2D 主槽位；现有 V2-10 耳机版继续作为干净备用"],
       ],
       scenesTitle: "干净场景 · V2-13～V2-16",
       scenesDesc: "四张场景均无发夹、胸牌或挂绳工牌。",
@@ -45,40 +44,41 @@ const copy = zh
         ["V2-15", "户外乡野", "Countryside", `${artBase}/extras/linxira-scene-countryside-v2.webp`, "林曦冉在户外乡野小路上行走"],
         ["V2-16", "茶点房", "Tea Room", `${artBase}/extras/linxira-scene-tea-room-v2.webp`, "林曦冉在暖色茶点房桌边喝茶"],
       ],
-      cleanAssetsTitle: "其余干净素材 · V2-09 / V2-10",
-      cleanAssetsDesc: "Q版三视图为无标识干净版；V2-10 为无发夹/无胸牌的透明耳机配件底稿，作为 Live2D 主底稿到位前的干净备用。",
+      cleanAssetsTitle: "其余干净素材 · V2-08 / 09 / 10 / 18",
+      cleanAssetsDesc: "干净人设三视图（V2-08）、Q版三视图（V2-09）、透明耳机配件底稿（V2-10，干净备用）与标准证件照（V2-18）。",
       cleanAssets: [
-        ["V2-09", "Q版三视图", "Chibi Turnaround · clean", `${artBase}/extras/linxira-turnaround-chibi-v2.webp`, null, "林曦冉 Q版正面、侧面、背面三视图，无标识干净版"],
-        ["V2-10", "透明底稿 · 耳机配件版", "Live2D base · headphones · clean fallback", `${artBase}/extras/linxira-live2d-base-headphones-v2.webp`, `${artworkRepo}/linxira-live2d-base-headphones-v2.png`, "林曦冉透明背景耳机配件版全身底稿，无发夹与胸牌"],
+        ["V2-08", "主宣传人设图", "Clean character sheet", `${artBase}/extras/linxira-turnaround-longhair-v2.webp`, null, "林曦冉 V2 主宣传人设三视图，无 Logo 干净版", 1600, 900],
+        ["V2-09", "Q版三视图", "Chibi turnaround · clean", `${artBase}/extras/linxira-turnaround-chibi-v2.webp`, null, "林曦冉 Q版正面、侧面、背面三视图，无标识干净版", 1600, 900],
+        ["V2-10", "透明底稿 · 耳机配件版", "Live2D base · headphones · clean fallback", `${artBase}/extras/linxira-live2d-base-headphones-v2.webp`, `${artworkRepo}/linxira-live2d-base-headphones-v2.png`, "林曦冉透明背景耳机配件版全身底稿，无发夹与胸牌", 1200, 1600],
+        ["V2-18", "标准证件照", "Clean ID photo", `${artBase}/linxira-id-photo-clean-v2.webp`, null, "林曦冉 V2 标准证件照，无 Logo 干净版", 864, 1152],
       ],
       rawCta: "原始透明 PNG ↗",
-      footerNote: "V2 公开图仅展示无 Logo 干净版；带标识原图保留在美术源仓。V2 角色美术遵循项目私有 LICENSE.md，V1 废稿按 CC BY-NC-SA 4.0 存档。图像编号、逐图标识核对与待补槽位见 IMAGE-REGISTER.md。",
+      footerNote: "V2 公开图仅展示无 Logo 干净版；带标识原图保留在美术源仓。V2-17 主视图与 V2-18 标准证件照已补入；仅 V2-19 Live2D 主底稿待补。V2 角色美术遵循项目私有 LICENSE.md，V1 废稿按 CC BY-NC-SA 4.0 存档。图像编号、逐图标识核对与待补槽位见 IMAGE-REGISTER.md。",
       home: "返回首页",
       brand: "品牌资产",
       allSource: "查看美术仓原图目录 ↗",
     }
   : {
-      title: "Linxira V2 Extra Showcase — Clean Art, Pending Slots & Numbering",
-      description: "Linxira V2 extra showcase: clean no-logo artwork only (V2-08/09/10/13-16); V2-17 main view, V2-18 ID photo and V2-19 Live2D main base are pending numbered slots.",
+      title: "Linxira V2 Extra Showcase — Clean Art, Main View/ID Photo & Pending Slot",
+      description: "Linxira V2 extra showcase: clean no-logo V2-17 main view, V2-18 standard ID photo, V2-08/09/10/13-16; only V2-19 Live2D main base remains a pending numbered slot.",
       kicker: "EXTRA SHOWCASE · CLEAN ONLY",
       heading: "Extra Showcase (clean-only default)",
       intro: "Extended V2 character materials. Default public surfaces show clean no-logo artwork only; marked images with hair clips, chest badges or lanyard IDs are removed from public pages and kept in the artwork source repository.",
       cleanTitle: "Display rule: clean no-logo artwork only by default",
-      cleanNotice: "Default public surfaces use clean artwork only — no logo, hair clip, chest badge or lanyard ID. Marked sources V2-01–V2-07, V2-11 and V2-12 stay in the artwork source repository and are not shown on public pages. Numbered slots are reserved for V2-17 main view, V2-18 ID photo and V2-19 Live2D main base, to be replaced in place when supplied.",
+      cleanNotice: "Default public surfaces use clean artwork only — no logo, hair clip, chest badge or lanyard ID. Marked sources V2-01–V2-07, V2-11 and V2-12 stay in the artwork source repository and are not shown on public pages. Clean V2-17 main view and V2-18 standard ID photo are supplied; only V2-19 Live2D main base remains pending and shown as a numbered placeholder.",
       backCta: "Back to the V2 character dossier →",
       archiveCta: "V1 deprecated draft archive (CC BY-NC-SA 4.0) →",
       licenseCta: "Character artwork LICENSE.md",
       registerCta: "Image numbering & register",
-      mainTitle: "Primary Promotional Sheet · V2-08",
-      mainDesc: "Current public primary promotional asset: the clean no-logo long wolf-cut turnaround. The clean single-view main image V2-17 is pending; once supplied it replaces the dossier hero slot and joins this sheet as the primary promotion.",
-      mainCaption: "V2-08 · Primary promo character sheet (clean)",
-      mainAlt: "Linxira V2 primary promotional clean turnaround, no logo: front, side and back long wolf-cut views",
-      pendingTitle: "Pending clean slots (V2-17 / V2-18 / V2-19)",
-      pendingDesc: "Clean main view, clean ID photo and clean Live2D main base will be supplied later; numbered placeholders are shown now, with no marked originals displayed.",
+      mainTitle: "Main View · V2-17",
+      mainDesc: "Character dossier hero / primary promo main position: clean no-logo single-view main image (864×1152).",
+      mainImage: `${artBase}/linxira-main-clean-v2.webp`,
+      mainCaption: "V2-17 · Main view (clean no-logo version)",
+      mainAlt: "Linxira V2 main view, clean no-logo version: dynamic pose holding a transparent tablet, peach-apricot long wolf-cut hair and cream/deep-ink tech jacket",
+      pendingTitle: "Pending clean slot · V2-19",
+      pendingDesc: "Only the clean Live2D main base V2-19 remains pending; a numbered placeholder is shown now without displaying marked originals. Current V2-10 headphones clean transparent base remains public as a clean fallback.",
       pending: [
-        ["V2-17", "Main View", "Single clean no-logo key visual · pending", "Character dossier hero slot / primary promo main position"],
-        ["V2-18", "Standard ID Photo", "Clean no-logo version · pending", "Character dossier 01 ID sheet"],
-        ["V2-19", "Live2D Main Base", "Clean transparent base · pending", "Extra showcase Live2D main slot; current V2-10 headphones base as clean fallback"],
+        ["V2-19", "Live2D Main Base", "Clean transparent base · pending", "Extra showcase Live2D main slot; current V2-10 headphones base stays as clean fallback"],
       ],
       scenesTitle: "Clean Scenes · V2-13–V2-16",
       scenesDesc: "All four scenes have no hair clip, chest badge or lanyard ID.",
@@ -88,14 +88,16 @@ const copy = zh
         ["V2-15", "Countryside", "户外乡野", `${artBase}/extras/linxira-scene-countryside-v2.webp`, "Linxira walking along a countryside path"],
         ["V2-16", "Tea Room", "茶点房", `${artBase}/extras/linxira-scene-tea-room-v2.webp`, "Linxira having tea in a warm tea room"],
       ],
-      cleanAssetsTitle: "Other Clean Assets · V2-09 / V2-10",
-      cleanAssetsDesc: "The chibi turnaround is a clean no-mark version; V2-10 is a clean transparent headphones base with no hair clip or badge, kept as a clean fallback until the Live2D main base arrives.",
+      cleanAssetsTitle: "Other Clean Assets · V2-08 / 09 / 10 / 18",
+      cleanAssetsDesc: "Clean character sheet (V2-08), chibi turnaround (V2-09), transparent headphones base (V2-10, clean fallback) and standard ID photo (V2-18).",
       cleanAssets: [
-        ["V2-09", "Chibi Turnaround", "Q版三视图 · clean", `${artBase}/extras/linxira-turnaround-chibi-v2.webp`, null, "Linxira chibi front, side and back turnaround, clean no-mark version"],
-        ["V2-10", "Transparent Base · Headphones", "耳机配件版 · clean fallback", `${artBase}/extras/linxira-live2d-base-headphones-v2.webp`, `${artworkRepo}/linxira-live2d-base-headphones-v2.png`, "Linxira transparent full-body base with headphones accessory, no hair clip or badge"],
+        ["V2-08", "Primary Promo Character Sheet", "Clean character sheet", `${artBase}/extras/linxira-turnaround-longhair-v2.webp`, null, "Linxira V2 primary promotional clean character turnaround, no logo: front, side and back long wolf-cut views", 1600, 900],
+        ["V2-09", "Chibi Turnaround", "Q版三视图 · clean", `${artBase}/extras/linxira-turnaround-chibi-v2.webp`, null, "Linxira chibi front, side and back turnaround, clean no-mark version", 1600, 900],
+        ["V2-10", "Transparent Base · Headphones", "耳机配件版 · clean fallback", `${artBase}/extras/linxira-live2d-base-headphones-v2.webp`, `${artworkRepo}/linxira-live2d-base-headphones-v2.png`, "Linxira transparent full-body base with headphones accessory, no hair clip or badge", 1200, 1600],
+        ["V2-18", "Standard ID Photo", "Clean ID photo", `${artBase}/linxira-id-photo-clean-v2.webp`, null, "Linxira V2 standard ID portrait, clean no-logo version", 864, 1152],
       ],
       rawCta: "Original transparent PNG ↗",
-      footerNote: "Public V2 images show clean no-logo artwork only; marked originals remain in the artwork source repository. Current V2 character artwork follows the project-private LICENSE.md while V1 drafts are archived under CC BY-NC-SA 4.0. See IMAGE-REGISTER.md for image numbers, per-image mark audit and pending slots.",
+      footerNote: "Public V2 images show clean no-logo artwork only; marked originals remain in the artwork source repository. V2-17 main view and V2-18 standard ID photo are supplied; only V2-19 Live2D main base remains pending. Current V2 character artwork follows the project-private LICENSE.md while V1 drafts are archived under CC BY-NC-SA 4.0. See IMAGE-REGISTER.md for image numbers, per-image mark audit and pending slots.",
       home: "Home",
       brand: "Brand assets",
       allSource: "Browse artwork sources ↗",
@@ -130,8 +132,8 @@ const copy = zh
       <section class="ext-section">
         <h2>{copy.mainTitle}</h2>
         <p>{copy.mainDesc}</p>
-        <figure class="ext-key">
-          <img src={`${artBase}/extras/linxira-turnaround-longhair-v2.webp`} alt={copy.mainAlt} width="1600" height="900" loading="lazy" decoding="async" />
+        <figure class="ext-key ext-key--portrait">
+          <img src={copy.mainImage} alt={copy.mainAlt} width="864" height="1152" loading="lazy" decoding="async" />
           <figcaption>{copy.mainCaption}</figcaption>
         </figure>
       </section>
@@ -139,7 +141,7 @@ const copy = zh
       <section class="ext-section">
         <h2>{copy.pendingTitle}</h2>
         <p>{copy.pendingDesc}</p>
-        <div class="ext-grid ext-grid--three">
+        <div class="ext-grid ext-grid--two">
           {copy.pending.map(([id, title, sub, note]) => (
             <figure class="ext-card ext-slot">
               <div class="ext-slot__body">
@@ -170,12 +172,12 @@ const copy = zh
         <h2>{copy.cleanAssetsTitle}</h2>
         <p>{copy.cleanAssetsDesc}</p>
         <div class="ext-grid ext-grid--two">
-          {copy.cleanAssets.map(([id, title, sub, src, raw, alt]) => (
+          {copy.cleanAssets.map(([id, title, sub, src, raw, alt, w, h]) => (
             <figure class:list={["ext-card", raw ? "ext-card--alpha" : ""]}>
               {raw ? (
-                <div class="ext-alpha"><img src={src} alt={alt} width="1200" height="1600" loading="lazy" decoding="async" /></div>
+                <div class="ext-alpha"><img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" /></div>
               ) : (
-                <img src={src} alt={alt} width="1600" height="900" loading="lazy" decoding="async" />
+                <img class="ext-asset-img" src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
               )}
               <figcaption>
                 <strong>{id} · {title}</strong><span>{sub}</span>
@@ -219,6 +221,7 @@ const copy = zh
   .ext-section h2 { margin: 0 0 .45rem; color: var(--t-text); font-size: clamp(1.25rem, 2.3vw, 1.7rem); }
   .ext-section > p { max-width: 74ch; margin: 0 0 1.1rem; color: var(--t-text-secondary); font-size: .88rem; line-height: 1.8; }
   .ext-key { margin: 0 auto; max-width: 760px; border: 1px solid var(--sr-line); background: var(--t-surface); overflow: hidden; }
+  .ext-key--portrait { max-width: 420px; }
   .ext-key img { display: block; width: 100%; height: auto; }
   .ext-key figcaption { padding: .7rem .9rem; border-top: 1px solid var(--sr-line); color: var(--t-text-muted); font-family: var(--t-font-mono); font-size: .64rem; letter-spacing: .05em; }
   .ext-grid { display: grid; gap: 1rem; align-items: start; }
@@ -226,6 +229,7 @@ const copy = zh
   .ext-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ext-card { margin: 0; border: 1px solid var(--sr-line); background: var(--t-surface); overflow: hidden; }
   .ext-card img { display: block; width: 100%; height: auto; }
+  .ext-card .ext-asset-img { width: auto; max-width: 100%; max-height: 460px; margin: 0 auto; background: #f4f7f6; }
   .ext-card figcaption { display: flex; flex-direction: column; gap: .22rem; padding: .8rem .9rem; }
   .ext-card figcaption strong { color: var(--t-text); font-size: .9rem; }
   .ext-card figcaption span { color: var(--t-text-muted); font-family: var(--t-font-mono); font-size: .64rem; }
