@@ -11,6 +11,7 @@ const zh = lang === "zh";
 const base = zh ? "/zh" : "/en";
 const briefUrl = "https://github.com/Linxira/linxira-artwork/blob/master/characters/linxira.md";
 const trademarksUrl = "https://github.com/Linxira/linxira-artwork/blob/master/TRADEMARKS.md";
+const characterLicenseUrl = "https://github.com/Linxira/linxira-artwork/blob/master/characters/linxira/LICENSE.md";
 const artBase = "/assets/characters/linxira";
 
 const copy = zh
@@ -40,17 +41,23 @@ const copy = zh
       sourceBrief: "文字设定源文件",
       draftStatus: "V2 当前稿 · 持续描改",
       aiTag: "V2 当前稿",
-      aiNotice: "本页角色图由 Nano Banana 3 生成，属于当前 V2 稿；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。发卡与胸牌等品牌标识属于可选细节，并非每张图都必须出现；需要时由后期手动叠加官方 Origin Frame / Zeta LZ 资产。历史 V1 废稿已归档，并按 CC BY-NC-SA 4.0 授权。",
-      frameCode: "LINXIRA // FRAME 001",
-      frameFoot: "NANO BANANA 3 · V2 CURRENT",
-      heroImage: `${artBase}/linxira-fullbody-v2.jpeg`,
-      heroAlt: "林曦冉 V2 全身立绘，蜜桃杏狼尾长发、奶白与深墨机能外套及百褶短裙，Nano Banana 3 生成",
+      aiNotice: "默认公开展示面只使用无 Logo 干净版：带发夹、胸牌或挂绳工牌的 V2 原图已从公开页撤下，保留在美术源仓。当前主宣传为 V2-08 干净人设图；无 Logo 主视图 V2-17、标准证件照 V2-18、Live2D 主底稿 V2-19 待补，页面以编号占位显示。本页图像由 Nano Banana 3 生成，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。历史 V1 废稿已归档，并按 CC BY-NC-SA 4.0 授权。",
+      promoKicker: "PRIMARY PROMO · CLEAN CHARACTER SHEET",
+      promoTitle: "主宣传人设图",
+      promoDesc: "当前主宣传与主力宣传点（V2-08）：不带 Logo、发夹、胸牌与挂绳工牌的干净人设三视图。品牌 Logo 与产品标识属于独立版面层，不要求烘焙进角色样貌图。无 Logo 单张主视图 V2-17 待补，到位后替换角色页顶部主图槽位。",
+      promoAlt: "林曦冉 V2 主宣传人设三视图，无 Logo 干净版：正面、侧面、背面长狼尾造型",
+      promoCaption: "V2-08 · 主宣传人设图（干净版）",
+      promoNote: "V2-08 · CLEAN · PRIMARY PROMO",
+      frameCode: "V2-17 // MAIN VIEW SLOT",
+      frameFoot: "PENDING CLEAN ART",
+      heroPendingTitle: "主视图 · 无 Logo 干净版待补",
+      heroPendingDesc: "该槽位预留给单张无 Logo 主视图（V2-17）；到位后替换为角色页主图。当前主宣传由下方 V2-08 干净人设图承担。",
       idTitle: "标准证件页",
-      idDesc: "正面标准证件照（V2 当前稿）。图片由 Nano Banana 3 生成；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
-      idAlt: "林曦冉 V2 标准证件照，正面微笑，蜜桃杏狼尾长发与奶白深墨机能外套，Nano Banana 3 生成",
-      idImage: `${artBase}/linxira-id-photo-v2.jpeg`,
-      idPlateCode: "ID SHEET // PORTRAIT",
-      idNote: "NANO BANANA 3 · V2 CURRENT",
+      idDesc: "正面标准证件照（无 Logo 干净版待补）。当前显示 V2-18 编号占位；原带发夹与胸牌的 V2-03 证件照已从公开页撤下。",
+      idPendingTitle: "标准证件照 · 无 Logo 干净版待补",
+      idPendingDesc: "该槽位预留给无 Logo 标准证件照（V2-18）；到位后替换此占位并恢复标准证件页展示。",
+      idPlateCode: "V2-18 // PENDING CLEAN ID",
+      idNote: "PENDING · NO LOGO REQUIRED",
       idNoteTitle: "档案要点",
       idNotes: [
         ["规范名", "林曦冉（Linxira）"],
@@ -58,46 +65,56 @@ const copy = zh
         ["唯一角色", "Linxira OS、Zeta 与 Linxira 模型家族共用"],
         ["外观方向", "蜜桃杏狼尾长发、奶白/深墨机能外套与百褶裙、透明平板；青绿/珊瑚为配件产品色（V2 当前稿）"],
         ["图像生成", "Nano Banana 3（V2）；细节待 AI 重绘与数位屏手绘描改"],
-        ["图像许可", "V2 当前稿：Linxira 自有协议；V1 废稿：CC BY-NC-SA 4.0"],
+        ["公开图像", "默认只展示无 Logo 干净版；V2-17 主视图 / V2-18 证件照 / V2-19 Live2D 待补"],
+        ["图像许可", "V2 当前稿：Linxira 角色美术自有协议（LICENSE.md）；V1 废稿：CC BY-NC-SA 4.0"],
         ["来源", "linxira-artwork/characters/linxira.md"],
       ],
-      conceptTitle: "概念图与场景图",
-      conceptDesc: "两张场景图与机能长裤造型展示，均为 Nano Banana 3 生成的 V2 当前稿；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
+      conceptTitle: "场景图（干净版）",
+      conceptDesc: "四张场景均为无 Logo 干净版（V2-13～V2-16）；带标识的原 V2-05/V2-06 场景已从公开页撤下。",
       concepts: [
         {
-          code: "SCENE 01",
-          title: "Zeta 编码工作站",
-          src: `${artBase}/linxira-scene-zeta-workstation-v2.jpeg`,
-          alt: "林曦冉坐在明亮未来感工作台前操作空白全息界面，V2 当前稿，Nano Banana 3 生成",
-          note: "Nano Banana 3 生成 · V2 当前稿",
-          width: 2688,
-          height: 1512,
+          code: "V2-13",
+          title: "办公室工作站",
+          src: `${artBase}/extras/linxira-scene-office-v2.webp`,
+          alt: "林曦冉在办公室工作站前操作多屏显示器，V2 干净版",
+          note: "干净版 · 无标识",
+          width: 1600,
+          height: 900,
         },
         {
-          code: "SCENE 02",
-          title: "Origin Field 原点观测台",
-          src: `${artBase}/linxira-scene-origin-field-v2.jpeg`,
-          alt: "林曦冉站在玻璃观测台与巨大 Origin Frame 方框前，V2 当前稿，Nano Banana 3 生成",
-          note: "Nano Banana 3 生成 · V2 当前稿",
-          width: 2688,
-          height: 1512,
+          code: "V2-14",
+          title: "服务器机房",
+          src: `${artBase}/extras/linxira-scene-server-room-v2.webp`,
+          alt: "林曦冉站在服务器机房机柜前，V2 干净版",
+          note: "干净版 · 无标识",
+          width: 1600,
+          height: 900,
         },
         {
-          code: "LOOK 03",
-          title: "机能长裤造型",
-          src: `${artBase}/linxira-fullbody-techwear-v2.jpeg`,
-          alt: "林曦冉机能长裤造型全身展示，手持透明平板，V2 当前稿，Nano Banana 3 生成",
-          note: "Nano Banana 3 生成 · V2 当前稿",
-          width: 1728,
-          height: 2304,
+          code: "V2-15",
+          title: "户外乡野",
+          src: `${artBase}/extras/linxira-scene-countryside-v2.webp`,
+          alt: "林曦冉在户外乡野小路上行走，V2 干净版",
+          note: "干净版 · 无标识",
+          width: 1600,
+          height: 900,
+        },
+        {
+          code: "V2-16",
+          title: "茶点房",
+          src: `${artBase}/extras/linxira-scene-tea-room-v2.webp`,
+          alt: "林曦冉在暖色茶点房桌边喝茶，V2 干净版",
+          note: "干净版 · 无标识",
+          width: 1600,
+          height: 900,
         },
       ],
-      turnaroundTitle: "三视图",
-      turnaroundDesc: "正面、侧面、背面三视图与 Q版比例参考，由 Nano Banana 3 生成 V2 当前稿；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
-      turnaroundAlt: "林曦冉 V2 正面、侧面、背面三视图与 Q版设定图，Nano Banana 3 生成",
-      turnaroundImage: `${artBase}/linxira-turnaround-chibi-v2.jpeg`,
-      turnaroundCode: "ORTHOGRAPHIC // TURNAROUND + CHIBI",
-      turnaroundNote: "NANO BANANA 3 · V2 CURRENT",
+      turnaroundTitle: "三视图（Q版干净版）",
+      turnaroundDesc: "Q版三视图为无标识干净版（V2-09）；长狼尾三视图见上方主宣传区（V2-08）。原带标识组合三视图 V2-07 不在公开页展示。",
+      turnaroundAlt: "林曦冉 Q版正面、侧面、背面三视图，无标识干净版（V2-09）",
+      turnaroundImage: `${artBase}/extras/linxira-turnaround-chibi-v2.webp`,
+      turnaroundCode: "V2-09 // CHIBI TURNAROUND",
+      turnaroundNote: "CLEAN · V2 CURRENT",
       formsTitle: "同一角色的三种形态",
       formsDesc: "系统、Agent 与模型共享林曦冉这一个角色设定。",
       forms: [
@@ -129,13 +146,16 @@ const copy = zh
       personaBody: "当前不预设任何具体性格、语气或人格特质；角色性格将由后续微调模型或完整训练模型的本质特色定义。当前仅保留功能定位：Linxira OS 的系统与 Agent 拟人形象，以及 Zeta 与 Linxira 模型家族的代表。",
       usageTitle: "使用政策",
       usage: [
-        ["允许", "非商业同人创作与引用，须注明 Linxira™ / 林曦冉来源并保留版权说明，不得暗示官方背书。"],
-        ["需书面许可", "商业使用、周边商品、官方背书或联名、修改形象后用于对外标识。"],
-        ["Fork", "必须改名并更换角色与标识，不得继续使用 Linxira、林曦冉或角色近似标识。"],
-        ["模型家族", "每个 Linxira 微调模型 README 必须写明上游基础模型与许可证，并说明并非上游官方发布、未获上游背书或联名。"],
+        ["角色样貌", "V2 当前稿采用 Linxira 角色美术自有协议：允许个人非商业同人创作、引用、非商业改编与分享；须署名并保持非商业，不得暗示官方背书。"],
+        ["平台常规收益", "个人非商业二创参与平台常规创作激励、个人激励、流量分成等常规收益，不视为禁止的商业化使用，但不构成商业授权。"],
+        ["商业使用", "商品/周边/数字商品销售、付费墙/会员/付费内容、广告/品牌赞助/联名/带货/返佣、商业产品标识或宣传、付费约稿/分发、众筹、商业 AI 训练及其他直接或间接获利，须事先书面许可。"],
+        ["品牌标识", "Linxira、Origin Frame、Zeta 等 Logo/字标/产品标识独立受 TRADEMARKS.md 约束，不随角色美术许可授予；不要求在样貌上出现，也不以 Logo 位置作为样貌许可条件。"],
+        ["公开展示", "官网默认只展示无 Logo 干净版；带标识原图仅保留在美术源仓。待补：V2-17 主视图、V2-18 标准证件照、V2-19 Live2D 主底稿。"],
+        ["Fork / 模型", "Fork 必须改名并更换角色与标识；Linxira 微调模型 README 须写明上游模型与许可，并说明非上游官方发布。"],
       ],
       usageLinks: "完整政策与文字设定",
       trademarksLink: "TRADEMARKS.md",
+      characterLicenseLink: "LICENSE.md",
       briefLink: "characters/linxira.md",
       archiveTitle: "V1 废稿存档",
       archiveDesc: "V1 的 6 张旧稿已归档，采用 CC BY-NC-SA 4.0 许可，不再作为当前正式形象。",
@@ -143,13 +163,13 @@ const copy = zh
       archiveNotice: "V1 废稿仅保留为历史存档：许可为 CC BY-NC-SA 4.0（署名、非商业、相同方式共享），不包含 Linxira 名称、Logo 与商标；V2 当前稿及后续正式稿继续遵循 Linxira 自有协议。",
       archiveCta: "查看 V1 废稿存档",
       archiveUrl: `${base}/characters/linxira/archive/v1/`,
-      extraTitle: "额外展示与 Live2D 底稿",
-      extraDesc: "动态主视觉、办公室/服务器机房/乡野/茶点房场景、独立三视图与服装造型总览、透明背景 Live2D 底稿。",
-      extraNotice: "官方实际使用同样采用不带大量 Logo 的干净版本；发卡、胸牌与品牌标识是可选细节，不要求每张图出现。",
-      extraTag: "EXTRA · OPTIONAL MARKS",
+      extraTitle: "额外展示与待补槽位",
+      extraDesc: "主宣传无 Logo 干净人设图（V2-08）、四张干净场景（V2-13～V2-16）、Q版干净三视图（V2-09）、干净透明底稿（V2-10）；V2-17 主视图 / V2-18 标准证件照 / V2-19 Live2D 主底稿待补。",
+      extraNotice: "默认公开展示面只放无 Logo 干净版；带发夹/胸牌/挂绳工牌的旧图已从公开页撤下，保留在美术源仓。待补槽位以编号占位显示。",
+      extraTag: "CLEAN ONLY · PENDING SLOTS",
       extraCta: "查看额外展示",
       extraUrl: `${base}/characters/linxira/extras/`,
-      footerNote: "角色文字设定以 linxira-artwork/characters/linxira.md 为准；页面 V2 图像由 Nano Banana 3 生成，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决；V1 废稿归档按 CC BY-NC-SA 4.0 授权。",
+      footerNote: "角色文字设定以 linxira-artwork/characters/linxira.md 为准；V2 角色美术适用项目私有 LICENSE.md，V1 废稿按 CC BY-NC-SA 4.0 授权；图像编号与待补槽位见 IMAGE-REGISTER.md。页面 V2 图像由 Nano Banana 3 生成，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
       backBrand: "品牌资产",
       backZeta: "Zeta",
       backHome: "返回首页",
@@ -180,17 +200,23 @@ const copy = zh
       sourceBrief: "Written brief",
       draftStatus: "V2 current · retouch ongoing",
       aiTag: "V2 CURRENT",
-      aiNotice: "Character artwork on this page was generated with Nano Banana 3 as the current V2 set. Details will be resolved through the later AI redraw and manual pen-display retouching. Hair-clip and badge marks are optional details, not required in every image; when included, official Origin Frame / Zeta LZ assets are composited manually in post. The historic V1 drafts are archived under CC BY-NC-SA 4.0.",
-      frameCode: "LINXIRA // FRAME 001",
-      frameFoot: "NANO BANANA 3 · V2 CURRENT",
-      heroImage: `${artBase}/linxira-fullbody-v2.jpeg`,
-      heroAlt: "Linxira V2 full-body illustration with peach-apricot long wolf-cut hair, cream and deep-ink tech jacket and pleated skirt, generated with Nano Banana 3",
+      aiNotice: "Default public surfaces show clean no-logo artwork only: V2 images with hair clips, chest badges or lanyard IDs are removed from public pages and kept in the artwork source repository. Current primary promo is the clean sheet V2-08; clean main view V2-17, ID photo V2-18 and Live2D main base V2-19 are pending and shown as numbered placeholders. Page V2 artwork is generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching. The historic V1 drafts are archived under CC BY-NC-SA 4.0.",
+      promoKicker: "PRIMARY PROMO · CLEAN CHARACTER SHEET",
+      promoTitle: "Primary Promotional Character Sheet",
+      promoDesc: "Current primary promotional asset (V2-08): the clean turnaround with no logo, hair clip, chest badge or lanyard ID. Brand logos and product identifiers are a separate layout layer and are not required to be baked into the character appearance. The clean single-view main image V2-17 is pending and will replace the hero slot when supplied.",
+      promoAlt: "Linxira V2 primary promotional clean character turnaround, no logo: front, side and back long wolf-cut views",
+      promoCaption: "V2-08 · Primary promo character sheet (clean)",
+      promoNote: "V2-08 · CLEAN · PRIMARY PROMO",
+      frameCode: "V2-17 // MAIN VIEW SLOT",
+      frameFoot: "PENDING CLEAN ART",
+      heroPendingTitle: "Main View · clean no-logo version pending",
+      heroPendingDesc: "This slot is reserved for the clean single-view main image (V2-17) and will become the dossier hero when supplied. Current primary promotion is carried by the clean V2-08 sheet below.",
       idTitle: "ID Sheet",
-      idDesc: "Frontal standard ID portrait (V2 current). The image was generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching.",
-      idAlt: "Linxira V2 frontal ID portrait smiling, peach-apricot long wolf-cut hair and cream/deep-ink tech jacket, generated with Nano Banana 3",
-      idImage: `${artBase}/linxira-id-photo-v2.jpeg`,
-      idPlateCode: "ID SHEET // PORTRAIT",
-      idNote: "NANO BANANA 3 · V2 CURRENT",
+      idDesc: "Frontal standard ID portrait (clean no-logo version pending). Shows the V2-18 numbered placeholder; the marked original V2-03 ID photo is removed from public pages.",
+      idPendingTitle: "Standard ID photo · clean no-logo version pending",
+      idPendingDesc: "This slot is reserved for the clean no-logo ID photo (V2-18); it will replace this placeholder when supplied.",
+      idPlateCode: "V2-18 // PENDING CLEAN ID",
+      idNote: "PENDING · NO LOGO REQUIRED",
       idNoteTitle: "Dossier facts",
       idNotes: [
         ["Canonical name", "Linxira (林曦冉)"],
@@ -198,46 +224,56 @@ const copy = zh
         ["Single character", "Shared by Linxira OS, Zeta and the Linxira model family"],
         ["Appearance direction", "Peach-apricot long wolf-cut hair, cream/deep-ink tech jacket and pleated skirt, transparent tablet; teal/coral reserved for accessories (V2 current)"],
         ["Image generation", "Nano Banana 3 (V2); details pending AI redraw and pen-display retouching"],
-        ["Image licence", "V2 current: Linxira proprietary terms; V1 deprecated drafts: CC BY-NC-SA 4.0"],
+        ["Public images", "Clean no-logo artwork only; V2-17 main view / V2-18 ID photo / V2-19 Live2D pending"],
+        ["Image licence", "V2 current: Linxira character artwork policy (LICENSE.md); V1 deprecated drafts: CC BY-NC-SA 4.0"],
         ["Source", "linxira-artwork/characters/linxira.md"],
       ],
-      conceptTitle: "Concept & Scene Art",
-      conceptDesc: "Two scene illustrations and a techwear-pants look, all V2 current artwork generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching.",
+      conceptTitle: "Scene Art (clean)",
+      conceptDesc: "Four clean no-logo scenes (V2-13–V2-16); the marked V2-05/V2-06 scenes are removed from public pages.",
       concepts: [
         {
-          code: "SCENE 01",
-          title: "Zeta Coding Workstation",
-          src: `${artBase}/linxira-scene-zeta-workstation-v2.jpeg`,
-          alt: "Linxira V2 seated at a bright futuristic workstation interacting with blank holographic panels, generated with Nano Banana 3",
-          note: "Generated with Nano Banana 3 · V2 current",
-          width: 2688,
-          height: 1512,
+          code: "V2-13",
+          title: "Office Workstation",
+          src: `${artBase}/extras/linxira-scene-office-v2.webp`,
+          alt: "Linxira at an office workstation operating multiple monitors, V2 clean version",
+          note: "Clean · no marks",
+          width: 1600,
+          height: 900,
         },
         {
-          code: "SCENE 02",
-          title: "Origin Field Observation Deck",
-          src: `${artBase}/linxira-scene-origin-field-v2.jpeg`,
-          alt: "Linxira V2 standing on a glass observation deck in front of a giant Origin Frame, generated with Nano Banana 3",
-          note: "Generated with Nano Banana 3 · V2 current",
-          width: 2688,
-          height: 1512,
+          code: "V2-14",
+          title: "Server Room",
+          src: `${artBase}/extras/linxira-scene-server-room-v2.webp`,
+          alt: "Linxira standing in front of server racks in a server room, V2 clean version",
+          note: "Clean · no marks",
+          width: 1600,
+          height: 900,
         },
         {
-          code: "LOOK 03",
-          title: "Techwear Pants Look",
-          src: `${artBase}/linxira-fullbody-techwear-v2.jpeg`,
-          alt: "Linxira V2 techwear pants full-body look holding a transparent tablet, generated with Nano Banana 3",
-          note: "Generated with Nano Banana 3 · V2 current",
-          width: 1728,
-          height: 2304,
+          code: "V2-15",
+          title: "Countryside",
+          src: `${artBase}/extras/linxira-scene-countryside-v2.webp`,
+          alt: "Linxira walking along a countryside path, V2 clean version",
+          note: "Clean · no marks",
+          width: 1600,
+          height: 900,
+        },
+        {
+          code: "V2-16",
+          title: "Tea Room",
+          src: `${artBase}/extras/linxira-scene-tea-room-v2.webp`,
+          alt: "Linxira having tea in a warm tea room, V2 clean version",
+          note: "Clean · no marks",
+          width: 1600,
+          height: 900,
         },
       ],
-      turnaroundTitle: "Turnaround",
-      turnaroundDesc: "Front, side and back orthographic views with a chibi proportion reference, V2 current artwork generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching.",
-      turnaroundAlt: "Linxira V2 front, side and back turnaround sheet with chibi reference, generated with Nano Banana 3",
-      turnaroundImage: `${artBase}/linxira-turnaround-chibi-v2.jpeg`,
-      turnaroundCode: "ORTHOGRAPHIC // TURNAROUND + CHIBI",
-      turnaroundNote: "NANO BANANA 3 · V2 CURRENT",
+      turnaroundTitle: "Chibi Turnaround (clean)",
+      turnaroundDesc: "The chibi turnaround is the clean no-mark version (V2-09); the long wolf-cut turnaround is featured in the primary promo block above (V2-08). The marked combined turnaround V2-07 is not shown on public pages.",
+      turnaroundAlt: "Linxira chibi front, side and back turnaround, clean no-mark version (V2-09)",
+      turnaroundImage: `${artBase}/extras/linxira-turnaround-chibi-v2.webp`,
+      turnaroundCode: "V2-09 // CHIBI TURNAROUND",
+      turnaroundNote: "CLEAN · V2 CURRENT",
       formsTitle: "One character, three forms",
       formsDesc: "The system, the agent and the model family share the single Linxira persona.",
       forms: [
@@ -269,13 +305,16 @@ const copy = zh
       personaBody: "No specific personality, tone or persona traits are preset. Her character will be defined by the intrinsic character of future fine-tuned or fully trained models. Only the functional role is fixed: the personification of Linxira OS and the Zeta coding agent, and the representative of the Linxira model family.",
       usageTitle: "Usage Policy",
       usage: [
-        ["Allowed", "Non-commercial fan works and references with attribution to Linxira™ / 林曦冉 and the copyright notice; must not imply official endorsement."],
-        ["Written permission", "Commercial use, merchandise, official endorsement or collaborations, and modified use as an external identity."],
-        ["Forks", "Must rename and replace the character and marks; do not use Linxira, 林曦冉 or confusingly similar marks."],
-        ["Model family", "Every Linxira fine-tuned model README must state its upstream base model and licence, and clarify that it is not an upstream official release or collaboration."],
+        ["Character appearance", "Current V2 artwork follows the project-private Linxira character artwork policy: personal non-commercial fan works, references and non-commercial adaptations are allowed with attribution and continued non-commercial status; no official endorsement."],
+        ["Platform income", "Regular platform creator-incentive, personal-incentive or traffic-share income for personal non-commercial fan works is not treated as prohibited commercial use, but grants no commercial authorization."],
+        ["Commercial use", "Merchandise/digital-goods sales, paywalls/memberships/paid content, advertising/brand sponsorship/collaborations/affiliate promotion, commercial product identity or promotion, paid commissions/distribution, crowdfunding, commercial AI training and any other direct or indirect monetization require prior written permission."],
+        ["Brand marks", "Linxira, Origin Frame, Zeta logos/wordmarks/product identifiers remain under TRADEMARKS.md and are not licensed by the character policy; they are not required on the character appearance, and logo placement is not a condition of the appearance grant."],
+        ["Public display", "Website default pages show clean no-logo artwork only; marked originals stay in the artwork source repository. Pending: V2-17 main view, V2-18 ID photo, V2-19 Live2D main base."],
+        ["Forks / models", "Forks must rename and replace the character and marks; every Linxira fine-tuned model README must state its upstream base model and licence and clarify it is not an upstream official release."],
       ],
       usageLinks: "Full policy and written brief",
       trademarksLink: "TRADEMARKS.md",
+      characterLicenseLink: "LICENSE.md",
       briefLink: "characters/linxira.md",
       archiveTitle: "V1 Deprecated Draft Archive",
       archiveDesc: "The six old V1 drafts are archived under CC BY-NC-SA 4.0 and are no longer the current official artwork.",
@@ -283,13 +322,13 @@ const copy = zh
       archiveNotice: "V1 drafts are kept as a historical archive under CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike). The licence does not cover Linxira names, logos or trademarks; V2 current and future official artwork remains under Linxira's own terms.",
       archiveCta: "Open V1 deprecated draft archive",
       archiveUrl: `${base}/characters/linxira/archive/v1/`,
-      extraTitle: "Extra Showcase & Live2D Base",
-      extraDesc: "Dynamic key visual, office/server-room/countryside/tea-room scenes, standalone turnarounds, outfit lineup and transparent Live2D base drafts.",
-      extraNotice: "Our own official use also uses clean versions without heavy logo coverage; hair clips, badges and brand marks are optional details not required in every image.",
-      extraTag: "EXTRA · OPTIONAL MARKS",
+      extraTitle: "Extra Showcase & Pending Slots",
+      extraDesc: "Primary clean no-logo sheet (V2-08), four clean scenes (V2-13–V2-16), clean chibi turnaround (V2-09), clean transparent base (V2-10); V2-17 main view / V2-18 ID photo / V2-19 Live2D main base pending.",
+      extraNotice: "Default public surfaces show clean no-logo artwork only; marked originals are removed from public pages and kept in the artwork source repository. Pending slots show numbered placeholders.",
+      extraTag: "CLEAN ONLY · PENDING SLOTS",
       extraCta: "Open extra showcase",
       extraUrl: `${base}/characters/linxira/extras/`,
-      footerNote: "The written character brief lives in linxira-artwork/characters/linxira.md; page V2 artwork is generated with Nano Banana 3 and details will be resolved through the later AI redraw and manual pen-display retouching. V1 deprecated drafts are archived under CC BY-NC-SA 4.0.",
+      footerNote: "The written character brief lives in linxira-artwork/characters/linxira.md; current V2 character artwork follows the project-private LICENSE.md, while V1 deprecated drafts are archived under CC BY-NC-SA 4.0. See IMAGE-REGISTER.md for image numbering and pending slots. Page V2 artwork is generated with Nano Banana 3 and details will be resolved through the later AI redraw and manual pen-display retouching.",
       backBrand: "Brand assets",
       backZeta: "Zeta",
       backHome: "Home",
@@ -322,13 +361,32 @@ const copy = zh
           </div>
         </div>
         <figure class="chr-hero__plate chr-art-card">
-          <img class="chr-art-img" src={copy.heroImage} alt={copy.heroAlt} width="864" height="1152" decoding="async" fetchpriority="high" />
+          <div class="chr-slot chr-slot--portrait">
+            <span class="chr-slot__id">V2-17</span>
+            <strong>{copy.heroPendingTitle}</strong>
+            <p>{copy.heroPendingDesc}</p>
+          </div>
           <figcaption class="chr-art-caption">
             <span>{copy.frameCode}</span>
             <span>{copy.frameFoot}</span>
           </figcaption>
         </figure>
       </header>
+
+      <section class="chr-promo" aria-labelledby="chr-promo-title">
+        <div class="chr-promo__copy">
+          <p class="chr-kicker">{copy.promoKicker}</p>
+          <h2 id="chr-promo-title">{copy.promoTitle}</h2>
+          <p>{copy.promoDesc}</p>
+        </div>
+        <figure class="chr-art-card chr-promo__art">
+          <img class="chr-art-img" src={`${artBase}/extras/linxira-turnaround-longhair-v2.webp`} alt={copy.promoAlt} width="1600" height="900" decoding="async" />
+          <figcaption class="chr-art-caption">
+            <span>{copy.promoCaption}</span>
+            <span>{copy.promoNote}</span>
+          </figcaption>
+        </figure>
+      </section>
 
       <nav class="chr-index" aria-label={copy.navLabel}>
         <a href="#id-sheet">{copy.navId}</a>
@@ -352,7 +410,11 @@ const copy = zh
         </header>
         <div class="chr-id-layout">
           <figure class="chr-plate chr-art-card chr-id-card">
-            <img class="chr-art-img" src={copy.idImage} alt={copy.idAlt} width="864" height="1152" loading="lazy" decoding="async" />
+            <div class="chr-slot chr-slot--portrait">
+              <span class="chr-slot__id">V2-18</span>
+              <strong>{copy.idPendingTitle}</strong>
+              <p>{copy.idPendingDesc}</p>
+            </div>
             <figcaption class="chr-art-caption">
               <span>{copy.idPlateCode}</span>
               <span>{copy.idNote}</span>
@@ -404,7 +466,7 @@ const copy = zh
           <span class="chr-status">{copy.draftStatus}</span>
         </header>
         <figure class="chr-plate chr-turnaround-card">
-          <img src={copy.turnaroundImage} alt={copy.turnaroundAlt} width="1344" height="756" loading="lazy" decoding="async" />
+          <img src={copy.turnaroundImage} alt={copy.turnaroundAlt} width="1600" height="900" loading="lazy" decoding="async" />
           <figcaption class="chr-art-caption">
             <span>{copy.turnaroundCode}</span>
             <span>{copy.turnaroundNote}</span>
@@ -498,6 +560,8 @@ const copy = zh
           </dl>
           <p class="chr-usage__links">
             {copy.usageLinks}:
+            <a href={characterLicenseUrl} target="_blank" rel="noopener">{copy.characterLicenseLink} ↗</a>
+            <span>·</span>
             <a href={briefUrl} target="_blank" rel="noopener">{copy.briefLink} ↗</a>
             <span>·</span>
             <a href={trademarksUrl} target="_blank" rel="noopener">{copy.trademarksLink} ↗</a>
@@ -660,6 +724,54 @@ const copy = zh
     .chr-btn--primary:hover { background: var(--sr-blue-bright); border-color: var(--sr-blue-bright); color: var(--sr-bone); }
 
     .chr-hero__plate { margin: 0; min-width: 0; }
+    .chr-promo {
+      display: grid;
+      grid-template-columns: minmax(0, .42fr) minmax(0, 1.58fr);
+      gap: clamp(1.25rem, 3vw, 2rem);
+      align-items: center;
+      padding: clamp(1.8rem, 4vw, 2.6rem) 0;
+      border-bottom: 1px solid var(--sr-line);
+    }
+    .chr-promo__copy { min-width: 0; }
+    .chr-promo__copy .chr-kicker { margin-bottom: .8rem; }
+    .chr-promo__copy h2 {
+      margin: 0 0 .6rem;
+      color: var(--t-text);
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      letter-spacing: -.03em;
+      font-weight: 700;
+    }
+    .chr-promo__copy p:not(.chr-kicker) {
+      margin: 0;
+      color: var(--t-text-secondary);
+      font-size: .86rem;
+      line-height: 1.75;
+    }
+    .chr-promo__art { min-width: 0; }
+    .chr-slot {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: .6rem;
+      width: 100%;
+      padding: 1.5rem;
+      border: 1px dashed var(--sr-line-strong);
+      background:
+        linear-gradient(135deg, color-mix(in oklab, var(--sr-blue-bright) 5%, transparent), transparent 55%),
+        var(--t-bg-deep);
+    }
+    .chr-slot--portrait { aspect-ratio: 3 / 4; min-height: 320px; }
+    .chr-slot__id {
+      align-self: flex-start;
+      padding: .22rem .55rem;
+      border: 1px solid var(--sr-line-strong);
+      color: var(--sr-blue-bright);
+      font-family: var(--t-font-mono);
+      font-size: .7rem;
+      letter-spacing: .06em;
+    }
+    .chr-slot strong { color: var(--t-text); font-size: 1rem; line-height: 1.5; }
+    .chr-slot p { margin: 0; color: var(--t-text-secondary); font-size: .82rem; line-height: 1.75; }
     .chr-plate, .chr-art-card {
       position: relative;
       overflow: hidden;
@@ -790,7 +902,7 @@ const copy = zh
 
     .chr-concept-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
       align-items: stretch;
     }
@@ -803,7 +915,7 @@ const copy = zh
       display: flex;
       align-items: center;
       justify-content: center;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       border-bottom: 1px solid var(--sr-line);
       background: #f4f7f6;
@@ -902,6 +1014,7 @@ const copy = zh
 
     @media (max-width: 900px) {
       .chr-hero { grid-template-columns: 1fr; }
+      .chr-promo { grid-template-columns: 1fr; }
       .chr-hero__plate { max-width: 420px; width: 100%; margin: 0 auto; }
       .chr-id-layout, .chr-visual { grid-template-columns: 1fr; }
       .chr-id-card { max-width: 420px; width: 100%; margin: 0 auto; }
