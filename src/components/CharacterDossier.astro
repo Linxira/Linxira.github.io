@@ -143,6 +143,12 @@ const copy = zh
       archiveNotice: "V1 废稿仅保留为历史存档：许可为 CC BY-NC-SA 4.0（署名、非商业、相同方式共享），不包含 Linxira 名称、Logo 与商标；V2 当前稿及后续正式稿继续遵循 Linxira 自有协议。",
       archiveCta: "查看 V1 废稿存档",
       archiveUrl: `${base}/characters/linxira/archive/v1/`,
+      extraTitle: "额外展示与 Live2D 底稿",
+      extraDesc: "动态主视觉、办公室/服务器机房/乡野/茶点房场景、独立三视图与服装造型总览、透明背景 Live2D 底稿。",
+      extraNotice: "官方实际使用同样采用不带大量 Logo 的干净版本；发卡、胸牌与品牌标识是可选细节，不要求每张图出现。",
+      extraTag: "EXTRA · OPTIONAL MARKS",
+      extraCta: "查看额外展示",
+      extraUrl: `${base}/characters/linxira/extras/`,
       footerNote: "角色文字设定以 linxira-artwork/characters/linxira.md 为准；页面 V2 图像由 Nano Banana 3 生成，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决；V1 废稿归档按 CC BY-NC-SA 4.0 授权。",
       backBrand: "品牌资产",
       backZeta: "Zeta",
@@ -277,6 +283,12 @@ const copy = zh
       archiveNotice: "V1 drafts are kept as a historical archive under CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike). The licence does not cover Linxira names, logos or trademarks; V2 current and future official artwork remains under Linxira's own terms.",
       archiveCta: "Open V1 deprecated draft archive",
       archiveUrl: `${base}/characters/linxira/archive/v1/`,
+      extraTitle: "Extra Showcase & Live2D Base",
+      extraDesc: "Dynamic key visual, office/server-room/countryside/tea-room scenes, standalone turnarounds, outfit lineup and transparent Live2D base drafts.",
+      extraNotice: "Our own official use also uses clean versions without heavy logo coverage; hair clips, badges and brand marks are optional details not required in every image.",
+      extraTag: "EXTRA · OPTIONAL MARKS",
+      extraCta: "Open extra showcase",
+      extraUrl: `${base}/characters/linxira/extras/`,
       footerNote: "The written character brief lives in linxira-artwork/characters/linxira.md; page V2 artwork is generated with Nano Banana 3 and details will be resolved through the later AI redraw and manual pen-display retouching. V1 deprecated drafts are archived under CC BY-NC-SA 4.0.",
       backBrand: "Brand assets",
       backZeta: "Zeta",
@@ -496,6 +508,21 @@ const copy = zh
       <section class="chr-section">
         <header class="chr-section__head">
           <span class="chr-num">08</span>
+          <div>
+            <h2>{copy.extraTitle}</h2>
+            <p>{copy.extraDesc}</p>
+          </div>
+          <span class="chr-status">{copy.extraTag}</span>
+        </header>
+        <div class="chr-archive-card">
+          <p>{copy.extraNotice}</p>
+          <a class="chr-btn" href={copy.extraUrl}>{copy.extraCta} →</a>
+        </div>
+      </section>
+
+      <section class="chr-section">
+        <header class="chr-section__head">
+          <span class="chr-num">09</span>
           <div>
             <h2>{copy.archiveTitle}</h2>
             <p>{copy.archiveDesc}</p>

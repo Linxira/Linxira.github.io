@@ -1,0 +1,236 @@
+---
+import SiteShared from "./SiteShared.astro";
+import Navbar from "./Navbar.astro";
+
+interface Props {
+  lang: "zh" | "en";
+}
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const base = zh ? "/zh" : "/en";
+const artBase = "/assets/characters/linxira";
+const artworkRepo = "https://github.com/Linxira/linxira-artwork/blob/master/characters/linxira/v2/extras";
+
+const copy = zh
+  ? {
+      title: "林曦冉 V2 额外展示 — 场景、三视图与 Live2D 底稿",
+      description: "林曦冉 V2 额外展示：动态主视觉、日常与工作场景、独立三视图、服装造型总览与透明背景 Live2D 底稿；品牌标识为可选细节。",
+      kicker: "EXTRA SHOWCASE · V2",
+      heading: "额外展示",
+      intro: "V2 角色档案的扩展内容：动态主视觉、工作与日常场景、完整/ Q版三视图、服装造型总览，以及透明背景 Live2D 底稿。",
+      cleanTitle: "关于干净版本",
+      cleanNotice: "官方实际使用同样采用不带大量 Logo 的干净版本。发卡、胸牌与 Origin Frame / Zeta LZ 标识是可选细节，不要求每张图、每次出场都出现；保留干净底稿便于社区二创、Live2D 拆分与自由叠加，也能避免画面被标识堆满。",
+      backCta: "返回 V2 角色档案 →",
+      archiveCta: "V1 废稿存档（CC BY-NC-SA 4.0）→",
+      keyTitle: "动态主视觉",
+      keyDesc: "V2 动态站姿与透明平板；发饰、胸牌是可选细节，可按需保留、替换或省略。",
+      keyCaption: "动态主视觉 · V2 当前稿",
+      scenesTitle: "场景扩展",
+      scenesDesc: "工作与日常场景：办公室工作站、服务器机房、户外乡野、茶点房。均为无品牌标识堆叠的干净版本。",
+      scenes: [
+        ["办公室工作站", "Office Workstation", `${artBase}/extras/linxira-scene-office-v2.webp`, "林曦冉在办公室工作站前操作多屏显示器"],
+        ["服务器机房", "Server Room", `${artBase}/extras/linxira-scene-server-room-v2.webp`, "林曦冉站在服务器机房机柜前"],
+        ["户外乡野", "Countryside", `${artBase}/extras/linxira-scene-countryside-v2.webp`, "林曦冉在户外乡野小路上行走"],
+        ["茶点房", "Tea Room", `${artBase}/extras/linxira-scene-tea-room-v2.webp`, "林曦冉在暖色茶点房桌边喝茶"],
+      ],
+      designTitle: "造型与三视图",
+      designDesc: "服装造型总览、独立长狼尾三视图与 Q版三视图，均保留干净版本供后续参考与拆分。",
+      designs: [
+        ["服装造型总览", "Outfit Lineup", `${artBase}/extras/linxira-outfit-lineup-v2.webp`, "林曦冉十套服装造型总览"],
+        ["长狼尾三视图", "Long Wolf-Cut Turnaround", `${artBase}/extras/linxira-turnaround-longhair-v2.webp`, "林曦冉正面、侧面、背面长狼尾三视图"],
+        ["Q版三视图", "Chibi Turnaround", `${artBase}/extras/linxira-turnaround-chibi-v2.webp`, "林曦冉 Q版正面、侧面、背面三视图"],
+      ],
+      live2dTitle: "透明背景底稿 · Live2D",
+      live2dDesc: "两张透明背景全身底稿用于后续 Live2D 图层拆分；原始 PNG 保存在美术仓库，官网展示使用带透明通道的 WebP 预览。配件与标识作为独立可选图层，不要求常驻。",
+      live2d: [
+        ["耳机配件版", "Headphones variant", `${artBase}/extras/linxira-live2d-base-headphones-v2.webp`, `${artworkRepo}/linxira-live2d-base-headphones-v2.png`, "林曦冉透明背景耳机配件版全身底稿"],
+        ["发夹与空白胸牌版", "Hair clip & blank badge variant", `${artBase}/extras/linxira-live2d-base-clip-v2.webp`, `${artworkRepo}/linxira-live2d-base-clip-v2.png`, "林曦冉透明背景发夹与空白胸牌版全身底稿"],
+      ],
+      rawCta: "原始透明 PNG ↗",
+      footerNote: "V2 额外展示图像由 Nano Banana 3 生成，属于 V2 当前稿；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。V2 当前稿遵循 Linxira 自有协议；V1 废稿按 CC BY-NC-SA 4.0 存档。",
+      home: "返回首页",
+      brand: "品牌资产",
+      allSource: "查看美术仓原图目录 ↗",
+    }
+  : {
+      title: "Linxira V2 Extra Showcase — Scenes, Turnarounds & Live2D Base",
+      description: "Linxira V2 extra showcase: dynamic key visual, work and daily scenes, standalone turnarounds, outfit lineup and transparent Live2D base drafts; brand marks are optional details.",
+      kicker: "EXTRA SHOWCASE · V2",
+      heading: "Extra Showcase",
+      intro: "Extended V2 character materials: dynamic key visual, work and daily scenes, standalone normal and chibi turnarounds, outfit lineup, and transparent Live2D base drafts.",
+      cleanTitle: "About clean versions",
+      cleanNotice: "Our own official use also uses clean versions without heavy logo coverage. Hair clips, badges and Origin Frame / Zeta LZ marks are optional details and are not required in every image or appearance; keeping clean base art supports community works, Live2D layer splitting and flexible compositing, and avoids overcrowding the artwork with marks.",
+      backCta: "Back to the V2 character dossier →",
+      archiveCta: "V1 deprecated draft archive (CC BY-NC-SA 4.0) →",
+      keyTitle: "Dynamic Key Visual",
+      keyDesc: "V2 dynamic pose with a transparent tablet; hair ornaments and badge marks are optional details that can be kept, replaced or omitted.",
+      keyCaption: "Dynamic key visual · V2 current",
+      scenesTitle: "Scene Expansion",
+      scenesDesc: "Work and daily scenes: office workstation, server room, countryside walk and tea room, all clean versions without heavy branding.",
+      scenes: [
+        ["Office Workstation", "办公室工作站", `${artBase}/extras/linxira-scene-office-v2.webp`, "Linxira at an office workstation operating multiple monitors"],
+        ["Server Room", "服务器机房", `${artBase}/extras/linxira-scene-server-room-v2.webp`, "Linxira standing in front of server racks in a server room"],
+        ["Countryside", "户外乡野", `${artBase}/extras/linxira-scene-countryside-v2.webp`, "Linxira walking along a countryside path"],
+        ["Tea Room", "茶点房", `${artBase}/extras/linxira-scene-tea-room-v2.webp`, "Linxira having tea in a warm tea room"],
+      ],
+      designTitle: "Looks & Turnarounds",
+      designDesc: "Outfit lineup plus standalone long wolf-cut and chibi turnarounds, kept clean for future reference and layer splitting.",
+      designs: [
+        ["Outfit Lineup", "服装造型总览", `${artBase}/extras/linxira-outfit-lineup-v2.webp`, "Linxira outfit lineup with multiple looks"],
+        ["Long Wolf-Cut Turnaround", "长狼尾三视图", `${artBase}/extras/linxira-turnaround-longhair-v2.webp`, "Linxira front, side and back long wolf-cut turnaround"],
+        ["Chibi Turnaround", "Q版三视图", `${artBase}/extras/linxira-turnaround-chibi-v2.webp`, "Linxira chibi front, side and back turnaround"],
+      ],
+      live2dTitle: "Transparent Base · Live2D",
+      live2dDesc: "Two transparent full-body base drafts are intended for later Live2D layer splitting; original PNGs live in the artwork repository, while this page uses alpha-preserving WebP previews. Accessories and marks are optional separate layers and are not required to be present.",
+      live2d: [
+        ["Headphones variant", "耳机配件版", `${artBase}/extras/linxira-live2d-base-headphones-v2.webp`, `${artworkRepo}/linxira-live2d-base-headphones-v2.png`, "Linxira transparent full-body base with headphones accessory"],
+        ["Hair clip & blank badge variant", "发夹与空白胸牌版", `${artBase}/extras/linxira-live2d-base-clip-v2.webp`, `${artworkRepo}/linxira-live2d-base-clip-v2.png`, "Linxira transparent full-body base with hair clip and blank badge"],
+      ],
+      rawCta: "Original transparent PNG ↗",
+      footerNote: "V2 extra artwork is generated with Nano Banana 3 as the current V2 set; details will be resolved through the later AI redraw and manual pen-display retouching. V2 current artwork follows Linxira's own terms; V1 drafts are archived under CC BY-NC-SA 4.0.",
+      home: "Home",
+      brand: "Brand assets",
+      allSource: "Browse artwork sources ↗",
+    };
+---
+
+<!DOCTYPE html>
+<html lang={zh ? "zh-CN" : "en-US"}>
+<head>
+  <SiteShared title={copy.title} description={copy.description} lang={lang} canonical={`https://linxira.github.io${base}/characters/linxira/extras/`} />
+</head>
+<body>
+  <Navbar lang={lang} active="products" themeToggle />
+  <main class="ext-page">
+    <div class="ext-wrap">
+      <header class="ext-head">
+        <p class="ext-kicker">{copy.kicker}</p>
+        <h1>{copy.heading}</h1>
+        <p class="ext-intro">{copy.intro}</p>
+        <div class="ext-actions">
+          <a class="ext-btn ext-btn--primary" href={`${base}/characters/linxira/`}>{copy.backCta}</a>
+          <a class="ext-btn" href={`${base}/characters/linxira/archive/v1/`}>{copy.archiveCta}</a>
+          <a class="ext-btn" href={artworkRepo} target="_blank" rel="noopener">{copy.allSource}</a>
+        </div>
+      </header>
+
+      <aside class="ext-note">
+        <strong>{copy.cleanTitle}</strong>
+        <p>{copy.cleanNotice}</p>
+      </aside>
+
+      <section class="ext-section">
+        <h2>{copy.keyTitle}</h2>
+        <p>{copy.keyDesc}</p>
+        <figure class="ext-key">
+          <img src={`${artBase}/linxira-keyvisual-v2.jpg`} alt={copy.keyCaption} width="1728" height="2304" loading="lazy" decoding="async" />
+          <figcaption>{copy.keyCaption}</figcaption>
+        </figure>
+      </section>
+
+      <section class="ext-section">
+        <h2>{copy.scenesTitle}</h2>
+        <p>{copy.scenesDesc}</p>
+        <div class="ext-grid ext-grid--two">
+          {copy.scenes.map(([title, sub, src, alt]) => (
+            <figure class="ext-card">
+              <img src={src} alt={alt} width="1600" height="900" loading="lazy" decoding="async" />
+              <figcaption><strong>{title}</strong><span>{sub}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section class="ext-section">
+        <h2>{copy.designTitle}</h2>
+        <p>{copy.designDesc}</p>
+        <div class="ext-grid ext-grid--three">
+          {copy.designs.map(([title, sub, src, alt]) => (
+            <figure class="ext-card">
+              <img src={src} alt={alt} width="1600" height="900" loading="lazy" decoding="async" />
+              <figcaption><strong>{title}</strong><span>{sub}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section class="ext-section">
+        <h2>{copy.live2dTitle}</h2>
+        <p>{copy.live2dDesc}</p>
+        <div class="ext-grid ext-grid--two">
+          {copy.live2d.map(([title, sub, src, raw, alt]) => (
+            <figure class="ext-card ext-card--alpha">
+              <div class="ext-alpha"><img src={src} alt={alt} width="1200" height="1600" loading="lazy" decoding="async" /></div>
+              <figcaption>
+                <strong>{title}</strong><span>{sub}</span>
+                <a href={raw} target="_blank" rel="noopener">{copy.rawCta}</a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="ext-footer">
+    <div class="ext-footer__links">
+      <a href={`${base}/`}>{copy.home}</a>
+      <a href={`${base}/characters/linxira/`}>{copy.backCta}</a>
+      <a href={`${base}/docs/brand-assets/`}>{copy.brand}</a>
+    </div>
+    <p>{copy.footerNote}</p>
+  </footer>
+
+  <style>
+    .ext-page { padding: clamp(6.5rem, 9vw, 8.5rem) 0 0; }
+    .ext-wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px); }
+    .ext-head { padding-bottom: clamp(1.6rem, 4vw, 2.6rem); border-bottom: 1px solid var(--sr-line); }
+    .ext-kicker { display: inline-block; margin-bottom: 1rem; padding: .36rem .65rem; border: 1px solid var(--sr-line); color: var(--sr-blue-bright); font-family: var(--t-font-mono); font-size: .7rem; letter-spacing: .08em; }
+    .ext-head h1 { margin: 0 0 .8rem; color: var(--t-text); font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; }
+    .ext-intro { max-width: 74ch; margin: 0 0 1.25rem; color: var(--t-text-secondary); line-height: 1.85; }
+    .ext-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .ext-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--sr-line-strong); color: var(--t-text); font-family: var(--t-font-mono); font-size: .7rem; text-decoration: none; }
+    .ext-btn:hover { border-color: var(--sr-blue); color: var(--sr-blue-bright); }
+    .ext-btn--primary { background: var(--sr-blue); border-color: var(--sr-blue); color: var(--sr-bone); }
+    .ext-btn--primary:hover { background: var(--sr-blue-bright); color: var(--sr-bone); }
+    .ext-note { margin: 1.3rem 0 0; padding: 1rem 1.2rem; border: 1px solid var(--sr-line); border-left: 3px solid #20B8B0; background: var(--t-surface); color: var(--t-text-secondary); font-size: .86rem; line-height: 1.8; }
+    .ext-note strong { display: block; margin-bottom: .3rem; color: var(--t-text); }
+    .ext-note p { margin: 0; }
+    .ext-section { padding-top: clamp(2.2rem, 4.5vw, 3.4rem); }
+    .ext-section h2 { margin: 0 0 .45rem; color: var(--t-text); font-size: clamp(1.25rem, 2.3vw, 1.7rem); }
+    .ext-section > p { max-width: 74ch; margin: 0 0 1.1rem; color: var(--t-text-secondary); font-size: .88rem; line-height: 1.8; }
+    .ext-key { margin: 0 auto; max-width: 760px; border: 1px solid var(--sr-line); background: var(--t-surface); overflow: hidden; }
+    .ext-key img { display: block; width: 100%; height: auto; }
+    .ext-key figcaption { padding: .7rem .9rem; border-top: 1px solid var(--sr-line); color: var(--t-text-muted); font-family: var(--t-font-mono); font-size: .64rem; letter-spacing: .05em; }
+    .ext-grid { display: grid; gap: 1rem; align-items: start; }
+    .ext-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ext-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ext-card { margin: 0; border: 1px solid var(--sr-line); background: var(--t-surface); overflow: hidden; }
+    .ext-card img { display: block; width: 100%; height: auto; }
+    .ext-card figcaption { display: flex; flex-direction: column; gap: .22rem; padding: .8rem .9rem; }
+    .ext-card figcaption strong { color: var(--t-text); font-size: .9rem; }
+    .ext-card figcaption span { color: var(--t-text-muted); font-family: var(--t-font-mono); font-size: .64rem; }
+    .ext-card figcaption a { margin-top: .35rem; color: var(--sr-blue-bright); font-family: var(--t-font-mono); font-size: .66rem; text-decoration: none; }
+    .ext-card figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .ext-alpha {
+      display: flex; align-items: center; justify-content: center; min-height: 360px;
+      background-color: #e8eceb;
+      background-image: linear-gradient(45deg, #dce3e1 25%, transparent 25%), linear-gradient(-45deg, #dce3e1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #dce3e1 75%), linear-gradient(-45deg, transparent 75%, #dce3e1 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    .ext-alpha img { width: auto; max-width: 100%; max-height: 620px; object-fit: contain; }
+    .ext-footer { margin-top: clamp(3rem, 6vw, 4.5rem); padding: 2rem 1rem 2.3rem; border-top: 1px solid var(--sr-line); background: var(--t-bg-deep); color: var(--t-text-muted); text-align: center; font-size: .76rem; line-height: 1.8; }
+    .ext-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.2rem; margin-bottom: .5rem; font-family: var(--t-font-mono); font-size: .68rem; }
+    .ext-footer__links a { color: var(--t-brand); text-decoration: none; }
+    .ext-footer__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .ext-footer p { max-width: 88ch; margin: .3rem auto 0; }
+    @media (max-width: 900px) {
+      .ext-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .ext-grid--two, .ext-grid--three { grid-template-columns: 1fr; }
+      .ext-alpha { min-height: 260px; }
+    }
+  </style>
+</body>
+</html>
