@@ -1,0 +1,313 @@
+---
+interface Props {
+  lang: "zh" | "en";
+}
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const base = "/assets/characters/linxira/card";
+const label = zh ? "林曦冉 3D 全息闪卡，可拖动旋转" : "Linxira 3D holographic card, drag to rotate";
+---
+
+<div class="holo-wrap">
+  <div
+    class="holo-card"
+    data-holo-card
+    tabindex="0"
+    role="group"
+    aria-label={label}
+  >
+    <div class="holo-card__inner">
+      <img class="holo-layer holo-bg" src={`${base}/card-background.webp`} alt="" width="1200" height="1600" decoding="async" />
+      <img class="holo-layer holo-ring" src={`${base}/card-ring.webp`} alt="" width="1200" height="1600" decoding="async" />
+      <img
+        class="holo-layer holo-char"
+        src={`${base}/card-character.webp`}
+        alt={zh ? "林曦冉手持透明平板，无 Logo 干净版" : "Linxira holding a transparent tablet, clean no-logo version"}
+        width="1200"
+        height="1600"
+        decoding="async"
+      />
+      <img class="holo-layer holo-corners" src={`${base}/card-corners.webp`} alt="" width="1200" height="1600" decoding="async" />
+      <div class="holo-foil" aria-hidden="true"></div>
+      <div class="holo-glare" aria-hidden="true"></div>
+      <div class="holo-shine" aria-hidden="true"></div>
+      <div class="holo-frame" aria-hidden="true"></div>
+      <span class="holo-label holo-label--top">LINXIRA OS · V2</span>
+      <span class="holo-label holo-label--bottom">{zh ? "林曦冉 · CHARACTER CARD" : "Linxira · CHARACTER CARD"}</span>
+    </div>
+  </div>
+  <p class="holo-hint">
+    {zh ? "按住拖动或移动鼠标旋转卡片 · 方向键也可操作 · 双击重置" : "Drag or move the pointer to tilt · Arrow keys work too · Double-click to reset"}
+  </p>
+</div>
+
+<style>
+  .holo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    perspective: 1100px;
+    min-width: 0;
+  }
+  .holo-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    --gx: 50%;
+    --gy: 50%;
+    --px: 0;
+    width: min(100%, 340px);
+    aspect-ratio: 3 / 4;
+    padding: 3px;
+    border-radius: 20px;
+    background: linear-gradient(
+      135deg,
+      rgba(32, 184, 176, .7),
+      rgba(255, 255, 255, .96) 28%,
+      rgba(243, 111, 93, .58) 54%,
+      rgba(247, 215, 116, .72) 74%,
+      rgba(32, 184, 176, .7)
+    );
+    box-shadow: 0 22px 44px -28px rgba(15, 23, 42, .42);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+  }
+  .holo-card:active,
+  .holo-card.is-dragging { cursor: grabbing; }
+  .holo-card:focus-visible { outline: 2px solid var(--t-brand); outline-offset: 8px; border-radius: 20px; }
+  .holo-card__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 17px;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 160ms ease-out;
+    will-change: transform;
+    box-shadow:
+      0 18px 34px -26px rgba(15, 23, 42, .55),
+      0 6px 16px -12px rgba(15, 23, 42, .28);
+  }
+  .holo-card.is-dragging .holo-card__inner { transition: none; }
+  .holo-card:not(.is-dragging):not(.is-hover) .holo-card__inner {
+    transition: transform 420ms cubic-bezier(.2, .8, .2, 1);
+  }
+  .holo-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .holo-bg { transform: translateZ(0) scale(1.02); border-radius: 17px; }
+  .holo-ring {
+    transform: translateZ(20px) scale(1.02);
+    opacity: .5;
+    mix-blend-mode: soft-light;
+  }
+  .holo-char {
+    transform: translateZ(38px) scale(1.02);
+    filter: drop-shadow(0 14px 14px rgba(15, 23, 42, .22));
+  }
+  .holo-corners {
+    transform: translateZ(54px) scale(1.02);
+    opacity: .95;
+  }
+  .holo-foil {
+    position: absolute;
+    inset: 0;
+    border-radius: 17px;
+    pointer-events: none;
+    transform: translateZ(44px);
+    background: conic-gradient(
+      from 210deg at 50% 50%,
+      rgba(255, 255, 255, 0) 0deg,
+      rgba(32, 184, 176, .24) 60deg,
+      rgba(243, 111, 93, .16) 120deg,
+      rgba(255, 255, 255, .22) 180deg,
+      rgba(32, 184, 176, .18) 240deg,
+      rgba(243, 111, 93, .14) 300deg,
+      rgba(255, 255, 255, 0) 360deg
+    );
+    background-size: 180% 180%;
+    background-position: var(--gx) var(--gy);
+    mix-blend-mode: soft-light;
+    opacity: .46;
+    transition: opacity 200ms ease-out;
+  }
+  .holo-card.is-hover .holo-foil,
+  .holo-card.is-dragging .holo-foil { opacity: .68; }
+  .holo-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: 17px;
+    pointer-events: none;
+    transform: translateZ(60px);
+    background: radial-gradient(
+      circle at var(--gx) var(--gy),
+      rgba(255, 255, 255, .48) 0%,
+      rgba(32, 184, 176, .16) 22%,
+      rgba(243, 111, 93, .12) 36%,
+      rgba(255, 255, 255, 0) 52%
+    );
+    mix-blend-mode: screen;
+    opacity: .62;
+  }
+  .holo-shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 17px;
+    pointer-events: none;
+    transform: translateZ(65px) translateX(calc(var(--px) * 1%));
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      rgba(255, 255, 255, .3) 50%,
+      rgba(255, 255, 255, 0) 60%
+    );
+    mix-blend-mode: screen;
+    opacity: .32;
+  }
+  .holo-frame {
+    position: absolute;
+    inset: 9px;
+    pointer-events: none;
+    transform: translateZ(52px);
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(32, 184, 176, .2);
+  }
+  .holo-label {
+    position: absolute;
+    z-index: 2;
+    padding: .28rem .55rem;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .82);
+    color: #0f1720;
+    font-family: var(--t-font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, .12);
+  }
+  .holo-label--top { top: 16px; left: 16px; transform: translateZ(62px); }
+  .holo-label--bottom { right: 16px; bottom: 16px; transform: translateZ(62px); }
+  .holo-hint {
+    margin: 0;
+    max-width: 38ch;
+    color: var(--t-text-muted);
+    font-size: .78rem;
+    line-height: 1.65;
+    text-align: center;
+  }
+  @media (max-width: 680px) {
+    .holo-card { width: min(100%, 300px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .holo-card__inner { transition: none !important; }
+    .holo-card.is-hover .holo-foil { opacity: .46; }
+  }
+</style>
+
+<script>
+  (() => {
+    const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+    document.querySelectorAll<HTMLElement>("[data-holo-card]").forEach((card) => {
+      if (card.dataset.holoReady) return;
+      card.dataset.holoReady = "1";
+      let rx = 0;
+      let ry = 0;
+      let gx = 50;
+      let gy = 50;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startRx = 0;
+      let startRy = 0;
+
+      const apply = () => {
+        card.style.setProperty("--rx", rx.toFixed(2) + "deg");
+        card.style.setProperty("--ry", ry.toFixed(2) + "deg");
+        card.style.setProperty("--gx", gx.toFixed(1) + "%");
+        card.style.setProperty("--gy", gy.toFixed(1) + "%");
+        card.style.setProperty("--px", ((gx - 50) * 1.2).toFixed(1));
+      };
+      const reset = () => {
+        rx = 0;
+        ry = 0;
+        gx = 50;
+        gy = 50;
+        card.classList.remove("is-dragging", "is-hover");
+        apply();
+      };
+      const point = (ev: PointerEvent) => {
+        const rect = card.getBoundingClientRect();
+        gx = clamp(((ev.clientX - rect.left) / rect.width) * 100, 0, 100);
+        gy = clamp(((ev.clientY - rect.top) / rect.height) * 100, 0, 100);
+        return { rect, x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+      };
+
+      card.addEventListener("pointermove", (ev) => {
+        if (dragging) {
+          const rect = card.getBoundingClientRect();
+          ry = clamp(startRy + ((ev.clientX - startX) / rect.width) * 90, -28, 28);
+          rx = clamp(startRx - ((ev.clientY - startY) / rect.height) * 70, -22, 22);
+          point(ev);
+          apply();
+        } else {
+          const { rect, x, y } = point(ev);
+          card.classList.add("is-hover");
+          ry = (x / rect.width - 0.5) * 22;
+          rx = (0.5 - y / rect.height) * 18;
+          apply();
+        }
+      });
+      card.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== 0 && ev.pointerType === "mouse") return;
+        dragging = true;
+        card.classList.add("is-dragging");
+        startX = ev.clientX;
+        startY = ev.clientY;
+        startRx = rx;
+        startRy = ry;
+        try { card.setPointerCapture(ev.pointerId); } catch {}
+        point(ev);
+        apply();
+        ev.preventDefault();
+      });
+      const endDrag = (ev: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        try { card.releasePointerCapture(ev.pointerId); } catch {}
+        reset();
+      };
+      card.addEventListener("pointerup", endDrag);
+      card.addEventListener("pointercancel", endDrag);
+      card.addEventListener("pointerleave", () => { if (!dragging) reset(); });
+      card.addEventListener("dblclick", reset);
+      card.addEventListener("keydown", (ev) => {
+        const step = 6;
+        if (ev.key === "ArrowLeft") ry = clamp(ry - step, -28, 28);
+        else if (ev.key === "ArrowRight") ry = clamp(ry + step, -28, 28);
+        else if (ev.key === "ArrowUp") rx = clamp(rx + step, -22, 22);
+        else if (ev.key === "ArrowDown") rx = clamp(rx - step, -22, 22);
+        else if (ev.key === "Escape") { reset(); return; }
+        else if (ev.key === " ") { reset(); ev.preventDefault(); return; }
+        else return;
+        ev.preventDefault();
+        card.classList.add("is-hover");
+        apply();
+      });
+    });
+  })();
+</script>
