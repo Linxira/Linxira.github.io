@@ -70,7 +70,7 @@ order: 0
 <p>镜像初始化必须由用户显式确认，且只执行固定命令：<code>waydroid init -s VANILLA</code> 与 <code>systemctl enable --now waydroid-container.service</code>。完成后可由 Gaming Manager 启动会话并打开 Android 界面。</p>
 
 <h3><code>linxira-android</code> 固定操作 CLI</h3>
-<p><code>linxira-android</code> 由 <code>linxira-gaming-manager</code> 注册（包发布待定），是面向 Zeta 等自动化入口的固定操作 JSON CLI：自动通过 ADB 连接 Waydroid 会话，只暴露下列固定命令。</p>
+<p><code>linxira-android</code> 由 <code>linxira-gaming-manager</code> 注册，并随 <code>linxira-gaming-manager</code> 0.4.0 提供。它是面向 Zeta 等自动化入口的固定操作 JSON CLI：自动通过 ADB 连接 Waydroid 会话，只暴露下列固定命令。</p>
 <table>
 <tr><th>命令</th><th>用途</th></tr>
 <tr><td><code>capabilities</code></td><td>报告宿主机 Android 环境能力</td></tr>
@@ -115,7 +115,7 @@ order: 0
 <div class="app-card">
 <h3>Gaming Manager</h3>
 <div class="pkg">linxira-gaming-manager</div>
-<p>用户级游戏库与兼容性工作区：Steam 库发现、导入非 Steam .exe、固定 UMU/Wine runner、restic 备份、Android 运行时（Waydroid）管理、catalog 绑定。详见<a href="#android-runtime">Android 运行时（Waydroid）</a>。</p>
+<p>用户级游戏库与兼容性工作区：Steam 库发现、导入非 Steam .exe（支持 per-game 启动参数与固定 GameMode / MangoHud / Gamescope 包装开关）、固定 UMU/Wine runner、restic 备份（<code>bundle-gaming-setup</code> 现包含 <code>restic</code>）、Android 运行时（Waydroid）管理、catalog 绑定。详见<a href="#android-runtime">Android 运行时（Waydroid）</a>。</p>
 <span class="tag">GUI</span><span class="tag">Android</span>
 </div>
 </div>

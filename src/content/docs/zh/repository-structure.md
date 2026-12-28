@@ -33,7 +33,7 @@ order: 2
 <tr><td><code>linxira-component-manager</code></td><td>组件/能力树选择器（Quick System Runtime Setup）：嵌套能力树，plan/confirm/apply 事务流</td></tr>
 <tr><td><code>linxira-components</code></td><td>目录绑定的 pacman 事务后端：生成确定性计划、确认，以 root 执行单次 pacman 事务并持久化回执</td></tr>
 <tr><td><code>linxira-completion-agent</code></td><td>首次联网完成代理：展示安装回执中延后的软件与操作</td></tr>
-<tr><td><code>linxira-gaming-manager</code></td><td>游戏库与兼容性工作区：Steam 库发现、固定参数启动、restic 加密备份、Android 运行时（Waydroid）工作流与固定操作 <code>linxira-android</code> CLI</td></tr>
+<tr><td><code>linxira-gaming-manager</code></td><td>游戏库与兼容性工作区：Steam 库发现、导入游戏 per-game 启动参数与固定 GameMode/MangoHud/Gamescope 包装、restic 加密备份（<code>bundle-gaming-setup</code> 包含 <code>restic</code>）、Android 运行时（Waydroid）工作流与固定操作 <code>linxira-android</code> CLI（随 0.4.0 提供）</td></tr>
 <tr><td><code>linxira-hwd-detector</code></td><td>CHWD 1.23.0 的只读硬件检测派生（Rust）：输出版本化 JSON 硬件报告</td></tr>
 <tr><td><code>linxira-hardware-driver-manager</code></td><td>硬件与驱动管理器：只读报告与固定策略计划，无特权变更后端</td></tr>
 <tr><td><code>linxira-kernel-manager</code></td><td>内核与启动只读报告：<code>linux</code> / <code>linux-lts</code> 支持矩阵、GRUB 条目与 DKMS 状态</td></tr>

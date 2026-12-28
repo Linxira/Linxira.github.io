@@ -23,7 +23,7 @@ Linxira ships a set of first-party components. They are **part of the system**, 
 | `linxira-kernel-manager` | Kernel policy and boot state | settings |
 | `linxira-hardware-driver-manager` | Driver policy, DKMS reports | settings |
 | `linxira-hwd-detector` | **Read-only** hardware detection | called by other components |
-| `linxira-gaming-manager` | Game library, compatibility launch, Android runtime (Waydroid), fixed `linxira-android` CLI (package release pending), user backups | app menu |
+| `linxira-gaming-manager` | Game library, imported-game launch arguments and wrapper toggles, Android runtime (Waydroid) with fixed `linxira-android` CLI shipped in 0.4.0, user backups | app menu / `linxira-android` |
 | `linxira-completion-agent` | Post-first-online completion plan | automatic/manual |
 | `linxira-catalog` | Catalog data (JSON), not a UI | read by others |
 
@@ -98,9 +98,10 @@ closed old batches into `~/Linxira/debug/archive/`.
 When Linxira OS is detected, Zeta-side skills/plugin integration should reuse
 these fixed CLI and workspace interfaces (`linxira-config agent ...`,
 `linxira-crash ...`, `linxira-config agent status --json`, and the fixed
-`linxira-android` CLI), stay user-triggered, and follow least privilege. Zeta
-does not currently enable such integration automatically; whether automatic
-enabling should be added is a pending product decision.
+`linxira-android` CLI, which ships with `linxira-gaming-manager` 0.4.0), stay
+user-triggered, and follow least privilege. Zeta does not currently enable such
+integration automatically; whether automatic enabling should be added is a
+pending product decision.
 
 ## Related
 

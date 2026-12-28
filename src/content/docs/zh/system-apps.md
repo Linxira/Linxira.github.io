@@ -23,7 +23,7 @@ Linxira 自带一组自研组件。**它们不是应用商店里的软件**，�
 | `linxira-kernel-manager` | 内核策略与启动状态 | 设置内 |
 | `linxira-hardware-driver-manager` | 驱动策略、DKMS 报告 | 设置内 |
 | `linxira-hwd-detector` | **只读**硬件检测，产出硬件事实 | 被其它组件调用 |
-| `linxira-gaming-manager` | 游戏库、兼容层启动、Android 运行时（Waydroid）、固定 `linxira-android` CLI（包发布待定）、用户备份 | 应用菜单 |
+| `linxira-gaming-manager` | 游戏库、导入游戏 per-game 参数与包装开关、Android 运行时（Waydroid）与随 0.4.0 提供的固定 `linxira-android` CLI、用户备份 | 应用菜单 / `linxira-android` |
 | `linxira-completion-agent` | 首次联网后的补全计划 | 自动/手动触发 |
 | `linxira-catalog` | 软件目录数据（JSON），不是界面 | 被读取 |
 
@@ -89,8 +89,9 @@ Zeta 以当前用户身份运行，能正常访问网络与 `~/.zeta`；需要 r
 
 当检测到 Linxira OS 时，Zeta 侧的 skills/插件集成应复用上述固定 CLI 与工作区接口
 （`linxira-config agent ...`、`linxira-crash ...`、`linxira-config agent status --json`
-以及固定操作 CLI `linxira-android`），并保持用户显式触发与最小权限。当前 Zeta 不会
-自动启用这类集成；是否提供自动启用属于待定产品决策。
+以及固定操作 CLI `linxira-android`，已随 `linxira-gaming-manager` 0.4.0 提供），
+并保持用户显式触发与最小权限。当前 Zeta 不会自动启用这类集成；是否提供自动启用
+属于待定产品决策。
 
 ## 相关
 

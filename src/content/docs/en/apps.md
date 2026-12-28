@@ -70,7 +70,7 @@ order: 0
 <p>Image initialization requires explicit user confirmation and runs only the fixed commands <code>waydroid init -s VANILLA</code> and <code>systemctl enable --now waydroid-container.service</code>. Gaming Manager can then start the session and open the Android UI.</p>
 
 <h3><code>linxira-android</code> fixed-operation CLI</h3>
-<p><code>linxira-android</code> is registered by <code>linxira-gaming-manager</code> (package release pending). It is a fixed-operation JSON CLI for Zeta and similar automation: it auto-connects to the Waydroid session via ADB and exposes only the fixed commands below.</p>
+<p><code>linxira-android</code> is registered by <code>linxira-gaming-manager</code> and ships with <code>linxira-gaming-manager</code> 0.4.0. It is a fixed-operation JSON CLI for Zeta and similar automation: it auto-connects to the Waydroid session via ADB and exposes only the fixed commands below.</p>
 <table>
 <tr><th>Command</th><th>Purpose</th></tr>
 <tr><td><code>capabilities</code></td><td>Report host Android environment capabilities</td></tr>
@@ -115,7 +115,7 @@ order: 0
 <div class="app-card">
 <h3>Gaming Manager</h3>
 <div class="pkg">linxira-gaming-manager</div>
-<p>User-level game library &amp; compatibility workspace: Steam library discovery, import non-Steam .exe, pinned UMU/Wine runners, restic backups, Android runtime (Waydroid) management, catalog-bound. See <a href="#android-runtime">Android runtime (Waydroid)</a>.</p>
+<p>User-level game library &amp; compatibility workspace: Steam library discovery, import non-Steam .exe (with per-game launch arguments and fixed GameMode / MangoHud / Gamescope wrapper toggles), pinned UMU/Wine runners, restic backups (<code>bundle-gaming-setup</code> now includes <code>restic</code>), Android runtime (Waydroid) management, catalog-bound. See <a href="#android-runtime">Android runtime (Waydroid)</a>.</p>
 <span class="tag">GUI</span><span class="tag">Android</span>
 </div>
 </div>
