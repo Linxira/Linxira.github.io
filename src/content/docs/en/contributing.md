@@ -5,7 +5,7 @@ order: 0
 ---
 
 <h1>Contributing</h1>
-<p>The <a href="https://github.com/Linxira/packages" target="_blank">Linxira/packages</a> repository centrally manages the PKGBUILDs of every first-party Linxira OS package. CI builds each package in a clean Arch Linux container, signs it, and publishes it to the <code>[linxira]</code> repository on GitHub Pages. This page explains the repository layout, the four package source modes, and how to update or add a package.</p>
+<p>The <a href="https://github.com/Linxira/packages" target="_blank">Linxira/packages</a> repository centrally manages the PKGBUILDs of every first-party Linxira package. CI builds each package in a clean Arch Linux container, signs it, and publishes it to the <code>[linxira]</code> repository on GitHub Pages. This page explains the repository layout, the four package source modes, and how to update or add a package.</p>
 
 <h2>Repository structure</h2>
 

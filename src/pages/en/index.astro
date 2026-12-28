@@ -8,7 +8,7 @@ import { releases } from "../../data/releases";
 import { ecosystem } from "../../data/ecosystem";
 import { bioSdk } from "../../data/bio-sdk";
 
-const pageDescription = `Linxira OS — an agent-native Arch Linux desktop: KDE Plasma, ${ecosystem.catalogTotal} catalog entries (${ecosystem.catalogReviewed} reviewed), the signed [linxira] repository, dual-kernel safety net, and a terminal and toolchain built for agent workflows. Latest image ${releases.iso.label} (${releases.iso.sizeHuman}).`;
+const pageDescription = `Linxira — an agent-native Arch Linux desktop: KDE Plasma, ${ecosystem.catalogTotal} catalog entries (${ecosystem.catalogReviewed} reviewed), the signed [linxira] repository, dual-kernel safety net, and a terminal and toolchain built for agent workflows. Latest image ${releases.iso.label} (${releases.iso.sizeHuman}).`;
 const blogPosts = (await getAllPosts()).slice(0, 3);
 
 const commands = [
@@ -47,7 +47,7 @@ const features = [
 <html lang="en-US">
 <head>
   <SiteShared
-    title="Linxira OS — Agent-native Arch Linux desktop"
+    title="Linxira — Agent-native Arch Linux desktop"
     description={pageDescription}
     lang="en"
     canonical="https://linxira.github.io/en/"
@@ -60,7 +60,7 @@ const features = [
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="lx-kicker">Linxira OS · Arch Linux · Agent-native</p>
+          <p class="lx-kicker">Linxira · Arch Linux · Agent-native</p>
           <h1>From kernel to pixels,<br />in <span class="hero-accent">your</span> hands</h1>
           <p class="hero-lede">
             An agent-native desktop on Arch Linux: a ready-to-use KDE Plasma desktop, <strong>{ecosystem.catalogTotal} audited catalog entries</strong>, the signed <code>[linxira]</code> repository and a dual-kernel safety net. Agents work through the terminal, files and catalog, with permissions kept in your hands.
@@ -116,7 +116,7 @@ const features = [
       <header class="section-head">
         <p class="eyebrow">02 · Toolchain</p>
         <h2>First-party tools &amp; ecosystem</h2>
-        <p>Terminal, bioinformatics and official character assets built around Linxira OS.</p>
+        <p>Terminal, bioinformatics and official character assets built around Linxira.</p>
       </header>
       <div class="product-grid">
         <a class="product-card glass" href="/zeta/en/">
@@ -140,7 +140,7 @@ const features = [
             <img src="/assets/favicon.svg" alt="" width="36" height="36" loading="lazy" />
             <h3>Linxira 林曦冉</h3>
           </div>
-          <p>The single official personified character shared by Linxira OS, Zeta and the Linxira model family; see the dossier, visual brief and usage policy.</p>
+          <p>The single official personified character shared by the Linxira distribution, Zeta and the Linxira model family; see the dossier, visual brief and usage policy.</p>
           <span class="link-arrow">Open character dossier →</span>
         </a>
       </div>
@@ -173,7 +173,7 @@ const features = [
         </div>
         <aside class="newbie-note">
           <strong>New to Linux?</strong>
-          <p>Start with <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a> first; once familiar with Linux, try an Arch-based distribution such as <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> before Linxira OS. Recommendations are independent opinions, not affiliation or endorsement.</p>
+          <p>Start with <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a> first; once familiar with Linux, try an Arch-based distribution such as <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> before Linxira. Recommendations are independent opinions, not affiliation or endorsement.</p>
         </aside>
       </div>
     </section>
@@ -245,7 +245,7 @@ const features = [
       <a href="https://github.com/Linxira/.github/discussions" target="_blank" rel="noopener">GitHub Discussions</a>
     </nav>
     <p class="site-footer__legal">© 2026 Linxira OS Project · Linxira, Linxira OS, Origin Frame and Zeta are claimed trademarks of the Linxira OS project.</p>
-    <p class="site-footer__legal">Linxira OS is built directly on Arch Linux; an independent project with no affiliation to or endorsement by Arch Linux or Arch Linux ARM. Linux is a registered trademark of Linus Torvalds.</p>
+    <p class="site-footer__legal">Linxira is built directly on Arch Linux; an independent project with no affiliation to or endorsement by Arch Linux or Arch Linux ARM. Linux is a registered trademark of Linus Torvalds.</p>
     <p class="site-footer__legal">All other third-party names, marks and logos belong to their respective owners; mentions of Linux Mint, CachyOS and other projects are independent opinions, not affiliation or endorsement.</p>
   </footer>
 </body>

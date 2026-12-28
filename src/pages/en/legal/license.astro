@@ -1,16 +1,16 @@
 ---
 import DocsLayout from "../../../components/DocsLayout.astro";
 ---
-<DocsLayout lang="en" active="docs" title="License — Linxira OS">
+<DocsLayout lang="en" active="docs" title="License — Linxira">
     <a href="/en/" class="back">← Back to Home</a>
     <h1>Open Source Licenses</h1>
 
-    <p>Linxira OS is built directly on Arch Linux and incorporates multiple upstream open source projects. Linxira OS is an independent project and is not affiliated with or endorsed by Arch Linux or Arch Linux ARM.</p>
+    <p>Linxira is built directly on Arch Linux and incorporates multiple upstream open source projects. Linxira is an independent project and is not affiliated with or endorsed by Arch Linux or Arch Linux ARM.</p>
 
-    <h2>Linxira OS Own Licenses</h2>
+    <h2>Linxira Own Licenses</h2>
     <div class="license-box">
       <h3>Code &amp; Configuration</h3>
-      <p>Most Linxira OS code repositories (catalog, components, welcome, software and runtime setup, update tooling UI, crash watch, and the build repositories) are licensed under <strong>MIT</strong>. Repositories derived from, or containing, copyleft upstream code keep the upstream license: <strong>GPL-3.0-or-later</strong> (linxira-update, based on Arch-Update; linxira-hooks), <strong>GPL-3.0-only</strong> (linxira-hwd-detector, forked from CachyOS/chwd), and <strong>AGPL-3.0-or-later</strong> (linxira-bio-sdk). Each repository ships its own <code>LICENSE</code> file; where a repository modifies upstream code, an <code>UPSTREAM.md</code> records the upstream, the license, and the local changes.</p>
+      <p>Most Linxira code repositories (catalog, components, welcome, software and runtime setup, update tooling UI, crash watch, and the build repositories) are licensed under <strong>MIT</strong>. Repositories derived from, or containing, copyleft upstream code keep the upstream license: <strong>GPL-3.0-or-later</strong> (linxira-update, based on Arch-Update; linxira-hooks), <strong>GPL-3.0-only</strong> (linxira-hwd-detector, forked from CachyOS/chwd), and <strong>AGPL-3.0-or-later</strong> (linxira-bio-sdk). Each repository ships its own <code>LICENSE</code> file; where a repository modifies upstream code, an <code>UPSTREAM.md</code> records the upstream, the license, and the local changes.</p>
     </div>
     <div class="license-box">
       <h3>Documentation & Website</h3>
@@ -22,7 +22,7 @@ import DocsLayout from "../../../components/DocsLayout.astro";
     </div>
 
     <h2>Upstream Licenses</h2>
-    <p>Each upstream component remains governed by its own license. Distribution together in Linxira OS does not place the entire operating-system aggregation under one license. Key upstream components include:</p>
+    <p>Each upstream component remains governed by its own license. Distribution together in Linxira does not place the entire operating-system aggregation under one license. Key upstream components include:</p>
 
     <table>
       <tr><th>Component</th><th>Upstream Project</th><th>License</th></tr>
@@ -38,22 +38,22 @@ import DocsLayout from "../../../components/DocsLayout.astro";
     <h2>GPL Copyleft Explanation</h2>
     <p>The GNU General Public License (GPL) applies to covered programs and derivative works of those programs. Merely aggregating GPL-licensed packages with separately licensed software in a distribution does not require every package or the distribution as a whole to use the GPL.</p>
 
-    <p>Impact on Linxira OS:</p>
+    <p>Impact on Linxira:</p>
     <ul>
       <li>Linxira-owned code identified as GPL-3.0 is distributed under that license</li>
-      <li>Users running Linxira OS locally are not subject to copyleft restrictions</li>
+      <li>Users running Linxira locally are not subject to copyleft restrictions</li>
       <li>Users creating derivative distributions must comply with upstream licenses</li>
       <li>User customizations and scripts are not subject to copyleft (unless they include GPL code)</li>
     </ul>
 
     <h2>Non-Free Components</h2>
-    <p>Linxira OS may include the following non-free components:</p>
+    <p>Linxira may include the following non-free components:</p>
     <ul>
       <li><strong>Firmware</strong>: Some hardware requires proprietary firmware</li>
       <li><strong>GPU Drivers</strong>: NVIDIA drivers are proprietary</li>
       <li><strong>User-Optional</strong>: VS Code, Chrome, etc. are proprietary</li>
     </ul>
-    <p>These components are user-installed by choice; Linxira OS does not mandate non-free software.</p>
+    <p>These components are user-installed by choice; Linxira does not mandate non-free software.</p>
 
     <h2>Full License Texts</h2>
     <ul>

@@ -6,7 +6,7 @@ order: 6
 
 <a href="/zh/docs/" style="color:#20B8B0; text-decoration:none; display:inline-block; margin-bottom:1.5rem;">← 返回文档</a>
 <h1>系统更新与快照回滚</h1>
-<p>Linxira OS 是滚动发行：安全补丁上游一发布即可获得，不用等版本周期。配套的安全网也是自动的——系统每小时静默检查更新，<strong>每个 pacman 事务前自动创建 Timeshift 快照</strong>，真出问题时重启在 GRUB 菜单里选一下快照就能回滚。本文覆盖这套机制的日常用法，以及可选的「全自动更新」开关 <code>EnableAutoApply</code>。</p>
+<p>Linxira 是滚动发行：安全补丁上游一发布即可获得，不用等版本周期。配套的安全网也是自动的——系统每小时静默检查更新，<strong>每个 pacman 事务前自动创建 Timeshift 快照</strong>，真出问题时重启在 GRUB 菜单里选一下快照就能回滚。本文覆盖这套机制的日常用法，以及可选的「全自动更新」开关 <code>EnableAutoApply</code>。</p>
 
 <h2>1. 自动检查：默认开启，无需动手</h2>
 <p>装好系统后不需要装任何「更新管理器」，检查机制随 <code>linxira-update</code> 包自动生效：</p>

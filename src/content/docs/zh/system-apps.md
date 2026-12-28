@@ -97,7 +97,7 @@ Zeta 以当前用户身份运行，能正常访问网络与 `~/.zeta`；需要 r
 包含 `privilege`（none/user/root/polkit）、`mutating`、`output`、`requires` 与
 `systemSkills` 元数据。
 
-当检测到 Linxira OS 时，Zeta 侧的 skills/插件集成应复用上述固定 CLI 与工作区接口
+当检测到 Linxira 时，Zeta 侧的 skills/插件集成应复用上述固定 CLI 与工作区接口
 （`linxira-config agent ...`、`linxira-crash ...`、`linxira-config agent status --json`
 以及固定操作 CLI `linxira-android`，已随 `linxira-gaming-manager` 0.5.0 提供），
 并保持用户显式触发与最小权限。当前 Zeta 不会自动启用这类集成；是否提供自动启用

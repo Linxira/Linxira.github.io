@@ -6,7 +6,7 @@ order: 1
 
 <a href="/zh/docs/" style="color:#20B8B0; text-decoration:none; display:inline-block; margin-bottom:1.5rem;">← 返回文档</a>
 <h1>驱动与硬件配置（lhwd）</h1>
-<p><code>lhwd</code>（Linxira Hardware Detection）是 Linxira OS 的硬件检测与驱动配置工具，自动识别 GPU / 网卡 / 虚拟机等硬件并匹配最佳驱动配置。它由 <code>linxira-hwd-detector</code> 包提供，基于 CHWD 1.23.0 完整移植。</p>
+<p><code>lhwd</code>（Linxira Hardware Detection）是 Linxira 的硬件检测与驱动配置工具，自动识别 GPU / 网卡 / 虚拟机等硬件并匹配最佳驱动配置。它由 <code>linxira-hwd-detector</code> 包提供，基于 CHWD 1.23.0 完整移植。</p>
 
 <h2>快速配置</h2>
 <p>两种方式，效果相同：</p>

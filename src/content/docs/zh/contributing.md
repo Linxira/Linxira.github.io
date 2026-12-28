@@ -5,7 +5,7 @@ order: 0
 ---
 
 <h1>参与贡献</h1>
-<p><a href="https://github.com/Linxira/packages" target="_blank">Linxira/packages</a> 仓库集中管理 Linxira OS 所有自研包的 PKGBUILD。CI 在干净的 Arch Linux 容器里构建每个包，签名后发布到 GitHub Pages 上的 <code>[linxira]</code> 仓库。本文说明仓库结构、四种包来源模式，以及如何更新或添加一个包。</p>
+<p><a href="https://github.com/Linxira/packages" target="_blank">Linxira/packages</a> 仓库集中管理 Linxira 所有自研包的 PKGBUILD。CI 在干净的 Arch Linux 容器里构建每个包，签名后发布到 GitHub Pages 上的 <code>[linxira]</code> 仓库。本文说明仓库结构、四种包来源模式，以及如何更新或添加一个包。</p>
 
 <h2>仓库结构</h2>
 

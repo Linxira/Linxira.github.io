@@ -6,7 +6,7 @@ order: 7
 
 <a href="/en/docs/" style="color:#20B8B0; text-decoration:none; display:inline-block; margin-bottom:1.5rem;">← Back to docs</a>
 <h1>Remote access: SSH</h1>
-<p>Linxira OS ships an OpenSSH server and the <code>linxira-config</code> SSH tooling. This page turns a Linxira machine into a remotely reachable server and spells out the privilege and risk of each step.</p>
+<p>Linxira ships an OpenSSH server and the <code>linxira-config</code> SSH tooling. This page turns a Linxira machine into a remotely reachable server and spells out the privilege and risk of each step.</p>
 
 <div class="warn">⚠️ The SSH subcommands are still being finished and <strong>may have defects</strong> — port changes plus firewall sync, and merging with existing config, in particular. Make sure root and daily-user passwords are strong before enabling anything, and verify <code>/etc/ssh/sshd_config.d/</code> by hand before exposing the host to the internet.</div>
 

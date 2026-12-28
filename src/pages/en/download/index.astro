@@ -2,17 +2,17 @@
 import PageLayout from "../../../components/PageLayout.astro";
 import { releases } from "../../../data/releases";
 ---
-<PageLayout lang="en" active="download" title="Download — Linxira OS">
+<PageLayout lang="en" active="download" title="Download — Linxira">
     <a href="/en/" class="back">← Back to Home</a>
-    <h1>Download Linxira OS</h1>
+    <h1>Download Linxira</h1>
     <p>Current build is <b>{releases.iso.label}</b> (October 31 batch, fix round 2): the GRUB environment block now lives on the ESP, fixing btrfs <code>grubenv</code> errors such as <code>sparse file not allowed</code>; install validation rejects a leftover btrfs env; BIOS installs no longer create one. This is a test image, not a stable release.</p>
 
     <div class="note">
-      <p><strong>Independent project.</strong> Linxira OS is an independent open-source project, not affiliated with, sponsored by, or endorsed by Arch Linux, Arch Linux ARM, or any other upstream project. Test images are provided as-is, without warranty; back up your data before installing.</p>
+      <p><strong>Independent project.</strong> Linxira is an independent open-source project, not affiliated with, sponsored by, or endorsed by Arch Linux, Arch Linux ARM, or any other upstream project. Test images are provided as-is, without warranty; back up your data before installing.</p>
     </div>
 
     <div class="note">
-      <p><strong>New to Linux?</strong> We strongly recommend starting with <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a>. Once you are comfortable with Linux, try an Arch-based distribution such as <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> before Linxira OS — we stay close to the native Arch Linux experience and expect some Linux experience.</p>
+      <p><strong>New to Linux?</strong> We strongly recommend starting with <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a>. Once you are comfortable with Linux, try an Arch-based distribution such as <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> before Linxira — we stay close to the native Arch Linux experience and expect some Linux experience.</p>
     </div>
 
     <div class="note">

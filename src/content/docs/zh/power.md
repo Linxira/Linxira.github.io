@@ -6,7 +6,7 @@ order: 8
 
 # 电源与电池养护
 
-Linxira OS 自带 `power-profiles-daemon`，由 KDE Plasma 的电源管理界面驱动。默认没有装 `tlp`，两套调频器不要叠加使用。
+Linxira 自带 `power-profiles-daemon`，由 KDE Plasma 的电源管理界面驱动。默认没有装 `tlp`，两套调频器不要叠加使用。
 
 ## 当前状态
 

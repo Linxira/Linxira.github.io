@@ -106,7 +106,7 @@ registers stable entries for `linxira-config`, `linxira-crash`, and
 `linxira-android`, including `privilege` (none/user/root/polkit), `mutating`,
 `output`, `requires`, and `systemSkills` metadata.
 
-When Linxira OS is detected, Zeta-side skills/plugin integration should reuse
+When Linxira is detected, Zeta-side skills/plugin integration should reuse
 these fixed CLI and workspace interfaces (`linxira-config agent ...`,
 `linxira-crash ...`, `linxira-config agent status --json`, and the fixed
 `linxira-android` CLI, which ships with `linxira-gaming-manager` 0.5.0), stay

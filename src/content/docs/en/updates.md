@@ -6,7 +6,7 @@ order: 6
 
 <a href="/en/docs/" style="color:#20B8B0; text-decoration:none; display:inline-block; margin-bottom:1.5rem;">← Back to Docs</a>
 <h1>System Updates &amp; Snapshot Rollback</h1>
-<p>Linxira OS is a rolling release: security patches become available as soon as upstream publishes them, with no release cycle to wait for. The safety net is automatic too — the system quietly checks for updates every hour, <strong>a Timeshift snapshot is created before every pacman transaction</strong>, and if anything breaks, picking the snapshot entry in the GRUB menu at reboot rolls you back. This page covers everyday use of that machinery, plus the optional fully-automatic update switch <code>EnableAutoApply</code>.</p>
+<p>Linxira is a rolling release: security patches become available as soon as upstream publishes them, with no release cycle to wait for. The safety net is automatic too — the system quietly checks for updates every hour, <strong>a Timeshift snapshot is created before every pacman transaction</strong>, and if anything breaks, picking the snapshot entry in the GRUB menu at reboot rolls you back. This page covers everyday use of that machinery, plus the optional fully-automatic update switch <code>EnableAutoApply</code>.</p>
 
 <h2>1. Automatic Checks: On by Default, Hands-Free</h2>
 <p>No "update manager" needs installing after setup — the check mechanism ships with the <code>linxira-update</code> package and activates itself:</p>

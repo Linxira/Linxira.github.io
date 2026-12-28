@@ -5,7 +5,7 @@ order: 0
 ---
 
 <h1>Glossary</h1>
-<p>This page collects the key terms used across Linxira OS documentation and the project, grouped by topic, each explained in the context of this project. General Arch Linux concepts are covered further by the <a href="https://wiki.archlinux.org/" target="_blank">Arch Wiki</a>.</p>
+<p>This page collects the key terms used across Linxira documentation and the project, grouped by topic, each explained in the context of this project. General Arch Linux concepts are covered further by the <a href="https://wiki.archlinux.org/" target="_blank">Arch Wiki</a>.</p>
 
 <h2>System &amp; Distribution</h2>
 <p class="term-item"><strong>Direct Arch</strong> — Linxira's approach to distribution: a workstation built directly on Arch Linux, using <code>pacman</code> and the official Arch repositories with no extra distro layer; first-party packages are delivered through a separate signed repository.

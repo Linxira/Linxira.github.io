@@ -6,7 +6,7 @@ order: 7
 
 <a href="/zh/docs/" style="color:#20B8B0; text-decoration:none; display:inline-block; margin-bottom:1.5rem;">← 返回文档</a>
 <h1>远程访问：SSH</h1>
-<p>Linxira OS 内置 OpenSSH 服务端与 <code>linxira-config</code> SSH 管理工具。本文把一台 Linxira 电脑变成可远程连接的服务器，并说明每一步的权限与风险。</p>
+<p>Linxira 内置 OpenSSH 服务端与 <code>linxira-config</code> SSH 管理工具。本文把一台 Linxira 电脑变成可远程连接的服务器，并说明每一步的权限与风险。</p>
 
 <div class="warn">⚠️ SSH 相关子命令仍在完善，<strong>可能存在问题</strong>（改端口与防火墙联动、与已有配置的合并尤其如此）。启用前请确认 root 与日常账户密码足够强；建议开启后手动核对 <code>/etc/ssh/sshd_config.d/</code> 的实际内容，再决定是否暴露到公网。</div>
 

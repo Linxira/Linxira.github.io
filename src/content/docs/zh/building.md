@@ -5,7 +5,7 @@ order: 1
 ---
 
 <h1>构建 ISO</h1>
-<p>Linxira OS 的安装镜像由 <a href="https://github.com/Linxira/linxira-iso-direct" target="_blank">linxira-iso-direct</a>（Direct-Arch ISO Profile）构建：以 Arch 软件包加固定版本的本地产物（Calamares、Shelly、artwork、Linxira 系统软件）产出可离线安装的开发安装镜像。本页说明获取已签名包、执行构建并校验产物。</p>
+<p>Linxira 的安装镜像由 <a href="https://github.com/Linxira/linxira-iso-direct" target="_blank">linxira-iso-direct</a>（Direct-Arch ISO Profile）构建：以 Arch 软件包加固定版本的本地产物（Calamares、Shelly、artwork、Linxira 系统软件）产出可离线安装的开发安装镜像。本页说明获取已签名包、执行构建并校验产物。</p>
 
 <h2 id="prerequisites">1. 前置准备</h2>
 <h3>安装依赖包</h3>
@@ -139,6 +139,6 @@ sudo ./buildiso.sh -p desktop -v -w
 <ul>
 <li><a href="/zh/docs/">← 返回文档</a></li>
 <li><a href="/zh/docs/repository-structure/">仓库结构</a></li>
-<li><a href="/zh/docs/install/">安装 Linxira OS</a></li>
+<li><a href="/zh/docs/install/">安装 Linxira</a></li>
 <li><a href="/zh/docs/contributing/">参与贡献</a></li>
 </ul>

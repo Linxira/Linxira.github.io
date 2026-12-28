@@ -4,8 +4,8 @@ section: start
 order: 0
 ---
 
-<h1>Linxira OS 文档</h1>
-<p>欢迎阅读 Linxira OS 官方文档。Linxira 是 Direct Arch 工作站，使用 <code>pacman</code> 与 Arch 官方仓库；Linxira 自有软件包通过项目控制并签名的独立仓库提供。通用 Arch Linux 问题请参考 <a href="https://wiki.archlinux.org/" target="_blank">Arch Wiki</a>。</p>
+<h1>Linxira 文档</h1>
+<p>欢迎阅读 Linxira 官方文档。Linxira 是 Direct Arch 工作站，使用 <code>pacman</code> 与 Arch 官方仓库；Linxira 自有软件包通过项目控制并签名的独立仓库提供。通用 Arch Linux 问题请参考 <a href="https://wiki.archlinux.org/" target="_blank">Arch Wiki</a>。</p>
 <p>Live 桌面会自动打开 Linxira Welcome，并由用户手动启动 Calamares。Welcome、Calamares、Config Hub 与 Shelly 推荐链接读取同一份经过审核的 catalog v2；Shelly 仅负责安装后的图形软件管理，不参与安装器事务。</p>
 
 <h2>快速导航</h2>

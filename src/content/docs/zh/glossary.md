@@ -5,7 +5,7 @@ order: 0
 ---
 
 <h1>术语表</h1>
-<p>本页汇集 Linxira OS 文档与项目中使用的主要术语，按主题分类，每个词条说明其在项目语境下的含义。通用 Arch Linux 概念可进一步参考 <a href="https://wiki.archlinux.org/" target="_blank">Arch Wiki</a>。</p>
+<p>本页汇集 Linxira 文档与项目中使用的主要术语，按主题分类，每个词条说明其在项目语境下的含义。通用 Arch Linux 概念可进一步参考 <a href="https://wiki.archlinux.org/" target="_blank">Arch Wiki</a>。</p>
 
 <h2>系统与发行</h2>
 <p class="term-item"><strong>Direct Arch</strong> — Linxira 的发行方式：直接基于 Arch Linux 构建的工作站，使用 <code>pacman</code> 与 Arch 官方仓库，<strong>不叠加发行层</strong>；自有软件包通过项目控制并签名的独立仓库提供。

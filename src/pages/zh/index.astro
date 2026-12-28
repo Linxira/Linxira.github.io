@@ -8,7 +8,7 @@ import { releases } from "../../data/releases";
 import { ecosystem } from "../../data/ecosystem";
 import { bioSdk } from "../../data/bio-sdk";
 
-const pageDescription = `Linxira OS — Agent 原生的 Arch Linux 桌面：KDE Plasma、${ecosystem.catalogTotal} 条软件目录（${ecosystem.catalogReviewed} 条已审核）、签名仓库 [linxira]、双内核兜底，以及为 Agent 工作流准备的终端与工具链。最新镜像 ${releases.iso.label}（${releases.iso.sizeHuman}）。`;
+const pageDescription = `Linxira — Agent 原生的 Arch Linux 桌面：KDE Plasma、${ecosystem.catalogTotal} 条软件目录（${ecosystem.catalogReviewed} 条已审核）、签名仓库 [linxira]、双内核兜底，以及为 Agent 工作流准备的终端与工具链。最新镜像 ${releases.iso.label}（${releases.iso.sizeHuman}）。`;
 const blogPosts = (await getAllPosts()).slice(0, 3);
 
 const commands = [
@@ -47,7 +47,7 @@ const features = [
 <html lang="zh-CN">
 <head>
   <SiteShared
-    title="Linxira OS — Agent 原生的 Arch Linux 桌面"
+    title="Linxira — Agent 原生的 Arch Linux 桌面"
     description={pageDescription}
     lang="zh"
     canonical="https://linxira.github.io/zh/"
@@ -60,7 +60,7 @@ const features = [
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="lx-kicker">Linxira OS · Arch Linux · Agent 原生</p>
+          <p class="lx-kicker">Linxira · Arch Linux · Agent 原生</p>
           <h1>从内核到像素，<br />都由你<span class="hero-accent">掌握</span></h1>
           <p class="hero-lede">
             基于 Arch Linux 的 Agent 原生桌面：开箱即用的 KDE Plasma、<strong>{ecosystem.catalogTotal} 条审核软件目录</strong>、签名仓库 <code>[linxira]</code> 与双内核兜底。Agent 通过终端、文件与软件目录参与工作，权限始终由你决定。
@@ -116,7 +116,7 @@ const features = [
       <header class="section-head">
         <p class="eyebrow">02 · 工具链</p>
         <h2>自研工具与生态</h2>
-        <p>围绕 Linxira OS 构建的终端、生信工作台与官方角色资产。</p>
+        <p>围绕 Linxira 构建的终端、生信工作台与官方角色资产。</p>
       </header>
       <div class="product-grid">
         <a class="product-card glass" href="/zeta/zh/">
@@ -140,7 +140,7 @@ const features = [
             <img src="/assets/favicon.svg" alt="" width="36" height="36" loading="lazy" />
             <h3>林曦冉</h3>
           </div>
-          <p>Linxira OS、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色；查看角色档案、视觉设定与使用政策。</p>
+          <p>Linxira 发行版、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色；查看角色档案、视觉设定与使用政策。</p>
           <span class="link-arrow">进入角色档案 →</span>
         </a>
       </div>
@@ -173,7 +173,7 @@ const features = [
         </div>
         <aside class="newbie-note">
           <strong>Linux 新手？</strong>
-          <p>建议先从 <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a> 入门；熟悉 Linux 后，可先使用 <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> 等 Arch Linux 发行版，再使用 Linxira OS。推荐仅为独立建议，不代表隶属或背书。</p>
+          <p>建议先从 <a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a> 入门；熟悉 Linux 后，可先使用 <a href="https://cachyos.org/" target="_blank" rel="noopener">CachyOS</a> 等 Arch Linux 发行版，再使用 Linxira。推荐仅为独立建议，不代表隶属或背书。</p>
         </aside>
       </div>
     </section>
@@ -245,7 +245,7 @@ const features = [
       <a href="https://github.com/Linxira/.github/discussions" target="_blank" rel="noopener">GitHub Discussions</a>
     </nav>
     <p class="site-footer__legal">© 2026 Linxira OS Project · Linxira、Linxira OS、Origin Frame 与 Zeta 是 Linxira OS 项目主张的商标。</p>
-    <p class="site-footer__legal">Linxira OS 直接基于 Arch Linux 构建，与 Arch Linux、Arch Linux ARM 无隶属关系，也未经其官方认可。Linux 是 Linus Torvalds 的注册商标。</p>
+    <p class="site-footer__legal">Linxira 直接基于 Arch Linux 构建，与 Arch Linux、Arch Linux ARM 无隶属关系，也未经其官方认可。Linux 是 Linus Torvalds 的注册商标。</p>
     <p class="site-footer__legal">其他第三方名称、商标与标识归各自所有者；对 Linux Mint、CachyOS 等第三方项目的提及仅为独立建议，不代表隶属或背书。</p>
   </footer>
 </body>

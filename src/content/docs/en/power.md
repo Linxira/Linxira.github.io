@@ -6,7 +6,7 @@ order: 8
 
 # Power & Battery Care
 
-Linxira OS ships `power-profiles-daemon`, driven by the KDE Plasma power panel. `tlp` is **not** installed — do not stack two governors.
+Linxira ships `power-profiles-daemon`, driven by the KDE Plasma power panel. `tlp` is **not** installed — do not stack two governors.
 
 ## Check current state
 

@@ -37,7 +37,7 @@ order: 2
 <tr><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle); color:#94a3b8;">Zeta LZ 16px 简化标</td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);"><a href="/assets/zeta-logo-16.svg">zeta-logo-16.svg</a></td><td style="padding:0.6rem 0.8rem; border:1px solid var(--t-border-subtle);">用于 favicon 与 24px 以下场景</td></tr>
 </table>
 <h2>角色人设</h2>
-<p>林曦冉（Linxira）是 Linxira OS、Zeta 编码代理与 Linxira 模型家族共用的唯一官方拟人角色；Zeta 是同一角色的 agent 形态，不另设第二个角色。她是 Linxira OS 项目通过使用主张的未注册商标与品牌资产。完整档案见 <a href="/zh/characters/linxira/">林曦冉角色档案</a>；V2 当前角色图已发布，不带 Logo 的干净人设三视图作为主宣传/主力人设图。</p>
+<p>林曦冉（Linxira）是 Linxira 发行版、Zeta 编码代理与 Linxira 模型家族共用的唯一官方拟人角色；Zeta 是同一角色的 agent 形态，不另设第二个角色。她是 Linxira OS 项目通过使用主张的未注册商标与品牌资产。完整档案见 <a href="/zh/characters/linxira/">林曦冉角色档案</a>；V2 当前角色图已发布，不带 Logo 的干净人设三视图作为主宣传/主力人设图。</p>
 <p>角色样貌与官方角色图像适用项目私有 <a href="https://github.com/Linxira/linxira-artwork/blob/master/characters/linxira/LICENSE.md">LICENSE.md</a>（允许个人非商业同人；商业使用需书面许可）；品牌标识/产品标识不随角色美术许可授予，仍适用 <a href="https://github.com/Linxira/linxira-artwork/blob/master/TRADEMARKS.md">TRADEMARKS.md</a>。Logo 与角色样貌分层管理，不要求出现在样貌上，也不以 Logo 位置作为样貌许可条件。文字设定见 <a href="https://github.com/Linxira/linxira-artwork/blob/master/characters/linxira.md">characters/linxira.md</a>。</p>
 <h2>终端字符画</h2>
 <p>官方终端字符画为基于 Origin Frame（原点框）标识生成的<strong>盲文点阵 60×16</strong> 版本(Chafa 生成)。随 <code>linxira-artwork</code> 软件包以 <code>/usr/share/linxira/linxira-logo-braille60.ansi</code> 安装,安装后的系统由 fastfetch 在终端显示。</p>
@@ -71,7 +71,7 @@ order: 2
 <li>不得独立用于商业推广或商品。</li>
 </ul>
 <h2>授权申请</h2>
-<p>衍生发行版、再分发、活动、翻译或其他用途需要授权时，请通过<a href="https://github.com/Linxira">官方 Linxira OS 组织</a>联系维护者。</p>
+<p>衍生发行版、再分发、活动、翻译或其他用途需要授权时，请通过<a href="https://github.com/Linxira">官方 Linxira 组织</a>联系维护者。</p>
 <p>第三方软件、字体和上游美术仍分别遵守各自的协议。</p>
 <h2>独立性声明与第三方商标</h2>
-<p><strong>独立性声明与第三方商标。</strong> Linxira OS 是一个独立的开源项目，与 Arch Linux、Arch Linux ARM、Arch Linux 项目负责人、CachyOS、Linux Mint、KDE e.V. 或任何上游项目均无隶属、赞助或背书关系。“Arch Linux”仅用于说明上游软件包基线，Linxira OS 不分发 Arch Linux 品牌标识，也不声称官方 Arch Linux 身份。Linux 是 Linus Torvalds 的注册商标；其他第三方名称、商标与标识归各自所有者。对其他发行版的推荐仅代表独立观点，不构成背书。测试镜像按“现状”提供，不附带担保；安装前请备份数据。</p>
+<p><strong>独立性声明与第三方商标。</strong> Linxira 是一个独立的开源项目，与 Arch Linux、Arch Linux ARM、Arch Linux 项目负责人、CachyOS、Linux Mint、KDE e.V. 或任何上游项目均无隶属、赞助或背书关系。“Arch Linux”仅用于说明上游软件包基线，Linxira 不分发 Arch Linux 品牌标识，也不声称官方 Arch Linux 身份。Linux 是 Linus Torvalds 的注册商标；其他第三方名称、商标与标识归各自所有者。对其他发行版的推荐仅代表独立观点，不构成背书。测试镜像按“现状”提供，不附带担保；安装前请备份数据。</p>

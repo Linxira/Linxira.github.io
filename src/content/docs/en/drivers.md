@@ -7,7 +7,7 @@ order: 1
 <a href="/en/docs/" style="color:#20B8B0; text-decoration:none; display:inline-block; margin-bottom:1.5rem;">← Back to docs</a>
 <h1>Drivers &amp; Hardware Setup (lhwd)</h1>
 <p><code>lhwd</code> (Linxira Hardware Detection) is the hardware detection and driver
-configuration tool of Linxira OS. It identifies GPUs, NICs, virtual machines and other
+configuration tool of Linxira. It identifies GPUs, NICs, virtual machines and other
 hardware, then installs the best-matching driver profile. It is provided by the
 <code>linxira-hwd-detector</code> package, a full port of CHWD 1.23.0.</p>
 
