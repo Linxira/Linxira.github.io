@@ -70,27 +70,41 @@ order: 0
 <p>镜像初始化必须由用户显式确认，且只执行固定命令：<code>waydroid init -s VANILLA</code> 与 <code>systemctl enable --now waydroid-container.service</code>。完成后可由 Gaming Manager 启动会话并打开 Android 界面。</p>
 
 <h3><code>linxira-android</code> 固定操作 CLI</h3>
-<p><code>linxira-android</code> 由 <code>linxira-gaming-manager</code> 注册，并随 <code>linxira-gaming-manager</code> 0.4.0 提供。它是面向 Zeta 等自动化入口的固定操作 JSON CLI：自动通过 ADB 连接 Waydroid 会话，只暴露下列固定命令。</p>
+<p><code>linxira-android</code> 由 <code>linxira-gaming-manager</code> 注册，并随 <code>linxira-gaming-manager</code> 0.5.0 提供。它是面向 Zeta 等自动化入口的固定操作 JSON CLI：自动通过 ADB 连接 Waydroid 会话，只暴露下列固定命令。随包提供系统技能 <code>/usr/share/linxira/agent/skills/linxira-android/SKILL.md</code>。</p>
 <table>
 <tr><th>命令</th><th>用途</th></tr>
 <tr><td><code>capabilities</code></td><td>报告宿主机 Android 环境能力</td></tr>
-<tr><td><code>status</code></td><td>报告宿主机、Waydroid 与 Android 状态</td></tr>
+<tr><td><code>status</code></td><td>报告宿主机、Waydroid、Android、root 与 Companion 状态</td></tr>
 <tr><td><code>apps [--all]</code></td><td>列出已安装的 Android 包（<code>--all</code> 包含系统包）</td></tr>
-<tr><td><code>ui</code></td><td>以 JSON 导出可见的无障碍/UI 层级</td></tr>
+<tr><td><code>ui [--backend auto|companion|uiautomator]</code></td><td>以 JSON 导出可见的无障碍/UI 层级；<code>auto</code> 优先 Companion，失败回退 uiautomator</td></tr>
 <tr><td><code>current</code></td><td>显示前台 Android Activity</td></tr>
-<tr><td><code>notifications</code></td><td>以 JSON 读取当前 Android 通知</td></tr>
+<tr><td><code>notifications [--companion]</code></td><td>以 JSON 读取当前 Android 通知；<code>--companion</code> 读取 Companion 结构化活动通知</td></tr>
 <tr><td><code>accessibility</code></td><td>显示 Android 无障碍设置</td></tr>
 <tr><td><code>enable-accessibility &lt;pkg/.Service&gt;</code></td><td>启用经校验的无障碍服务组件</td></tr>
-<tr><td><code>root</code></td><td>报告 Android shell root 与 <code>su</code> 状态</td></tr>
+<tr><td><code>root</code></td><td>只读报告 shell UID、<code>su</code>/Magisk 与当前 root 模式</td></tr>
+<tr><td><code>root-enable</code></td><td>显式开启 Waydroid ADB root 模式（要求镜像 <code>ro.debuggable=1</code>，可用 <code>root-disable</code> 恢复）</td></tr>
+<tr><td><code>root-disable</code></td><td>恢复非 root ADB shell</td></tr>
+<tr><td><code>force-stop &lt;package&gt;</code></td><td>停止指定 Android 包</td></tr>
+<tr><td><code>companion status|install|enable|disable</code></td><td>管理第一方 Linxira Companion APK 的安装与服务状态</td></tr>
 <tr><td><code>launch &lt;package&gt;</code></td><td>启动已安装的 Android 包</td></tr>
 <tr><td><code>tap &lt;x&gt; &lt;y&gt;</code></td><td>点击归一化屏幕坐标</td></tr>
 <tr><td><code>swipe &lt;x1&gt; &lt;y1&gt; &lt;x2&gt; &lt;y2&gt; [--duration ms]</code></td><td>在两组屏幕坐标之间滑动，可指定时长</td></tr>
+<tr><td><code>click-text "&lt;text&gt;"</code></td><td>通过 Companion 点击可见文本节点</td></tr>
+<tr><td><code>click-id &lt;resource-id&gt;</code></td><td>通过 Companion 点击可见 resource id 节点</td></tr>
+<tr><td><code>global &lt;BACK|HOME|RECENTS|NOTIFICATIONS|QUICK_SETTINGS&gt;</code></td><td>通过 Companion 执行白名单内的全局动作</td></tr>
 <tr><td><code>key &lt;HOME|BACK|ENTER|...&gt;</code></td><td>发送白名单内的 Android 按键事件</td></tr>
 <tr><td><code>type "&lt;text&gt;"</code></td><td>向当前焦点的 Android 输入框插入文本</td></tr>
 <tr><td><code>screenshot &lt;path&gt;</code></td><td>保存 Android PNG 截图</td></tr>
 </table>
 <p>输出契约：每次调用只输出一行 JSON；成功为 <code>{"ok": true, "data": ...}</code>，失败为 <code>{"ok": false, "error": "..."}</code> 并以非零状态退出。</p>
-<p><strong>安全边界</strong>：不提供任意 Android shell，也不提供任意宿主 root shell；<code>root</code> 仅报告状态（shell UID、<code>su</code> 是否存在、是否 debuggable、build tags、ADB root 能力），不执行提权；应用层 Magisk/Kitsune root 配置尚未实现；<code>enable-accessibility</code> 只接受并合并经校验的 <code>&lt;package&gt;/.Service</code> 组件。</p>
+
+<h3>Linxira Companion APK</h3>
+<p>第一方辅助 APK <code>org.linxira.companion</code> 随包位于 <code>/usr/share/linxira/gaming-manager/linxira-android-companion.apk</code>，通过 <code>linxira-android companion status|install|enable|disable</code> 管理；<code>companion install</code> 只安装该随包 APK，不接受外部路径。<code>companion enable</code> 在用户显式确认后启用无障碍服务与通知监听，<code>companion disable</code> 撤销这些服务但保留已安装 APK。</p>
+<p>Companion Provider 仅接受 Android root UID（0）、ADB shell UID（2000）或自身 UID 的调用，且只暴露固定方法；无 Internet 权限，不提供任意 Intent、shell、文件或 SQL 操作。无障碍服务与通知监听器在用户显式启用前保持未激活。</p>
+
+<h3>安全边界</h3>
+<p>不提供任意 Android shell，也不提供任意宿主 root shell。<code>root</code> 为只读报告（shell UID、<code>su</code>/Magisk 是否存在、debuggable、build tags、ADB root 能力与当前 root 模式）。<code>root-enable</code> 是用户显式触发的可选 ADB root 模式：仅当 Waydroid 镜像允许（<code>ro.debuggable=1</code>）时通过 Android 官方 <code>adb root</code> 过渡切换，仅扩展上述固定 <code>linxira-android</code> 操作的权限，可用 <code>root-disable</code> 恢复非 root shell；CLI 不会调用宿主 root/pkexec，也不自动安装 Magisk、Kitsune 或第三方 root 镜像，应用级 su 仍不自动配置。Waydroid 软件包安装与镜像初始化保持独立确认流程（<code>bundle-android-runtime</code>、<code>waydroid init -s VANILLA</code> 与容器服务），不由 <code>linxira-android</code> 自动执行；<code>enable-accessibility</code> 只接受并合并经校验的 <code>&lt;package&gt;/.Service</code> 组件。</p>
+<p>能力清单：<code>/usr/share/linxira/agent/capabilities.json</code>（<code>linxira-config capabilities --json</code>，随 <code>linxira-config-hub</code> 2.7.0 提供）登记 <code>linxira-config</code>、<code>linxira-crash</code>、<code>linxira-android</code> 的稳定条目，包含 <code>privilege</code>（none/user/root/polkit）、<code>mutating</code>、<code>output</code>、<code>requires</code> 与 <code>systemSkills</code> 等元数据。</p>
 
 <h2>硬件与系统管理</h2>
 <div class="app-grid">
@@ -115,7 +129,7 @@ order: 0
 <div class="app-card">
 <h3>Gaming Manager</h3>
 <div class="pkg">linxira-gaming-manager</div>
-<p>用户级游戏库与兼容性工作区：Steam 库发现、导入非 Steam .exe（支持 per-game 启动参数与固定 GameMode / MangoHud / Gamescope 包装开关）、固定 UMU/Wine runner、restic 备份（<code>bundle-gaming-setup</code> 现包含 <code>restic</code>）、Android 运行时（Waydroid）管理、catalog 绑定。详见<a href="#android-runtime">Android 运行时（Waydroid）</a>。</p>
+<p>用户级游戏库与兼容性工作区：Steam 库发现、导入非 Steam .exe（支持 per-game 启动参数与固定 GameMode / MangoHud / Gamescope 包装开关）、固定 UMU/Wine runner、restic 备份（<code>bundle-gaming-setup</code> 现包含 <code>restic</code>）、Android 运行时（Waydroid，含 opt-in ADB root 模式与 Linxira Companion）管理、catalog 绑定。详见<a href="#android-runtime">Android 运行时（Waydroid）</a>。</p>
 <span class="tag">GUI</span><span class="tag">Android</span>
 </div>
 </div>

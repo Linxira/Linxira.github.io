@@ -70,27 +70,41 @@ order: 0
 <p>Image initialization requires explicit user confirmation and runs only the fixed commands <code>waydroid init -s VANILLA</code> and <code>systemctl enable --now waydroid-container.service</code>. Gaming Manager can then start the session and open the Android UI.</p>
 
 <h3><code>linxira-android</code> fixed-operation CLI</h3>
-<p><code>linxira-android</code> is registered by <code>linxira-gaming-manager</code> and ships with <code>linxira-gaming-manager</code> 0.4.0. It is a fixed-operation JSON CLI for Zeta and similar automation: it auto-connects to the Waydroid session via ADB and exposes only the fixed commands below.</p>
+<p><code>linxira-android</code> is registered by <code>linxira-gaming-manager</code> and ships with <code>linxira-gaming-manager</code> 0.5.0. It is a fixed-operation JSON CLI for Zeta and similar automation: it auto-connects to the Waydroid session via ADB and exposes only the fixed commands below. A system skill is installed at <code>/usr/share/linxira/agent/skills/linxira-android/SKILL.md</code>.</p>
 <table>
 <tr><th>Command</th><th>Purpose</th></tr>
 <tr><td><code>capabilities</code></td><td>Report host Android environment capabilities</td></tr>
-<tr><td><code>status</code></td><td>Report host, Waydroid, and Android status</td></tr>
+<tr><td><code>status</code></td><td>Report host, Waydroid, Android, root, and Companion status</td></tr>
 <tr><td><code>apps [--all]</code></td><td>List installed Android packages (<code>--all</code> includes system packages)</td></tr>
-<tr><td><code>ui</code></td><td>Dump the visible accessibility/UI hierarchy as JSON</td></tr>
+<tr><td><code>ui [--backend auto|companion|uiautomator]</code></td><td>Dump the visible accessibility/UI hierarchy as JSON; <code>auto</code> prefers the Companion and falls back to uiautomator</td></tr>
 <tr><td><code>current</code></td><td>Show the foreground Android activity</td></tr>
-<tr><td><code>notifications</code></td><td>Read current Android notifications as JSON</td></tr>
+<tr><td><code>notifications [--companion]</code></td><td>Read current Android notifications as JSON; <code>--companion</code> reads structured active notifications from the Companion</td></tr>
 <tr><td><code>accessibility</code></td><td>Show Android accessibility settings</td></tr>
 <tr><td><code>enable-accessibility &lt;pkg/.Service&gt;</code></td><td>Enable a validated accessibility service component</td></tr>
-<tr><td><code>root</code></td><td>Report Android shell root and <code>su</code> status</td></tr>
+<tr><td><code>root</code></td><td>Read-only report of shell UID, <code>su</code>/Magisk presence, and current root mode</td></tr>
+<tr><td><code>root-enable</code></td><td>Explicitly opt in to Waydroid ADB root mode (requires image <code>ro.debuggable=1</code>; reversible with <code>root-disable</code>)</td></tr>
+<tr><td><code>root-disable</code></td><td>Restore the non-root ADB shell</td></tr>
+<tr><td><code>force-stop &lt;package&gt;</code></td><td>Stop the specified Android package</td></tr>
+<tr><td><code>companion status|install|enable|disable</code></td><td>Manage installation and service state of the first-party Linxira Companion APK</td></tr>
 <tr><td><code>launch &lt;package&gt;</code></td><td>Launch an installed Android package</td></tr>
 <tr><td><code>tap &lt;x&gt; &lt;y&gt;</code></td><td>Tap normalised screen coordinates</td></tr>
 <tr><td><code>swipe &lt;x1&gt; &lt;y1&gt; &lt;x2&gt; &lt;y2&gt; [--duration ms]</code></td><td>Swipe between two screen coordinates with optional duration</td></tr>
+<tr><td><code>click-text "&lt;text&gt;"</code></td><td>Click a visible text node through the Companion</td></tr>
+<tr><td><code>click-id &lt;resource-id&gt;</code></td><td>Click a visible resource id node through the Companion</td></tr>
+<tr><td><code>global &lt;BACK|HOME|RECENTS|NOTIFICATIONS|QUICK_SETTINGS&gt;</code></td><td>Perform an allow-listed global action through the Companion</td></tr>
 <tr><td><code>key &lt;HOME|BACK|ENTER|...&gt;</code></td><td>Send an allow-listed Android key event</td></tr>
 <tr><td><code>type "&lt;text&gt;"</code></td><td>Insert text into the focused Android field</td></tr>
 <tr><td><code>screenshot &lt;path&gt;</code></td><td>Save an Android PNG screenshot</td></tr>
 </table>
 <p>Output contract: each call prints exactly one line of JSON; success is <code>{"ok": true, "data": ...}</code>, failure is <code>{"ok": false, "error": "..."}</code> with a non-zero exit code.</p>
-<p><strong>Safety boundary</strong>: no arbitrary Android shell and no arbitrary host root shell; <code>root</code> only reports status (shell UID, <code>su</code> presence, debuggable, build tags, ADB root capability) and never elevates; app-level Magisk/Kitsune root provisioning is not implemented yet; <code>enable-accessibility</code> only accepts and merges a validated <code>&lt;package&gt;/.Service</code> component.</p>
+
+<h3>Linxira Companion APK</h3>
+<p>The first-party helper APK <code>org.linxira.companion</code> ships at <code>/usr/share/linxira/gaming-manager/linxira-android-companion.apk</code> and is managed via <code>linxira-android companion status|install|enable|disable</code>; <code>companion install</code> installs only this packaged APK and accepts no external path. After explicit user confirmation, <code>companion enable</code> enables its accessibility service and notification listener; <code>companion disable</code> revokes those services without uninstalling the APK.</p>
+<p>The Companion Provider accepts calls only from Android root UID (0), ADB shell UID (2000), or its own UID, and exposes only fixed methods; it has no Internet permission and provides no arbitrary Intent, shell, file, or SQL operation. The accessibility service and notification listener stay inactive until explicitly enabled by the user.</p>
+
+<h3>Safety boundary</h3>
+<p>No arbitrary Android shell and no arbitrary host root shell are provided. <code>root</code> is a read-only report (shell UID, <code>su</code>/Magisk presence, debuggable, build tags, ADB root capability, and current root mode). <code>root-enable</code> is an explicit, user-triggered opt-in ADB root mode: only when the Waydroid image allows it (<code>ro.debuggable=1</code>) does it switch through Android's official <code>adb root</code> transition, extending only the fixed <code>linxira-android</code> operations above; <code>root-disable</code> restores the non-root shell. The CLI never calls host root/pkexec and never installs Magisk, Kitsune, or third-party root images automatically; app-level su is not configured automatically either. Waydroid package installation and image initialization remain separate confirmation flows (<code>bundle-android-runtime</code>, <code>waydroid init -s VANILLA</code>, and the container service) and are never run automatically by <code>linxira-android</code>; <code>enable-accessibility</code> only accepts and merges a validated <code>&lt;package&gt;/.Service</code> component.</p>
+<p>Capability manifest: <code>/usr/share/linxira/agent/capabilities.json</code> (<code>linxira-config capabilities --json</code>, provided by <code>linxira-config-hub</code> 2.7.0) registers stable entries for <code>linxira-config</code>, <code>linxira-crash</code>, and <code>linxira-android</code> with <code>privilege</code> (none/user/root/polkit), <code>mutating</code>, <code>output</code>, <code>requires</code>, <code>systemSkills</code>, and related metadata.</p>
 
 <h2>Hardware &amp; system management</h2>
 <div class="app-grid">
@@ -115,7 +129,7 @@ order: 0
 <div class="app-card">
 <h3>Gaming Manager</h3>
 <div class="pkg">linxira-gaming-manager</div>
-<p>User-level game library &amp; compatibility workspace: Steam library discovery, import non-Steam .exe (with per-game launch arguments and fixed GameMode / MangoHud / Gamescope wrapper toggles), pinned UMU/Wine runners, restic backups (<code>bundle-gaming-setup</code> now includes <code>restic</code>), Android runtime (Waydroid) management, catalog-bound. See <a href="#android-runtime">Android runtime (Waydroid)</a>.</p>
+<p>User-level game library &amp; compatibility workspace: Steam library discovery, import non-Steam .exe (with per-game launch arguments and fixed GameMode / MangoHud / Gamescope wrapper toggles), pinned UMU/Wine runners, restic backups (<code>bundle-gaming-setup</code> now includes <code>restic</code>), Android runtime (Waydroid, including opt-in ADB root mode and Linxira Companion) management, catalog-bound. See <a href="#android-runtime">Android runtime (Waydroid)</a>.</p>
 <span class="tag">GUI</span><span class="tag">Android</span>
 </div>
 </div>

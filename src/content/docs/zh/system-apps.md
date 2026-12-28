@@ -12,7 +12,7 @@ Linxira 自带一组自研组件。**它们不是应用商店里的软件**，�
 
 | 组件 | 职责 | 入口 |
 |---|---|---|
-| `linxira-config` | 配置总入口：镜像、SSH、网络、安全、环境变量、诊断、system 工作区 | `linxira-config` / `linxira-config tui` |
+| `linxira-config` | 配置总入口：镜像、SSH、网络、安全、环境变量、诊断、system 工作区、agent 能力清单 | `linxira-config` / `linxira-config tui` / `linxira-config capabilities --json` |
 | `linxira-components` | **唯一**的事务化安装/卸载：计划、确认、提权执行、回执 | `linxira-components` |
 | `linxira-package-center` | 软件目录与已安装状态的图形界面 | 应用菜单 |
 | `linxira-component-manager` | 组件与能力的图形界面 | 应用菜单 |
@@ -23,7 +23,7 @@ Linxira 自带一组自研组件。**它们不是应用商店里的软件**，�
 | `linxira-kernel-manager` | 内核策略与启动状态 | 设置内 |
 | `linxira-hardware-driver-manager` | 驱动策略、DKMS 报告 | 设置内 |
 | `linxira-hwd-detector` | **只读**硬件检测，产出硬件事实 | 被其它组件调用 |
-| `linxira-gaming-manager` | 游戏库、导入游戏 per-game 参数与包装开关、Android 运行时（Waydroid）与随 0.4.0 提供的固定 `linxira-android` CLI、用户备份 | 应用菜单 / `linxira-android` |
+| `linxira-gaming-manager` | 游戏库、导入游戏 per-game 参数与包装开关、Android 运行时（Waydroid）、固定 `linxira-android` CLI（0.5.0，含 opt-in ADB root 模式与 Linxira Companion APK）、用户备份 | 应用菜单 / `linxira-android` |
 | `linxira-completion-agent` | 首次联网后的补全计划 | 自动/手动触发 |
 | `linxira-catalog` | 软件目录数据（JSON），不是界面 | 被读取 |
 
@@ -87,9 +87,19 @@ Zeta 以当前用户身份运行，能正常访问网络与 `~/.zeta`；需要 r
 
 ### 固定接口与集成边界
 
+随包安装的系统技能为 `linxira-config` 与 `linxira-android` 两个：
+`/usr/share/linxira/agent/skills/linxira-config/SKILL.md` 与
+`/usr/share/linxira/agent/skills/linxira-android/SKILL.md`。
+
+机器可读能力清单 `/usr/share/linxira/agent/capabilities.json`
+（`linxira-config capabilities --json`，随 `linxira-config-hub` 2.7.0 提供）
+登记 `linxira-config`、`linxira-crash`、`linxira-android` 三个工具的稳定条目，
+包含 `privilege`（none/user/root/polkit）、`mutating`、`output`、`requires` 与
+`systemSkills` 元数据。
+
 当检测到 Linxira OS 时，Zeta 侧的 skills/插件集成应复用上述固定 CLI 与工作区接口
 （`linxira-config agent ...`、`linxira-crash ...`、`linxira-config agent status --json`
-以及固定操作 CLI `linxira-android`，已随 `linxira-gaming-manager` 0.4.0 提供），
+以及固定操作 CLI `linxira-android`，已随 `linxira-gaming-manager` 0.5.0 提供），
 并保持用户显式触发与最小权限。当前 Zeta 不会自动启用这类集成；是否提供自动启用
 属于待定产品决策。
 

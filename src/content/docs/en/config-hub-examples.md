@@ -20,7 +20,7 @@ linxira-config capabilities
 - `linxira-config help` — full command list
 - `linxira-config status` — one-screen summary
 - `linxira-config info` — hardware and system info
-- `linxira-config capabilities` — machine-readable manifest (for agents)
+- `linxira-config capabilities` — machine-readable manifest (for agents; registers `linxira-config`, `linxira-crash`, and `linxira-android` with `privilege`, `mutating`, `output`, `requires`, and `systemSkills` metadata; `--json` prints JSON, `--path` prints the manifest path)
 
 
 ## Package sources

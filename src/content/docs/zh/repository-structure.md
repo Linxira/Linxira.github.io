@@ -27,13 +27,13 @@ order: 2
 <thead><tr><th>仓库</th><th>用途</th></tr></thead>
 <tbody>
 <tr><td><code>linxira-welcome</code></td><td>Plasma 原生状态与路由入口：展示系统状态与安装完成度，提供固定的工具入口，不执行软件事务</td></tr>
-<tr><td><code>linxira-config-hub</code></td><td>配置与诊断 CLI（<code>linxira-config</code>）：镜像源（Arch/npm/PyPI/AUR/Go/Flatpak）、SSH、网络与 headless 切换</td></tr>
+<tr><td><code>linxira-config-hub</code></td><td>配置与诊断 CLI（<code>linxira-config</code>）：镜像源（Arch/npm/PyPI/AUR/Go/Flatpak）、SSH、网络与 headless 切换；提供系统技能、agent 工作区入口与能力清单（<code>/usr/share/linxira/agent/capabilities.json</code>）</td></tr>
 <tr><td><code>linxira-update</code></td><td>系统更新工具：Cachy-Update/Arch-Update 代码线的自研延续，含系统托盘与更新前/后检查</td></tr>
 <tr><td><code>linxira-package-center</code></td><td>精选应用安装器（Quick System Software Setup）：目录绑定计划，委托 <code>linxira-components</code> 执行事务</td></tr>
 <tr><td><code>linxira-component-manager</code></td><td>组件/能力树选择器（Quick System Runtime Setup）：嵌套能力树，plan/confirm/apply 事务流</td></tr>
 <tr><td><code>linxira-components</code></td><td>目录绑定的 pacman 事务后端：生成确定性计划、确认，以 root 执行单次 pacman 事务并持久化回执</td></tr>
 <tr><td><code>linxira-completion-agent</code></td><td>首次联网完成代理：展示安装回执中延后的软件与操作</td></tr>
-<tr><td><code>linxira-gaming-manager</code></td><td>游戏库与兼容性工作区：Steam 库发现、导入游戏 per-game 启动参数与固定 GameMode/MangoHud/Gamescope 包装、restic 加密备份（<code>bundle-gaming-setup</code> 包含 <code>restic</code>）、Android 运行时（Waydroid）工作流与固定操作 <code>linxira-android</code> CLI（随 0.4.0 提供）</td></tr>
+<tr><td><code>linxira-gaming-manager</code></td><td>游戏库与兼容性工作区：Steam 库发现、导入游戏 per-game 启动参数与固定 GameMode/MangoHud/Gamescope 包装、restic 加密备份（<code>bundle-gaming-setup</code> 包含 <code>restic</code>）、Android 运行时（Waydroid）工作流与固定操作 <code>linxira-android</code> CLI（0.5.0：opt-in ADB root 模式、Linxira Companion APK 与系统技能）</td></tr>
 <tr><td><code>linxira-hwd-detector</code></td><td>CHWD 1.23.0 的只读硬件检测派生（Rust）：输出版本化 JSON 硬件报告</td></tr>
 <tr><td><code>linxira-hardware-driver-manager</code></td><td>硬件与驱动管理器：只读报告与固定策略计划，无特权变更后端</td></tr>
 <tr><td><code>linxira-kernel-manager</code></td><td>内核与启动只读报告：<code>linux</code> / <code>linux-lts</code> 支持矩阵、GRUB 条目与 DKMS 状态</td></tr>

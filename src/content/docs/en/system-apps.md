@@ -12,7 +12,7 @@ Linxira ships a set of first-party components. They are **part of the system**, 
 
 | Component | Responsibility | Entry point |
 |---|---|---|
-| `linxira-config` | Configuration hub: mirrors, SSH, network, security, env vars, diagnostics, system workspace | `linxira-config` / `linxira-config tui` |
+| `linxira-config` | Configuration hub: mirrors, SSH, network, security, env vars, diagnostics, system workspace, agent capability manifest | `linxira-config` / `linxira-config tui` / `linxira-config capabilities --json` |
 | `linxira-components` | **The only** transactional install/remove: plan, confirm, privileged apply, receipt | `linxira-components` |
 | `linxira-package-center` | GUI for the catalog and installed state | app menu |
 | `linxira-component-manager` | GUI for components and capabilities | app menu |
@@ -23,7 +23,7 @@ Linxira ships a set of first-party components. They are **part of the system**, 
 | `linxira-kernel-manager` | Kernel policy and boot state | settings |
 | `linxira-hardware-driver-manager` | Driver policy, DKMS reports | settings |
 | `linxira-hwd-detector` | **Read-only** hardware detection | called by other components |
-| `linxira-gaming-manager` | Game library, imported-game launch arguments and wrapper toggles, Android runtime (Waydroid) with fixed `linxira-android` CLI shipped in 0.4.0, user backups | app menu / `linxira-android` |
+| `linxira-gaming-manager` | Game library, imported-game launch arguments and wrapper toggles, Android runtime (Waydroid), fixed `linxira-android` CLI (0.5.0, including opt-in ADB root mode and Linxira Companion APK), user backups | app menu / `linxira-android` |
 | `linxira-completion-agent` | Post-first-online completion plan | automatic/manual |
 | `linxira-catalog` | Catalog data (JSON), not a UI | read by others |
 
@@ -95,10 +95,21 @@ closed old batches into `~/Linxira/debug/archive/`.
 
 ### Fixed interfaces and integration boundary
 
+Two system skills are installed: `linxira-config` and `linxira-android`,
+at `/usr/share/linxira/agent/skills/linxira-config/SKILL.md` and
+`/usr/share/linxira/agent/skills/linxira-android/SKILL.md`.
+
+The machine-readable capability manifest
+`/usr/share/linxira/agent/capabilities.json`
+(`linxira-config capabilities --json`, shipped with `linxira-config-hub` 2.7.0)
+registers stable entries for `linxira-config`, `linxira-crash`, and
+`linxira-android`, including `privilege` (none/user/root/polkit), `mutating`,
+`output`, `requires`, and `systemSkills` metadata.
+
 When Linxira OS is detected, Zeta-side skills/plugin integration should reuse
 these fixed CLI and workspace interfaces (`linxira-config agent ...`,
 `linxira-crash ...`, `linxira-config agent status --json`, and the fixed
-`linxira-android` CLI, which ships with `linxira-gaming-manager` 0.4.0), stay
+`linxira-android` CLI, which ships with `linxira-gaming-manager` 0.5.0), stay
 user-triggered, and follow least privilege. Zeta does not currently enable such
 integration automatically; whether automatic enabling should be added is a
 pending product decision.

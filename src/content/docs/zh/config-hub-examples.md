@@ -20,7 +20,7 @@ linxira-config capabilities
 - `linxira-config help` — 完整命令表
 - `linxira-config status` — 一屏总览
 - `linxira-config info` — 硬件与系统信息
-- `linxira-config capabilities` — 机器可读能力清单（给 agent 用）
+- `linxira-config capabilities` — 机器可读能力清单（给 agent 用；登记 `linxira-config`、`linxira-crash`、`linxira-android`，含 `privilege`、`mutating`、`output`、`requires` 与 `systemSkills`；`--json` 输出 JSON，`--path` 打印清单路径）
 
 
 ## 软件源
