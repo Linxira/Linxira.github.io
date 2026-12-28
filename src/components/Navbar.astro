@@ -135,10 +135,10 @@ const products = [
     {navItems.map((item) => (
       item.dropdown ? (
         <div class:list={["site-nav__item", { "is-active": active === item.key }]}>
-          <span class="site-nav__trigger" tabindex="0" aria-haspopup="true" aria-expanded="false">
+          <button type="button" class="site-nav__trigger" aria-haspopup="true" aria-expanded="false">
             {item.label}
             <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+          </button>
           <div class="product-menu" role="menu" aria-label={copy.products}>
             {products.map((p) => (
               <a class="product-menu__item" href={p.href} role="menuitem">
@@ -247,15 +247,21 @@ const products = [
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
     color: var(--t-text-muted);
+    font-family: inherit;
     font-size: 0.9rem;
     cursor: pointer;
     user-select: none;
     transition: color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
   }
-  .site-nav__trigger:hover,
   .site-nav__item.is-active .site-nav__trigger,
-  .site-nav__item:focus-within .site-nav__trigger {
+  .site-nav__item.is-open .site-nav__trigger {
     color: var(--t-brand);
   }
   .site-nav__trigger .caret {
@@ -263,17 +269,15 @@ const products = [
     height: 0.75rem;
     transition: transform 0.2s;
   }
-  .site-nav__item:hover .caret,
-  .site-nav__item:focus-within .caret {
+  .site-nav__item.is-open .caret {
     transform: rotate(180deg);
   }
 
-  /* ---- 产品下拉菜单（标准 hover + focus 展开） ---- */
+  /* ---- 产品下拉菜单 ---- */
   .product-menu {
     position: absolute;
     top: calc(100% + 0.9rem);
     left: 50%;
-    transform: translateX(-50%);
     min-width: 300px;
     padding: 0.5rem;
     background: var(--t-surface);
@@ -285,11 +289,24 @@ const products = [
     transform: translateX(-50%) translateY(6px);
     transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   }
-  .site-nav__item:hover .product-menu,
-  .site-nav__item:focus-within .product-menu {
+  .site-nav__item.is-open .product-menu {
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .site-nav__trigger:hover,
+    .site-nav__item:hover .site-nav__trigger {
+      color: var(--t-text);
+    }
+    .site-nav__item:hover .caret {
+      transform: rotate(180deg);
+    }
+    .site-nav__item:hover .product-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
   }
   .product-menu__item {
     display: flex;
@@ -351,9 +368,23 @@ const products = [
   @media (max-width: 768px) {
     .site-nav { padding: 0.8rem 1rem; }
     .site-nav__links { gap: 1rem; }
-    .product-menu { left: auto; right: 0; transform: none; min-width: 260px; }
-    .site-nav__item:hover .product-menu,
-    .site-nav__item:focus-within .product-menu { transform: none; }
+    .product-menu {
+      position: fixed;
+      top: calc(var(--nav-bottom, 56px) + 8px);
+      left: 12px;
+      right: auto;
+      width: calc(var(--nav-vw, 100vw) - 24px);
+      min-width: 0;
+      max-width: calc(var(--nav-vw, 100vw) - 24px);
+      max-height: calc(100vh - var(--nav-bottom, 56px) - 24px);
+      max-height: calc(100dvh - var(--nav-bottom, 56px) - 24px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateY(6px);
+    }
+    .site-nav__item.is-open .product-menu {
+      transform: translateY(0);
+    }
   }
 
   /* 手机竖屏：logo 缩小，链接行不换行、改为横向轻扫，避免导航堆叠占半屏 */
@@ -376,37 +407,56 @@ const products = [
 </style>
 
 <script is:inline>
-  // 键盘可达性：Enter/Space 展开收起产品下拉，并同步 aria-expanded
-  document.querySelectorAll(".site-nav__item[data-astro-nav]")?.length;
-  document.querySelectorAll(".site-nav__trigger").forEach((trigger) => {
-    const item = trigger.closest(".site-nav__item");
-    const menu = trigger.nextElementSibling;
-    trigger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = item.classList.toggle("is-open");
-      trigger.setAttribute("aria-expanded", String(open));
+  // 产品下拉：点击/触屏切换、点击外部与 Esc 关闭；按钮原生支持 Enter/Space。
+  (() => {
+    const nav = document.querySelector(".site-nav");
+    const setNavMetrics = () => {
+      const root = document.documentElement;
+      root.style.setProperty("--nav-vw", root.clientWidth + "px");
+      if (!nav) return;
+      const bottom = Math.round(nav.getBoundingClientRect().bottom);
+      root.style.setProperty("--nav-bottom", bottom + "px");
+    };
+    setNavMetrics();
+    window.addEventListener("resize", setNavMetrics, { passive: true });
+    window.addEventListener("orientationchange", setNavMetrics, { passive: true });
+
+    const closeItem = (item) => {
+      item.classList.remove("is-open");
+      item.querySelector(".site-nav__trigger")?.setAttribute("aria-expanded", "false");
+    };
+
+    document.querySelectorAll(".site-nav__trigger").forEach((trigger) => {
+      const item = trigger.closest(".site-nav__item");
+      if (!item) return;
+      const menu = trigger.nextElementSibling;
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !item.classList.contains("is-open");
+        document.querySelectorAll(".site-nav__item.is-open").forEach((other) => {
+          if (other !== item) closeItem(other);
+        });
+        item.classList.toggle("is-open", open);
+        trigger.setAttribute("aria-expanded", String(open));
+        if (open) setNavMetrics();
+      });
+      menu?.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => closeItem(item))
+      );
     });
-    trigger.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        trigger.click();
-      }
+
+    document.addEventListener("click", (e) => {
+      document.querySelectorAll(".site-nav__item.is-open").forEach((item) => {
+        if (!item.contains(e.target)) closeItem(item);
+      });
     });
-    // 点击菜单项后收起
-    menu?.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        item.classList.remove("is-open");
-        trigger.setAttribute("aria-expanded", "false");
-      })
-    );
-  });
-  // 点击导航外部时收起
-  document.addEventListener("click", (e) => {
-    document.querySelectorAll(".site-nav__item.is-open").forEach((item) => {
-      if (!item.contains(e.target)) {
-        item.classList.remove("is-open");
-        item.querySelector(".site-nav__trigger").setAttribute("aria-expanded", "false");
-      }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".site-nav__item.is-open").forEach((item) => {
+        closeItem(item);
+        item.querySelector(".site-nav__trigger")?.focus();
+      });
     });
-  });
+  })();
 </script>
