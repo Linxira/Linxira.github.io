@@ -23,7 +23,7 @@ Linxira 自带一组自研组件。**它们不是应用商店里的软件**，�
 | `linxira-kernel-manager` | 内核策略与启动状态 | 设置内 |
 | `linxira-hardware-driver-manager` | 驱动策略、DKMS 报告 | 设置内 |
 | `linxira-hwd-detector` | **只读**硬件检测，产出硬件事实 | 被其它组件调用 |
-| `linxira-gaming-manager` | 游戏库、兼容层启动、用户备份 | 应用菜单 |
+| `linxira-gaming-manager` | 游戏库、兼容层启动、Android 运行时（Waydroid）、固定 `linxira-android` CLI（包发布待定）、用户备份 | 应用菜单 |
 | `linxira-completion-agent` | 首次联网后的补全计划 | 自动/手动触发 |
 | `linxira-catalog` | 软件目录数据（JSON），不是界面 | 被读取 |
 
@@ -63,12 +63,15 @@ Linxira 自带一组自研组件。**它们不是应用商店里的软件**，�
 
 Welcome 主页也提供这两个工作区的固定入口：每个工作区都有「打开文件夹」与「打开新的
 Zeta 会话」两个按钮；每次点击 Zeta 按钮都会新开终端并启动独立的 Zeta 进程/会话，
-不复用已有窗口。
+不复用已有窗口。两个工作区都只在用户显式触发时使用（CLI、Welcome 或崩溃通知），
+Zeta 不会自动打开或自动启动会话；`linxira-config agent open debug` 委托给
+`linxira-crash open`。
 
 ```bash
 linxira-config agent status --json   # 查看两个固定工作区
 linxira-crash open                   # 在 debug 工作区启动 Zeta
 linxira-config agent open system     # 在 system 工作区启动 Zeta
+linxira-config agent open debug      # 等价于 linxira-crash open
 ```
 
 Zeta 以当前用户身份运行，能正常访问网络与 `~/.zeta`；需要 root 的改动仍由用户在终端
@@ -81,6 +84,13 @@ Zeta 以当前用户身份运行，能正常访问网络与 `~/.zeta`；需要 r
 不使用布尔字段），供 agent 判断同一时段的改动是否造成多个连续问题；修复后用
 `linxira-crash resolve <id>` 结案，守护进程会定期把已关闭且超过保留期的批次归档到
 `~/Linxira/debug/archive/`。
+
+### 固定接口与集成边界
+
+当检测到 Linxira OS 时，Zeta 侧的 skills/插件集成应复用上述固定 CLI 与工作区接口
+（`linxira-config agent ...`、`linxira-crash ...`、`linxira-config agent status --json`
+以及固定操作 CLI `linxira-android`），并保持用户显式触发与最小权限。当前 Zeta 不会
+自动启用这类集成；是否提供自动启用属于待定产品决策。
 
 ## 相关
 

@@ -65,6 +65,33 @@ order: 0
 </div>
 </div>
 
+<h2 id="android-runtime">Android 运行时（Waydroid）</h2>
+<p>Android 运行时通过 Waydroid 提供，目录中定义组件 <code>component-android-runtime</code>（Arch 官方源软件包 <code>waydroid</code>、<code>android-tools</code>、<code>scrcpy</code>）与工作流 bundle <code>bundle-android-runtime</code>。Gaming Manager 的 Android 页面只读报告 Wayland、<code>binder</code>/<code>rust_binder</code>、KVM 与嵌套虚拟化、GPU 厂商、PulseAudio/PipeWire 套接字，以及 Waydroid/<code>adb</code>/<code>scrcpy</code> 是否可用；安装经 <code>bundle-android-runtime</code> 交由 <code>linxira-components</code> 执行目录绑定的计划与确认事务。</p>
+<p>镜像初始化必须由用户显式确认，且只执行固定命令：<code>waydroid init -s VANILLA</code> 与 <code>systemctl enable --now waydroid-container.service</code>。完成后可由 Gaming Manager 启动会话并打开 Android 界面。</p>
+
+<h3><code>linxira-android</code> 固定操作 CLI</h3>
+<p><code>linxira-android</code> 由 <code>linxira-gaming-manager</code> 注册（包发布待定），是面向 Zeta 等自动化入口的固定操作 JSON CLI：自动通过 ADB 连接 Waydroid 会话，只暴露下列固定命令。</p>
+<table>
+<tr><th>命令</th><th>用途</th></tr>
+<tr><td><code>capabilities</code></td><td>报告宿主机 Android 环境能力</td></tr>
+<tr><td><code>status</code></td><td>报告宿主机、Waydroid 与 Android 状态</td></tr>
+<tr><td><code>apps [--all]</code></td><td>列出已安装的 Android 包（<code>--all</code> 包含系统包）</td></tr>
+<tr><td><code>ui</code></td><td>以 JSON 导出可见的无障碍/UI 层级</td></tr>
+<tr><td><code>current</code></td><td>显示前台 Android Activity</td></tr>
+<tr><td><code>notifications</code></td><td>以 JSON 读取当前 Android 通知</td></tr>
+<tr><td><code>accessibility</code></td><td>显示 Android 无障碍设置</td></tr>
+<tr><td><code>enable-accessibility &lt;pkg/.Service&gt;</code></td><td>启用经校验的无障碍服务组件</td></tr>
+<tr><td><code>root</code></td><td>报告 Android shell root 与 <code>su</code> 状态</td></tr>
+<tr><td><code>launch &lt;package&gt;</code></td><td>启动已安装的 Android 包</td></tr>
+<tr><td><code>tap &lt;x&gt; &lt;y&gt;</code></td><td>点击归一化屏幕坐标</td></tr>
+<tr><td><code>swipe &lt;x1&gt; &lt;y1&gt; &lt;x2&gt; &lt;y2&gt; [--duration ms]</code></td><td>在两组屏幕坐标之间滑动，可指定时长</td></tr>
+<tr><td><code>key &lt;HOME|BACK|ENTER|...&gt;</code></td><td>发送白名单内的 Android 按键事件</td></tr>
+<tr><td><code>type "&lt;text&gt;"</code></td><td>向当前焦点的 Android 输入框插入文本</td></tr>
+<tr><td><code>screenshot &lt;path&gt;</code></td><td>保存 Android PNG 截图</td></tr>
+</table>
+<p>输出契约：每次调用只输出一行 JSON；成功为 <code>{"ok": true, "data": ...}</code>，失败为 <code>{"ok": false, "error": "..."}</code> 并以非零状态退出。</p>
+<p><strong>安全边界</strong>：不提供任意 Android shell，也不提供任意宿主 root shell；<code>root</code> 仅报告状态（shell UID、<code>su</code> 是否存在、是否 debuggable、build tags、ADB root 能力），不执行提权；应用层 Magisk/Kitsune root 配置尚未实现；<code>enable-accessibility</code> 只接受并合并经校验的 <code>&lt;package&gt;/.Service</code> 组件。</p>
+
 <h2>硬件与系统管理</h2>
 <div class="app-grid">
 <div class="app-card">
@@ -88,8 +115,8 @@ order: 0
 <div class="app-card">
 <h3>Gaming Manager</h3>
 <div class="pkg">linxira-gaming-manager</div>
-<p>用户级游戏库与兼容性工作区：Steam 库发现、导入非 Steam .exe、固定 UMU/Wine runner、restic 备份、catalog 绑定。</p>
-<span class="tag">GUI</span>
+<p>用户级游戏库与兼容性工作区：Steam 库发现、导入非 Steam .exe、固定 UMU/Wine runner、restic 备份、Android 运行时（Waydroid）管理、catalog 绑定。详见<a href="#android-runtime">Android 运行时（Waydroid）</a>。</p>
+<span class="tag">GUI</span><span class="tag">Android</span>
 </div>
 </div>
 

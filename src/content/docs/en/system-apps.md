@@ -23,7 +23,7 @@ Linxira ships a set of first-party components. They are **part of the system**, 
 | `linxira-kernel-manager` | Kernel policy and boot state | settings |
 | `linxira-hardware-driver-manager` | Driver policy, DKMS reports | settings |
 | `linxira-hwd-detector` | **Read-only** hardware detection | called by other components |
-| `linxira-gaming-manager` | Game library, compatibility launch, user backups | app menu |
+| `linxira-gaming-manager` | Game library, compatibility launch, Android runtime (Waydroid), fixed `linxira-android` CLI (package release pending), user backups | app menu |
 | `linxira-completion-agent` | Post-first-online completion plan | automatic/manual |
 | `linxira-catalog` | Catalog data (JSON), not a UI | read by others |
 
@@ -66,12 +66,16 @@ a sandbox for Zeta:
 Welcome's Home page also provides fixed entries for both workspaces: each has an
 "Open folder" button and an "Open new Zeta session" button. Every Zeta click
 opens a fresh terminal and starts an independent Zeta process and session; it
-never reuses an existing window.
+never reuses an existing window. Both workspaces are user-triggered only (CLI,
+Welcome, or crash notifications); Zeta never opens or starts a session
+automatically, and `linxira-config agent open debug` delegates to
+`linxira-crash open`.
 
 ```bash
 linxira-config agent status --json   # list both fixed workspaces
 linxira-crash open                   # start Zeta in the debug workspace
 linxira-config agent open system     # start Zeta in the system workspace
+linxira-config agent open debug      # delegates to linxira-crash open
 ```
 
 Zeta runs as the current user and can reach the network and `~/.zeta` normally;
@@ -88,6 +92,15 @@ records them with tags in `logs[]` (no boolean field) so the agent can judge
 whether changes in one period caused several consecutive problems. After a fix,
 `linxira-crash resolve <id>` closes the event, and the daemon periodically moves
 closed old batches into `~/Linxira/debug/archive/`.
+
+### Fixed interfaces and integration boundary
+
+When Linxira OS is detected, Zeta-side skills/plugin integration should reuse
+these fixed CLI and workspace interfaces (`linxira-config agent ...`,
+`linxira-crash ...`, `linxira-config agent status --json`, and the fixed
+`linxira-android` CLI), stay user-triggered, and follow least privilege. Zeta
+does not currently enable such integration automatically; whether automatic
+enabling should be added is a pending product decision.
 
 ## Related
 
