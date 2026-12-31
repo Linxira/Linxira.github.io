@@ -11,50 +11,70 @@ const contactUrl = "https://github.com/Linxira";
 
 const content = {
 	zh: {
-		title: "企业 AI 控制面 — Zeta 商业解决方案",
+		title: "Agent Factory — Zeta 企业解决方案",
 		description:
-			"Zeta 企业 AI 控制面：统一模型入口、按人分 key、团队配额、Work 报告与领导聚合。企业 Hub 为 1.6.0 规划 / 预览，尚未全面上线；阶段 1 小团队直连作为前置路径公开。",
-		kicker: "ZETA · ENTERPRISE AI CONTROL PLANE",
-		heroLead: "企业 AI 控制面，",
-		heroAccent: "把模型入口、密钥与用量收拢到一处。",
+			"Zeta Agent Factory：今天/本周完成工作、成员与 Agent 产出摘要、零 token 的日/周/月/季/年/年终报告，以及 token 与产出趋势；Work-only 上报，领导只看聚合与边界摘要。企业 Hub 为 1.6.0 规划 / 预览；独立 Go Hub 采用 AGPL-3.0-only，可选商业许可。",
+		kicker: "ZETA · AGENT FACTORY / ENTERPRISE",
+		heroLead: "Agent Factory，",
+		heroAccent: "把团队每天交付了什么，变成领导视图。",
 		heroLede:
-			"面向多团队组织的 Zeta 企业方案：一个虚拟本地 provider、每人独立 scoped key、团队/orgUnit 配额，以及只向领导暴露聚合结果的 Work 报告。provider credential 留在服务端，personal 不进入企业视图。",
+			"今天/本周完成的工作、成员与 Agent 产出摘要、零 token 的日/周/月/季/年/年终报告，以及 token 与产出趋势。领导只看到聚合和边界摘要，不看原始 prompt 与 transcript；personal 永不进入企业视图。",
 		heroTags: [
-			"企业 Hub · 1.6.0 规划 / 预览",
-			"统一模型入口",
-			"按人分 key",
-			"Work 报告与领导聚合",
+			"Agent Factory · 1.6.0 规划 / 预览",
+			"今天 / 本周完成",
+			"零 token 周期报告",
+			"Work-only 聚合",
+			"异构 Team · 统一任务契约",
 		],
-		primaryCta: "申请测试",
-		secondaryCta: "查看部署路径",
+		primaryCta: "预约评估",
+		secondaryCta: "查看领导视图",
+		overview: {
+			tag: "示意数据 · 领导视图",
+			title: "今天 / 本周",
+			subtitle: "Work-only 聚合，不含 personal",
+			metrics: [
+				{ label: "今日完成", value: "12", suffix: "项", delta: "+3 vs 昨日" },
+				{ label: "本周完成", value: "47", suffix: "项", delta: "8 人 · 5 Agent" },
+			],
+			rows: [
+				{ label: "成员产出摘要", value: "8 人" },
+				{ label: "Agent 产出摘要", value: "5 个" },
+				{ label: "零 token 报告", value: "日 / 周 / 月 / 季 / 年 / 年终" },
+			],
+			trends: [
+				{ label: "Token 趋势", value: "↓ 18%" },
+				{ label: "产出趋势", value: "↑ 23%" },
+			],
+			note: "示意数据，不代表任何客户指标；外部 worker 未上报 token 时显示「未上报 / 不适用」，不补齐。",
+		},
 		previewTag: "1.6.0 规划 / 预览",
-		previewTitle: "企业 Hub 尚未全面上线。",
+		previewTitle: "Agent Factory 尚未全面上线。",
 		previewBody:
-			"本页描述 1.6.0 企业线的规划与预览；阶段 1 的小团队直连作为前置路径公开，测试申请通过官方 GitHub 组织联系。页面不构成价格、SLA、响应时间或“已上线”承诺。",
+			"本页描述 1.6.0 企业线的规划与预览；阶段 1 小团队直连作为前置路径公开。页面不构成价格、SLA、响应时间或“已上线”承诺；领导视图不展示原始 prompt 或 transcript。",
 		fitNum: "01",
-		fitTitle: "先判断你需不需要企业 Hub。",
+		fitTitle: "谁需要 Agent Factory？",
 		fitSub:
-			"企业 Hub 不是所有 Zeta 用户的默认组件；个人开发者与局域网小团队通常不需要它。",
+			"先看工作汇报和领导聚合的需求；模型入口、密钥与配额属于下面的技术底座。",
 		fitCards: [
 			{
-				tag: "不需要企业 Hub",
+				tag: "不需要企业部署",
 				title: "个人 / 局域网小团队",
 				body: "个人开发者、单机或小团队通常直接使用本地 zetacode serve + SQLite；不需要部署企业 Hub，也不需要 Go 或 PostgreSQL。",
 				note: "默认路径：本地 serve",
 				quiet: true,
 			},
 			{
-				tag: "需要企业 Hub",
+				tag: "需要 Agent Factory",
 				title: "多团队 / 多级汇报",
-				body: "多团队、多级汇报、复杂网关、需要统一 key/用量/配额，且领导只看聚合报告、IT 统一管理密钥的组织。",
-				note: "目标：企业内网控制面",
+				body: "多团队、多级汇报，需要把成员与 Agent 的 Work 产出汇总给领导，且要求零 token 报告、token/产出趋势和边界摘要的组织。",
+				note: "目标：领导视图 + 企业内网控制面",
 				quiet: false,
 			},
 		],
-		capNum: "02",
-		capTitle: "核心能力",
+		capNum: "04",
+		capTitle: "技术底座：企业内网控制面",
 		capSub:
-			"企业 Hub 是控制面，不是另一个公网模型中转，也不是 Zeta agent runtime 的替代品。",
+			"这一层负责统一模型入口、作用域 key、团队配额和 IT 隔离；它是 Agent Factory 的基础，不是第一屏的主角。",
 		capabilities: [
 			{
 				idx: "01",
@@ -63,50 +83,86 @@ const content = {
 			},
 			{
 				idx: "02",
-				title: "团队与 orgUnit 权限",
-				body: "按团队/orgUnit 配置模型、图片/视频/媒体权限与配额；父级 scope 只能在自身权限与剩余额度内创建子 key，不能越权扩大。",
+				title: "按人分 key",
+				body: "每个成员或服务使用独立 key；key 只存哈希或不可逆引用，明文仅在创建时展示一次，可轮换、可撤销。",
 			},
 			{
 				idx: "03",
-				title: "IT 管理面",
-				body: "IT/运维负责 key 的创建、轮换与撤销；领导只接收聚合报告，不接触 key 或 secret，也不需要进入密钥管理界面。",
+				title: "团队与 orgUnit 配额",
+				body: "按团队/orgUnit 配置模型、图片/视频/媒体权限与配额；父级 scope 只能在自身权限与剩余额度内创建子 key，不能越权扩大。",
 			},
 			{
 				idx: "04",
-				title: "Work 合作报告",
-				body: "Work 报告是唯一进入企业聚合的合作来源；personal 内容与报告永不上报。模板覆盖日/周/月/季/年/年终，零 token；可选 Work agent 叙事报告。",
+				title: "IT 管理与隔离",
+				body: "IT/运维负责 key 的创建、轮换与撤销；领导只接收聚合报告，不接触 key 或 secret。provider credential 留在服务端，不下发到客户端。",
 			},
 			{
 				idx: "05",
 				title: "用量与配额同源",
-				body: "每次请求写入不可变 usage event，按 key → principal → team → orgUnit 聚合；配额执行与用量报告共用同一套归属记录。",
+				body: "每次请求写入不可变 usage event，按 key → principal → team → orgUnit 聚合；配额执行与领导报表使用同一套归属记录。",
 			},
 		],
-		reportNum: "03",
-		reportTitle: "报告与聚合",
+		reportNum: "02",
+		reportTitle: "领导视图：今天完成了什么，趋势怎么走。",
 		reportSub:
-			"先有可复现的模板快照，再按需要叠加叙事；领导看到的是聚合，不是原始对话。",
+			"所有视图只来自 Work 记录；先出固定模板，再按需叠加叙事。领导看到聚合与边界摘要，不接触原始 prompt、transcript 或个人内容。",
 		reportCards: [
+			{
+				tag: "今日 / 本周",
+				title: "完成工作总览",
+				body: "按团队/orgUnit 汇总今天和本周完成的工作项，显示数量、状态和归属；可下钻到成员或 Agent 的产出摘要，而不是原始对话。",
+			},
+			{
+				tag: "成员 / Agent",
+				title: "产出摘要",
+				body: "把成员与 Agent 的完成项、阻塞项和产出趋势压成边界摘要；领导只看到聚合结果和必要的解释字段。",
+			},
 			{
 				tag: "零 token 模板",
 				title: "日 / 周 / 月 / 季 / 年 / 年终",
-				body: "由既有 Work 记录生成固定模板快照，不额外调用模型，不消耗 token；适合作为周会、月报与年终汇总的底稿。",
+				body: "由既有 Work 记录生成固定模板快照，不额外调用模型、不消耗 token；默认可复现，适合周会、月报和年终汇总。",
 			},
 			{
-				tag: "可选叙事",
-				title: "Work agent 叙事报告",
-				body: "需要时由 Work agent 把聚合结果写成叙事报告；模板快照仍是默认、可复现的底稿，叙事层不改变原始归属。",
+				tag: "趋势",
+				title: "Token / 产出趋势",
+				body: "按 key → principal → team → orgUnit 聚合 token 与产出趋势；费用与产出并排看，不把个人聊天内容带进报表。外部 worker 未上报 token 时显示「未上报 / 不适用」，不推断、不补齐。",
 			},
 			{
-				tag: "隐私边界",
+				tag: "Work-only",
 				title: "personal 永不上报",
-				body: "personal 内容、个人报告与个人对话不进入企业 Hub、用量账本或领导视图；只有 Work 报告进入合作聚合。",
+				body: "Work 报告是唯一进入企业聚合的来源；personal 内容、个人报告和个人对话不进入 Hub、用量账本或领导视图。",
+			},
+			{
+				tag: "边界摘要",
+				title: "不展示原始 prompt / transcript",
+				body: "领导只能看到聚合和经过边界处理的摘要；原始 prompt、transcript 和团队成员的个人上下文不进入领导视图。",
 			},
 		],
-		deployNum: "04",
+		teamNum: "03",
+		teamTitle: "异构 Team：不同 Agent，同一条任务契约与看板。",
+		teamSub:
+			"一级常驻 worker 可以是 Codex、Claude Code、Antigravity、OMP、Pi 或 DeepSeek Harness；它们在同一套任务契约、任务看板和 Work 汇报里协作。",
+		teamWorkers: ["Codex", "Claude Code", "Antigravity", "OMP", "Pi", "DeepSeek Harness"],
+		teamPoints: [
+			{
+				title: "统一任务契约",
+				body: "任务、归属、状态和验收字段由同一套契约描述；不同 runtime 不需要各自造一套看板。",
+			},
+			{
+				title: "统一看板",
+				body: "一级常驻 worker 的完成项进入同一任务看板；领导视图按团队/orgUnit 汇总，不区分底层是哪个 Agent。",
+			},
+			{
+				title: "诚实用量",
+				body: "外部 worker 没有上报 token 时，报表显示「未上报 / 不适用」，不推断、不补齐，也不假装完整核算。",
+			},
+		],
+		teamNote:
+			"异构 Team 不代表所有 runtime 的 token 都能被完整统计；报表以实际上报字段为准。",
+		deployNum: "05",
 		deployTitle: "部署路径",
 		deploySub:
-			"从局域网小团队直连，到 1.6.0 企业内网 Hub；Hub 是独立部署目标，不塞进本地 serve 或 Terminal。",
+			"阶段 1 小团队直连作为前置路径；阶段 2 是 1.6.0 的独立企业内网 Hub，不是公网 relay，也不塞进本地 serve 或 Terminal。",
 		flow: {
 			client: {
 				tag: "客户端",
@@ -129,7 +185,7 @@ const content = {
 				stage: "阶段 1",
 				status: "前置路径",
 				title: "小团队直连",
-				body: "本地 TypeScript/SQLite zetacode serve，不要求中枢；适合局域网小团队、单人开发与快速验证。测试申请通过官方 GitHub 组织联系。",
+				body: "本地 TypeScript/SQLite zetacode serve，不要求中枢；Work 报告与本地 Stats 可先跑起来，适合局域网小团队、单人开发与快速验证。",
 				bullets: ["本地 serve + SQLite", "无需 Go / PostgreSQL", "不默认接入企业 Hub"],
 				foot: "定位：小团队 / 局域网",
 				preview: false,
@@ -138,16 +194,20 @@ const content = {
 				stage: "阶段 2",
 				status: "1.6.0 规划 / 预览",
 				title: "企业内网 Hub",
-				body: "Go + PostgreSQL 的独立 Hub，负责密钥分发、用量/配额与多级聚合；部署在企业内网，是企业内部中转站，不是公网 relay。",
-				bullets: ["Go 数据面 + PostgreSQL", "按人分 key / 团队配额", "多级 Work 报告聚合"],
+				body: "独立的 Go + PostgreSQL Hub，负责密钥分发、用量/配额与多级 Work 聚合；部署在企业内网，是企业内部中转站，不是公网 relay。",
+				bullets: ["独立 Go Hub + PostgreSQL", "按人分 key / 团队配额", "多级 Work 报告聚合"],
 				foot: "定位：多团队 / 多级汇报 / 复杂网关",
 				preview: true,
 			},
 		],
-		secNum: "05",
+		licenseTag: "LICENSE",
+		licenseTitle: "独立 1.6.0 Go Hub：AGPL-3.0-only，可选商业许可",
+		licenseBody:
+			"单独的 1.6.0 Go Hub 服务端采用 AGPL-3.0-only；如需要闭源或商业部署，可另行取得商业许可。Zeta 核心仓库继续使用 MIT / Apache-2.0。",
+		secNum: "06",
 		secTitle: "安全与边界",
 		secSub:
-			"把“谁能发 key、谁能看报告、历史怎么归属”写死，而不是靠口头约定。",
+			"把“谁能发 key、谁能看报告、历史怎么归属”写死；Work-only 和领导边界都是硬规则。",
 		security: [
 			{
 				title: "Provider credential 不下发",
@@ -166,74 +226,95 @@ const content = {
 				body: "每次请求写入不可变 usage event，按请求时的 team/orgUnit 记录；后续移动或轮换不改写历史。",
 			},
 			{
-				title: "领导只看聚合",
-				body: "领导按 scope 查看聚合报告；key 清单与 secret 管理属于 IT/运维管理面。personal 内容/报告不进入领导视图。",
+				title: "领导只看聚合与边界摘要",
+				body: "领导按 scope 查看聚合报告和边界摘要；key 清单与 secret 管理属于 IT/运维管理面。原始 prompt、transcript 和 personal 内容/报告不进入领导视图。",
 			},
 		],
 		ctaKicker: "下一步",
-		ctaTitle: "把团队规模、现有模型接入方式和合规要求发给我们。",
+		ctaTitle: "把团队规模、汇报层级和 Work 报告需求发给我们。",
 		ctaBody:
 			"企业评估、部署与支持按项目报价；商业打包按团队/部署单独评估。目前只通过 Linxira 官方 GitHub 组织（Discussions / org）联系，不提供专用商务邮箱或表单，也不在页面公布价格；专用测试申请入口待自有域名、服务器与邮箱就绪后开放。",
-		ctaPrimary: "申请测试 / 联系我们",
+		ctaPrimary: "预约评估 / 联系我们",
 		ctaSecondary: "返回 Zeta 首页",
 		ctaNote:
-			"本页不构成价格、SLA、响应时间、客户案例或交付承诺；企业 Hub 以 1.6.0 规划 / 预览为准。法律主体、DPA、数据驻留、服务条款与 Hub 许可证待定。",
+			"本页不构成价格、SLA、响应时间、客户案例或交付承诺；企业 Hub 以 1.6.0 规划 / 预览为准。独立 Go Hub 为 AGPL-3.0-only，可选商业许可；法律主体、DPA、数据驻留、服务条款待定。",
 		checklistTitle: "评估时建议说明",
 		checklist: [
 			"团队规模与汇报层级",
+			"今天 / 本周 / 月 / 季 / 年 / 年终报告需求",
+			"是否需要成员 / Agent 产出摘要与 token/产出趋势",
+			"需要接入的异构 Agent / runtime（Codex、Claude Code、Antigravity、OMP、Pi、DeepSeek Harness…）",
 			"现有 provider / 网关接入方式",
-			"是否需要图片、视频等媒体权限",
-			"Work 报告模板、保留周期与合规要求",
 			"部署在何处的企业内网",
 		],
 		footnote:
-			"Zeta 企业 Hub 为 1.6.0 企业线的规划 / 预览；阶段 1 的本地 serve 路径保持 TypeScript + SQLite。企业 Hub 的安全与归属边界以 1.6.0 规划 / 预览说明为准。",
+			"Zeta Agent Factory / 企业 Hub 为 1.6.0 企业线的规划 / 预览；阶段 1 本地 serve 保持 TypeScript + SQLite。独立 1.6.0 Go Hub 采用 AGPL-3.0-only，可选商业许可；Zeta 核心仓库保持 MIT / Apache-2.0。",
 	},
 	en: {
-		title: "Enterprise AI Control Plane — Zeta Solutions",
+		title: "Agent Factory — Zeta Enterprise Solutions",
 		description:
-			"Zeta's enterprise AI control plane: one model entry point, per-person scoped keys, team quotas, Work reporting, and leader aggregation. Enterprise Hub is planned / preview for 1.6.0 and not generally available; the phase 1 small-team direct path is public as a precursor.",
-		kicker: "ZETA · ENTERPRISE AI CONTROL PLANE",
-		heroLead: "An enterprise AI control plane,",
-		heroAccent: "one place for model access, keys and usage.",
+			"Zeta Agent Factory: today/week completed work, member and agent output summaries, zero-token daily/weekly/monthly/quarterly/annual/year-end reports, and token/output trends; Work-only reporting with leader-level aggregates and bounded summaries. Enterprise Hub is planned / preview for 1.6.0; the separate Go Hub is AGPL-3.0-only with an optional commercial licence.",
+		kicker: "ZETA · AGENT FACTORY / ENTERPRISE",
+		heroLead: "Agent Factory,",
+		heroAccent: "turn team output into a leadership overview.",
 		heroLede:
-			"Zeta's enterprise offering for multi-team organizations: a virtual local provider, one scoped key per person, team/orgUnit quotas, and Work reports that expose only aggregated results to leaders. Provider credentials stay server-side; personal content never enters the enterprise view.",
+			"Today/week completed work, member and agent output summaries, zero-token daily/weekly/monthly/quarterly/annual/year-end reports, and token/output trends. Leaders see aggregates and bounded summaries, not raw prompts or transcripts; personal never enters the enterprise view.",
 		heroTags: [
-			"Enterprise Hub · 1.6.0 planned / preview",
-			"One model entry point",
-			"Per-person keys",
-			"Work reports & leader aggregation",
+			"Agent Factory · 1.6.0 planned / preview",
+			"Today / this week",
+			"Zero-token reports",
+			"Work-only aggregation",
+			"Heterogeneous Team · one task contract",
 		],
-		primaryCta: "Request a test",
-		secondaryCta: "See deployment paths",
+		primaryCta: "Book an assessment",
+		secondaryCta: "See the leadership view",
+		overview: {
+			tag: "ILLUSTRATIVE DATA · LEADERSHIP VIEW",
+			title: "Today / this week",
+			subtitle: "Work-only aggregation, never personal",
+			metrics: [
+				{ label: "Completed today", value: "12", suffix: "items", delta: "+3 vs yesterday" },
+				{ label: "Completed this week", value: "47", suffix: "items", delta: "8 people · 5 agents" },
+			],
+			rows: [
+				{ label: "Member output summaries", value: "8 people" },
+				{ label: "Agent output summaries", value: "5 agents" },
+				{ label: "Zero-token reports", value: "Daily / weekly / monthly / quarterly / annual / year-end" },
+			],
+			trends: [
+				{ label: "Token trend", value: "↓ 18%" },
+				{ label: "Output trend", value: "↑ 23%" },
+			],
+			note: "Illustrative data only; not customer metrics. When an external worker does not report tokens, show 'not reported / not applicable'; never backfill.",
+		},
 		previewTag: "1.6.0 PLANNED / PREVIEW",
-		previewTitle: "Enterprise Hub is not generally available.",
+		previewTitle: "Agent Factory is not generally available.",
 		previewBody:
-			"This page describes the planned and preview capabilities of the 1.6.0 enterprise line. The phase 1 small-team direct path is public as a precursor; test requests go through the official GitHub organization. This page is not a price, SLA, response-time or general-availability commitment.",
+			"This page describes the planned and preview capabilities of the 1.6.0 enterprise line. The phase 1 small-team direct path is public as a precursor. This page is not a price, SLA, response-time or general-availability commitment; leader views do not expose raw prompts or transcripts.",
 		fitNum: "01",
-		fitTitle: "First, decide whether you need Enterprise Hub.",
+		fitTitle: "Who needs Agent Factory?",
 		fitSub:
-			"Enterprise Hub is not part of every Zeta deployment. Individual developers and small LAN teams usually do not need it.",
+			"Start with work reporting and leader aggregation; model access, keys and quotas are the technical foundation below.",
 		fitCards: [
 			{
-				tag: "No Enterprise Hub needed",
+				tag: "No enterprise deployment",
 				title: "Individuals / small LAN teams",
 				body: "Individual developers, single-machine users and small teams usually use local zetacode serve + SQLite directly. They do not need to deploy Enterprise Hub, Go or PostgreSQL.",
 				note: "Default path: local serve",
 				quiet: true,
 			},
 			{
-				tag: "Enterprise Hub fits",
+				tag: "Agent Factory fits",
 				title: "Multiple teams / multi-level reporting",
-				body: "Organizations with multiple teams, multi-level reporting, complex gateways, a need for unified keys/usage/quota, leader-only aggregate reports, and a central IT key-management plane.",
-				note: "Target: enterprise-internal control plane",
+				body: "Organizations that need to roll up member and agent Work into leader summaries, with zero-token reports, token/output trends and bounded summaries.",
+				note: "Target: leadership view + enterprise-internal control plane",
 				quiet: false,
 			},
 		],
-		capNum: "02",
-		capTitle: "Core capabilities",
+		capNum: "04",
+		capTitle: "Technical foundation: enterprise-internal control plane",
 		capSub:
-			"Enterprise Hub is a control plane — not another public model relay, and not a replacement for the Zeta agent runtime.",
+			"This layer owns model access, scoped keys, team quotas and IT isolation. It is the foundation of Agent Factory, not the hero.",
 		capabilities: [
 			{
 				idx: "01",
@@ -242,50 +323,86 @@ const content = {
 			},
 			{
 				idx: "02",
-				title: "Team and orgUnit entitlements",
-				body: "Configure model, image/video/media permissions and quotas by team/orgUnit. A parent scope can create child keys only within its own entitlements and remaining quota; it cannot broaden them.",
+				title: "Per-person keys",
+				body: "Each member or service gets a separate key. The Hub stores only key hashes or non-reversible references; plaintext is shown once at creation and can be rotated or revoked.",
 			},
 			{
 				idx: "03",
-				title: "IT management plane",
-				body: "IT/operations owns key creation, rotation and revocation. Leaders receive aggregate reports only; they do not touch keys or secrets and do not need access to the secret-management UI.",
+				title: "Team and orgUnit quotas",
+				body: "Configure model, image/video/media permissions and quotas by team/orgUnit. A parent scope can create child keys only within its own entitlements and remaining quota.",
 			},
 			{
 				idx: "04",
-				title: "Work reporting",
-				body: "Work reporting is the only cooperation source that enters enterprise aggregation; personal content and reports are never reported. Templates cover daily/weekly/monthly/quarterly/annual/year-end snapshots with zero token cost; an optional Work agent narrative report can be added.",
+				title: "IT management and isolation",
+				body: "IT/operations owns key creation, rotation and revocation. Leaders receive aggregate reports only and do not touch keys or secrets. Provider credentials stay server-side and are never distributed to clients.",
 			},
 			{
 				idx: "05",
 				title: "Usage and quotas share one owner record",
-				body: "Every request writes an immutable usage event and rolls up by key → principal → team → orgUnit. Quota enforcement and usage reporting use the same ownership record.",
+				body: "Every request writes an immutable usage event and rolls up by key → principal → team → orgUnit. Quota enforcement and leader reporting use the same ownership record.",
 			},
 		],
-		reportNum: "03",
-		reportTitle: "Reporting and aggregation",
+		reportNum: "02",
+		reportTitle: "Leadership view: what shipped today, and where the trend is going.",
 		reportSub:
-			"Start from a reproducible template snapshot, then add narrative when needed. Leaders see aggregates, not raw conversations.",
+			"Every view comes from Work records only. Fixed templates come first, with optional narrative on top. Leaders see aggregates and bounded summaries, not raw prompts, transcripts or personal content.",
 		reportCards: [
+			{
+				tag: "Today / this week",
+				title: "Completed work overview",
+				body: "Roll up completed work by team/orgUnit for today and this week, with counts, status and ownership. Drill into member or agent output summaries, not raw conversations.",
+			},
+			{
+				tag: "Members / agents",
+				title: "Output summaries",
+				body: "Compress member and agent completed items, blockers and output trends into bounded summaries. Leaders see the aggregate and the necessary explanation fields.",
+			},
 			{
 				tag: "Zero-token template",
 				title: "Daily / weekly / monthly / quarterly / annual / year-end",
-				body: "Generate fixed-template snapshots from existing Work records without an extra model call or token spend. They are suitable as the basis for team meetings, monthly reports and year-end summaries.",
+				body: "Generate fixed-template snapshots from existing Work records without an extra model call or token spend. They are reproducible by default and suit team meetings, monthly reports and year-end summaries.",
 			},
 			{
-				tag: "Optional narrative",
-				title: "Work agent narrative report",
-				body: "When needed, a Work agent turns the aggregate into a narrative report. The template snapshot remains the default, reproducible basis; the narrative layer does not change attribution.",
+				tag: "Trends",
+				title: "Token / output trends",
+				body: "Roll up token and output trends by key → principal → team → orgUnit. Cost and output sit side by side without bringing personal conversations into the report. When an external worker does not report tokens, show 'not reported / not applicable'; do not infer or backfill.",
 			},
 			{
-				tag: "Privacy boundary",
+				tag: "Work-only",
 				title: "Personal is never reported",
-				body: "Personal content, personal reports and personal conversations do not enter Enterprise Hub, the usage ledger or leader views. Only Work reports enter cooperation aggregation.",
+				body: "Work reporting is the only source that enters enterprise aggregation. Personal content, personal reports and personal conversations do not enter the Hub, the usage ledger or leader views.",
+			},
+			{
+				tag: "Bounded summaries",
+				title: "No raw prompts or transcripts",
+				body: "Leaders see aggregates and bounded summaries only. Raw prompts, transcripts and a team member's personal context do not enter the leader view.",
 			},
 		],
-		deployNum: "04",
+		teamNum: "03",
+		teamTitle: "Heterogeneous Team: different agents, one task contract and board.",
+		teamSub:
+			"First-level resident workers can be Codex, Claude Code, Antigravity, OMP, Pi or DeepSeek Harness, collaborating through the same task contract, task board and Work reporting.",
+		teamWorkers: ["Codex", "Claude Code", "Antigravity", "OMP", "Pi", "DeepSeek Harness"],
+		teamPoints: [
+			{
+				title: "One task contract",
+				body: "Tasks, ownership, status and acceptance fields use one contract; each runtime does not need its own board.",
+			},
+			{
+				title: "One board",
+				body: "Completed work from first-level resident workers lands on one task board; leader views roll up by team/orgUnit, not by the underlying agent.",
+			},
+			{
+				title: "Honest usage",
+				body: "When an external worker does not report tokens, reports show 'not reported / not applicable'; no inference, backfill or implied complete accounting.",
+			},
+		],
+		teamNote:
+			"Heterogeneous Team does not mean every runtime's tokens are fully countable; reports use the fields actually reported.",
+		deployNum: "05",
 		deployTitle: "Deployment paths",
 		deploySub:
-			"From a small-team direct setup to the 1.6.0 enterprise-internal Hub. The Hub is a separate deployment target, not part of local serve or Terminal.",
+			"The phase 1 small-team direct path is the precursor. Phase 2 is the separate 1.6.0 enterprise-internal Hub: not a public relay, and not embedded in local serve or Terminal.",
 		flow: {
 			client: {
 				tag: "Client",
@@ -308,7 +425,7 @@ const content = {
 				stage: "Phase 1",
 				status: "PRECURSOR PATH",
 				title: "Small-team direct",
-				body: "Local TypeScript/SQLite zetacode serve with no central service. Suitable for small LAN teams, individual development and quick validation. Test requests go through the official GitHub organization.",
+				body: "Local TypeScript/SQLite zetacode serve with no central service. Work reporting and local Stats can run first; suitable for small LAN teams, individual development and quick validation.",
 				bullets: ["Local serve + SQLite", "No Go / PostgreSQL required", "No default Enterprise Hub dependency"],
 				foot: "Fit: small teams / LAN",
 				preview: false,
@@ -317,16 +434,20 @@ const content = {
 				stage: "Phase 2",
 				status: "1.6.0 PLANNED / PREVIEW",
 				title: "Enterprise-internal Hub",
-				body: "A separate Go + PostgreSQL Hub for key distribution, usage/quota and multi-level aggregation. It is deployed inside the enterprise network as an internal relay, not a public relay.",
-				bullets: ["Go data plane + PostgreSQL", "Per-person keys / team quotas", "Multi-level Work-report aggregation"],
+				body: "A separate Go + PostgreSQL Hub for key distribution, usage/quota and multi-level Work aggregation. It is deployed inside the enterprise network as an internal relay, not a public relay.",
+				bullets: ["Separate Go Hub + PostgreSQL", "Per-person keys / team quotas", "Multi-level Work-report aggregation"],
 				foot: "Fit: multiple teams / multi-level reporting / complex gateways",
 				preview: true,
 			},
 		],
-		secNum: "05",
+		licenseTag: "LICENSE",
+		licenseTitle: "Separate 1.6.0 Go Hub: AGPL-3.0-only, optional commercial licence",
+		licenseBody:
+			"The separate 1.6.0 Go Hub server is licensed under AGPL-3.0-only. A separate commercial licence is available for closed-source or commercial deployments. The Zeta core repository remains MIT / Apache-2.0.",
+		secNum: "06",
 		secTitle: "Security and boundaries",
 		secSub:
-			"Who can issue keys, who can see reports, and how history is attributed are fixed rules, not verbal agreements.",
+			"Who can issue keys, who can see reports, and how history is attributed are fixed rules. Work-only and leader boundaries are hard rules.",
 		security: [
 			{
 				title: "Provider credentials are never distributed",
@@ -345,28 +466,29 @@ const content = {
 				body: "Every request writes an immutable usage event with the team/orgUnit at request time. Later moves or rotations do not rewrite history.",
 			},
 			{
-				title: "Leaders see aggregates only",
-				body: "Leaders see aggregate reports for their scope. Key inventory and secret management belong to the IT/operations plane. Personal content and reports never enter leader views.",
+				title: "Leaders see aggregates and bounded summaries only",
+				body: "Leaders see aggregate reports and bounded summaries for their scope. Key inventory and secret management belong to the IT/operations plane. Raw prompts, transcripts and personal content or reports never enter leader views.",
 			},
 		],
 		ctaKicker: "Next step",
-		ctaTitle: "Tell us your team size, current model access path and compliance requirements.",
+		ctaTitle: "Tell us your team size, reporting levels and Work-report requirements.",
 		ctaBody:
 			"Evaluation, deployment and support are quoted per project; commercial packaging is assessed per team/deployment. Contact is through the official Linxira GitHub organization (Discussions / org) only. We do not provide a dedicated business email or form, and no prices are published on this page. A dedicated test-request entry point will open once our own domain, server and mailbox are ready.",
-		ctaPrimary: "Request a test / Contact us",
+		ctaPrimary: "Book an assessment / Contact us",
 		ctaSecondary: "Back to Zeta home",
 		ctaNote:
-			"This page is not a price, SLA, response-time, customer-case or delivery commitment. Enterprise Hub is planned / preview for 1.6.0. Legal entity, DPA, data residency, service terms and Hub licence remain pending.",
+			"This page is not a price, SLA, response-time, customer-case or delivery commitment. Enterprise Hub is planned / preview for 1.6.0. The separate Go Hub is AGPL-3.0-only with an optional commercial licence; legal entity, DPA, data residency and service terms remain pending.",
 		checklistTitle: "Useful details for an assessment",
 		checklist: [
 			"Team size and reporting levels",
+			"Today / weekly / monthly / quarterly / annual / year-end report requirements",
+			"Whether member/agent output summaries and token/output trends are needed",
+			"Heterogeneous agents/runtimes to connect (Codex, Claude Code, Antigravity, OMP, Pi, DeepSeek Harness…)",
 			"Current provider / gateway access path",
-			"Whether image, video or other media entitlements are needed",
-			"Work-report templates, retention period and compliance requirements",
 			"Where the enterprise-internal deployment will run",
 		],
 		footnote:
-			"Enterprise Hub is a planned / preview capability of the 1.6.0 enterprise line; the phase 1 local serve path stays on TypeScript + SQLite. Enterprise Hub security and ownership boundaries follow the 1.6.0 plan / preview description.",
+			"Zeta Agent Factory / Enterprise Hub is a planned / preview capability of the 1.6.0 enterprise line; the phase 1 local serve path stays on TypeScript + SQLite. The separate 1.6.0 Go Hub is AGPL-3.0-only with an optional commercial licence; the Zeta core repository remains MIT / Apache-2.0.",
 	},
 };
 
@@ -381,17 +503,49 @@ const c = content[lang];
 >
 	<div class="ent-page">
 	<section class="page-hero ent-hero">
-		<div class="container">
-			<div class="kicker">{c.kicker}</div>
-			<h1>{c.heroLead}<br /><span class="accent">{c.heroAccent}</span></h1>
-			<p class="lede">{c.heroLede}</p>
-			<div class="tag-row ent-tags">
-				{c.heroTags.map((tag) => <span class="tag">{tag}</span>)}
+		<div class="container ent-hero-grid">
+			<div class="ent-hero__copy">
+				<div class="kicker">{c.kicker}</div>
+				<h1>{c.heroLead}<br /><span class="accent">{c.heroAccent}</span></h1>
+				<p class="lede">{c.heroLede}</p>
+				<div class="tag-row ent-tags">
+					{c.heroTags.map((tag) => <span class="tag">{tag}</span>)}
+				</div>
+				<div class="cta-row ent-hero__ctas">
+					<a class="cta primary" href={contactUrl} target="_blank" rel="noopener">{c.primaryCta} →</a>
+					<a class="cta ghost" href="#reporting">{c.secondaryCta} →</a>
+				</div>
 			</div>
-			<div class="cta-row ent-hero__ctas">
-				<a class="cta primary" href={contactUrl} target="_blank" rel="noopener">{c.primaryCta} →</a>
-				<a class="cta ghost" href="#deployment">{c.secondaryCta} →</a>
-			</div>
+			<aside class="ent-overview" aria-label={lang === "zh" ? "Agent Factory 领导视图示意数据" : "Illustrative Agent Factory leadership overview"}>
+				<div class="ent-overview__head">
+					<span>{c.overview.tag}</span>
+					<strong>{c.overview.title}</strong>
+				</div>
+				<p class="ent-overview__sub">{c.overview.subtitle}</p>
+				<div class="ent-overview__metrics">
+					{c.overview.metrics.map((metric) => (
+						<div class="ent-overview__metric">
+							<span>{metric.label}</span>
+							<strong>{metric.value}<small>{metric.suffix}</small></strong>
+							<em>{metric.delta}</em>
+						</div>
+					))}
+				</div>
+				<div class="ent-overview__rows">
+					{c.overview.rows.map((row) => (
+						<div>
+							<span>{row.label}</span>
+							<b>{row.value}</b>
+						</div>
+					))}
+				</div>
+				<div class="ent-overview__trends">
+					{c.overview.trends.map((trend) => (
+						<div><span>{trend.label}</span><b>{trend.value}</b></div>
+					))}
+				</div>
+				<p class="ent-overview__note">{c.overview.note}</p>
+			</aside>
 		</div>
 	</section>
 
@@ -429,27 +583,6 @@ const c = content[lang];
 		</div>
 	</section>
 
-	<section class="block" id="capabilities">
-		<div class="container">
-			<div class="section-head">
-				<div class="num">{c.capNum}</div>
-				<div>
-					<h2>{c.capTitle}</h2>
-					<div class="sub">{c.capSub}</div>
-				</div>
-			</div>
-			<div class="grid-table">
-				{c.capabilities.map((cap) => (
-					<article class="grid-item ent-capability">
-						<div class="idx">{cap.idx}</div>
-						<h3>{cap.title}</h3>
-						<p>{cap.body}</p>
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
-
 	<section class="block" id="reporting">
 		<div class="container">
 			<div class="section-head">
@@ -465,6 +598,54 @@ const c = content[lang];
 						<span class="ent-report-card__tag">{card.tag}</span>
 						<h3>{card.title}</h3>
 						<p>{card.body}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="team">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">{c.teamNum}</div>
+				<div>
+					<h2>{c.teamTitle}</h2>
+					<div class="sub">{c.teamSub}</div>
+				</div>
+			</div>
+			<div class="ent-team">
+				<span class="ent-team__label">{lang === "zh" ? "一级常驻 worker" : "First-level resident workers"}</span>
+				<div class="ent-team__workers">
+					{c.teamWorkers.map((worker) => <span class="ent-team__worker">{worker}</span>)}
+				</div>
+				<div class="grid-table">
+					{c.teamPoints.map((point) => (
+						<article class="grid-item">
+							<h3>{point.title}</h3>
+							<p>{point.body}</p>
+						</article>
+					))}
+				</div>
+				<p class="ent-team__note">{c.teamNote}</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="foundation">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">{c.capNum}</div>
+				<div>
+					<h2>{c.capTitle}</h2>
+					<div class="sub">{c.capSub}</div>
+				</div>
+			</div>
+			<div class="grid-table">
+				{c.capabilities.map((cap) => (
+					<article class="grid-item ent-capability">
+						<div class="idx">{cap.idx}</div>
+						<h3>{cap.title}</h3>
+						<p>{cap.body}</p>
 					</article>
 				))}
 			</div>
@@ -515,6 +696,13 @@ const c = content[lang];
 					</article>
 				))}
 			</div>
+			<aside class="ent-license">
+				<span>{c.licenseTag}</span>
+				<div>
+					<strong>{c.licenseTitle}</strong>
+					<p>{c.licenseBody}</p>
+				</div>
+			</aside>
 		</div>
 	</section>
 
@@ -584,6 +772,114 @@ const c = content[lang];
 	.ent-cta-actions .cta.ghost:hover {
 		color: var(--brand-2) !important;
 		border-color: var(--brand-2) !important;
+	}
+	.ent-hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+		gap: clamp(1.5rem, 4vw, 3rem);
+		align-items: center;
+	}
+	.ent-hero__copy { min-width: 0; }
+	.ent-hero__copy .lede {
+		max-width: 56ch;
+		overflow-wrap: anywhere;
+	}
+	.ent-overview {
+		min-width: 0;
+		padding: 1.15rem;
+		border: 1px solid var(--line-2);
+		background: linear-gradient(150deg, color-mix(in oklab, var(--brand) 12%, transparent), transparent 64%), var(--panel);
+	}
+	.ent-overview__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: .45rem .8rem;
+		padding-bottom: .7rem;
+		border-bottom: 1px solid var(--line);
+	}
+	.ent-overview__head span {
+		color: var(--brand-2);
+		font-family: var(--mono);
+		font-size: .62rem;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+	}
+	.ent-overview__head strong { color: var(--ink); font-size: .92rem; }
+	.ent-overview__sub {
+		margin: .6rem 0 .8rem;
+		color: var(--faint);
+		font-family: var(--mono);
+		font-size: .68rem;
+	}
+	.ent-overview__metrics {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: .6rem;
+	}
+	.ent-overview__metric {
+		padding: .8rem;
+		border: 1px solid var(--line);
+		background: color-mix(in oklab, var(--panel-solid) 74%, transparent);
+	}
+	.ent-overview__metric span {
+		display: block;
+		color: var(--muted);
+		font-size: .68rem;
+	}
+	.ent-overview__metric strong {
+		display: block;
+		margin: .2rem 0 .15rem;
+		color: var(--ink);
+		font-family: var(--mono);
+		font-size: 1.8rem;
+		line-height: 1;
+	}
+	.ent-overview__metric small {
+		margin-left: .2rem;
+		color: var(--faint);
+		font-size: .64rem;
+		font-weight: 500;
+	}
+	.ent-overview__metric em {
+		color: var(--t-success);
+		font-family: var(--mono);
+		font-size: .65rem;
+		font-style: normal;
+	}
+	.ent-overview__rows { display: grid; gap: .45rem; margin-top: .8rem; }
+	.ent-overview__rows div {
+		display: flex;
+		justify-content: space-between;
+		gap: .8rem;
+		padding-bottom: .45rem;
+		border-bottom: 1px solid var(--line);
+	}
+	.ent-overview__rows div:last-child { padding-bottom: 0; border-bottom: 0; }
+	.ent-overview__rows span { color: var(--muted); font-size: .72rem; }
+	.ent-overview__rows b { color: var(--ink); font-size: .78rem; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+	.ent-overview__trends {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: .5rem;
+		margin-top: .7rem;
+	}
+	.ent-overview__trends div {
+		display: flex;
+		justify-content: space-between;
+		gap: .5rem;
+		padding: .55rem .65rem;
+		border: 1px solid var(--line);
+		background: var(--panel);
+	}
+	.ent-overview__trends span { color: var(--muted); font-size: .7rem; }
+	.ent-overview__trends b { color: var(--t-success); font-family: var(--mono); font-size: .78rem; }
+	.ent-overview__note {
+		margin: .65rem 0 0;
+		color: var(--faint);
+		font-family: var(--mono);
+		font-size: .6rem;
 	}
 	.ent-notice-block {
 		padding-top: 2.4rem;
@@ -672,6 +968,43 @@ const c = content[lang];
 		font-family: var(--mono);
 		font-size: .68rem;
 		letter-spacing: .04em;
+	}
+	.ent-team {
+		padding: 1.25rem 1.35rem;
+		border: 1px solid var(--line);
+		background: var(--panel);
+	}
+	.ent-team__label {
+		display: block;
+		margin-bottom: .6rem;
+		color: var(--brand-2);
+		font-family: var(--mono);
+		font-size: .68rem;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+	}
+	.ent-team__workers {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .5rem;
+	}
+	.ent-team__worker {
+		padding: .4rem .7rem;
+		border: 1px solid var(--line-2);
+		background: color-mix(in oklab, var(--brand) 8%, transparent);
+		color: var(--ink);
+		font-family: var(--mono);
+		font-size: .78rem;
+	}
+	.ent-team .grid-table { margin-top: 1rem; }
+	.ent-team .grid-item { display: block; }
+	.ent-team__note {
+		margin: 1rem 0 0;
+		padding-top: .8rem;
+		border-top: 1px solid var(--line);
+		color: var(--faint);
+		font-size: .84rem;
+		line-height: 1.7;
 	}
 	.ent-report {
 		display: grid;
@@ -853,6 +1186,17 @@ const c = content[lang];
 		font-size: .76rem;
 		line-height: 1.7;
 	}
+	@media (max-width: 980px) {
+		.ent-hero-grid {
+			grid-template-columns: 1fr;
+		}
+		.ent-overview {
+			max-width: 560px;
+		}
+		.ent-page .ent-hero h1 {
+			max-width: 100%;
+		}
+	}
 	@media (max-width: 900px) {
 		.ent-fit,
 		.ent-stages,
@@ -884,6 +1228,17 @@ const c = content[lang];
 		.ent-notice__tag {
 			justify-self: start;
 		}
+		.ent-license {
+			grid-template-columns: 1fr;
+			gap: .4rem;
+		}
+		.ent-page .ent-hero__ctas {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.ent-page .ent-hero__ctas .cta {
+			width: 100%;
+		}
 	}
 
 	/* Type pass: +2px across the enterprise page for 1080p legibility. */
@@ -892,6 +1247,10 @@ const c = content[lang];
 	}
 	.ent-page .page-hero h1 {
 		font-size: clamp(2.55rem, 6.35vw, 4.95rem);
+	}
+	.ent-page .ent-hero h1 {
+		max-width: 20ch;
+		font-size: clamp(2.5rem, 4.2vw, 3.8rem);
 	}
 	.ent-page .page-hero .lede {
 		font-size: 1.075rem;
@@ -985,6 +1344,70 @@ const c = content[lang];
 	.ent-page .ent-footnote {
 		font-size: .885rem;
 	}
+	.ent-page .ent-overview__head span,
+	.ent-page .ent-overview__sub,
+	.ent-page .ent-overview__note {
+		font-size: .74rem;
+	}
+	.ent-page .ent-overview__head strong {
+		font-size: 1rem;
+	}
+	.ent-page .ent-overview__metric span {
+		font-size: .78rem;
+	}
+	.ent-page .ent-overview__metric strong {
+		font-size: 1.9rem;
+	}
+	.ent-page .ent-overview__metric small,
+	.ent-page .ent-overview__metric em {
+		font-size: .75rem;
+	}
+	.ent-page .ent-overview__rows span {
+		font-size: .82rem;
+	}
+	.ent-page .ent-overview__rows b {
+		font-size: .88rem;
+	}
+	.ent-page .ent-overview__trends span {
+		font-size: .8rem;
+	}
+	.ent-page .ent-overview__trends b {
+		font-size: .88rem;
+	}
+	.ent-license {
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr);
+		gap: 1rem;
+		align-items: start;
+		margin-top: .9rem;
+		padding: 1.1rem 1.25rem;
+		border: 1px solid var(--line-2);
+		border-left: 3px solid var(--brand-2);
+		background: var(--panel);
+	}
+	.ent-license > span {
+		color: var(--brand-2);
+		font-family: var(--mono);
+		font-size: .68rem;
+		letter-spacing: .08em;
+	}
+	.ent-license strong {
+		display: block;
+		color: var(--ink);
+		font-size: .96rem;
+	}
+	.ent-license p {
+		margin: .35rem 0 0;
+		color: var(--muted);
+		font-size: .86rem;
+		line-height: 1.7;
+	}
+	.ent-page .ent-license > span { font-size: .8rem; }
+	.ent-page .ent-license strong { font-size: 1rem; }
+	.ent-page .ent-license p { font-size: .985rem; }
+	.ent-page .ent-team__label { font-size: .8rem; }
+	.ent-page .ent-team__worker { font-size: .9rem; }
+	.ent-page .ent-team__note { font-size: .965rem; }
 	@media (max-width: 520px) {
 		.ent-page .page-hero h1 {
 			font-size: clamp(2rem, 8.5vw, 2.6rem);
