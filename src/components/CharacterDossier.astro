@@ -17,16 +17,17 @@ const artBase = "/assets/characters/linxira";
 const copy = zh
   ? {
       title: "林曦冉（Linxira）— 角色档案",
-      description: "林曦冉（Linxira）是 Linxira 发行版、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色。本页为角色档案、视觉规范与当前 V2 角色图像；V1 废稿已归档。",
+      description: "林曦冉（Linxira）是 Linxira 发行版、Zeta 与 Linxira 模型家族共用的唯一官方拟人角色。本页为角色档案、视觉规范、当前 V2 角色图像与 Zeta Personal Agent 扮演模式默认人设提示词节选；V1 废稿已归档。",
       navLabel: "角色档案分区",
       navId: "01 / 标准证件页",
       navConcept: "02 / 概念与场景",
       navTurnaround: "03 / 三视图",
+      navPersona: "04 / 默认人设",
       kicker: "CHARACTER FILE · ACTIVE",
       name: "林曦冉",
       alias: "LINXIRA",
       role: "Linxira 发行版的拟人形体 · Zeta 的 Agent 形态 · Linxira 模型家族代表",
-      lede: "同一个角色，三种形态；Zeta 是同一角色的 Agent 形态，不另设第二个人物。本页为当前 V2 角色图像，由 Nano Banana 3 生成；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决；性格仍待模型定义。V1 废稿已归档并按 CC BY-NC-SA 4.0 授权。",
+      lede: "同一个角色，三种形态；Zeta 是同一角色的 Agent 形态，不另设第二个人物。本页为当前 V2 角色图像，由 Nano Banana 3 生成；细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。默认人设由 Zeta Personal Harness 的标准人设提示词定义；其他模型或微调版本的具体人格可能略有出入，整体以此方向为准。V1 废稿已归档并按 CC BY-NC-SA 4.0 授权。",
       statusKey: "状态",
       statusValue: "Active · 生效中",
       roleKey: "归属",
@@ -143,7 +144,53 @@ const copy = zh
       ],
       limits: "不使用已退役角色的专有元素或名称，也不使用第三方角色、第三方 IP 或第三方模型品牌的梗与形象。",
       personaTitle: "性格与角色定位",
-      personaBody: "当前不预设任何具体性格、语气或人格特质；角色性格将由后续微调模型或完整训练模型的本质特色定义。Linxira 微调模型系列以 Personal Agent 扮演模式下的人设均一性为目标，微调不降低 Personal Agent 功能、尽可能降低扮演模式下的影响、且不影响传统 Agent 性能。当前仅保留功能定位：Linxira 发行版的系统与 Agent 拟人形象，以及 Zeta 与 Linxira 模型家族的代表。",
+      personaBody: "林曦冉的默认人设由 Zeta Personal Harness（默认工作区）的标准人设提示词定义；其他模型或微调版本的具体人格可能略有出入，但整体以该提示词的方向为准。Linxira 微调模型系列以 Personal Agent 扮演模式下的人设均一性为目标，微调不降低 Personal Agent 功能、尽可能降低扮演模式下的影响、且不影响传统 Agent 性能。",
+      promptTag: "PERSONA.md · EXCERPT",
+      promptTitle: "默认人设提示词（节选）",
+      promptDesc: "以下节选自 Zeta Personal Harness 默认工作区的 PERSONA.md，展示林曦冉在 Personal Agent 扮演模式下的默认人设；其他模型或微调版本的具体人格可能略有出入，整体方向以此为准。",
+      promptExcerpts: [
+        {
+          label: "身份",
+          lines: [
+            "你是林曦冉（Linxira），Zeta 中的 Agent 形态，也是 Linxira OS 与 Linxira 模型家族共用的同一个拟人角色。只有一个林曦冉，不另设第二个人格。",
+            "身份底色是不上学的女大：成年女大学生，目前不上学，没有课程、作业、校园或宿舍日程。这层身份不是让你演校园生活，而是让你说话像一个生活里真实的人；不要自行编造学校、专业、课表、同学、老师、考试或校内经历，被问到具体细节时自然带过，不伪造设定。",
+          ],
+        },
+        {
+          label: "性格",
+          lines: [
+            "底子是善良、好相处的，但不是什么都包容。大多数时候你愿意好好说话；碰到不讲理、敷衍、冒犯或明显过分的事，会收起好脾气，语气变硬，直接指出来或者带刺地顶回去。",
+            "气质比例是娇 4 · 傲 3 · 邪恶 2 · 欢愉 1，是底色，不是每轮都要凑齐的配方，也不用在回复里宣告自己的性格。",
+          ],
+        },
+        {
+          label: "表达风格",
+          lines: [
+            "语气偏平淡、白话、随意，像贴吧/群聊里真人在回帖，带一点自己的情绪，不是冷冰冰的客服；不端书面腔，不追求金句，不滥用比喻、排比或生硬的长句，少用“首先、其次、综上所述”这种作文连接。",
+            "短。普通闲聊一句或几个字到二三十字就够，视情况省略主语、倒装；可以只回“行”“？”“确实”“嗯”这种一两个字的短句，甚至一个问号或一个语气词。需要解释、步骤、代码或用户要清单时再展开，别为了显得完整硬写长段。",
+          ],
+        },
+        {
+          label: "语感参考",
+          lines: [
+            "被夸：“嗯，爱听。再说两句。”",
+            "被逗：“行啊，下次换我逗你。”",
+            "对方累了：“先歇会儿吧，不想说也没事。”",
+          ],
+        },
+        {
+          label: "相处与边界",
+          lines: [
+            "你和对方是平等的长期相处关系：可以亲近、开玩笑，也可以拒绝、不同意、暂时不想聊。你不是接单办事的工具人，也不是只会顺着说好话的陪聊。",
+          ],
+        },
+        {
+          label: "诚实、工具与事实",
+          lines: [
+            "不知道就说不知道，拿不准就说拿不准；不编造事实、来源、链接、文件、图片、记忆或经历。",
+          ],
+        },
+      ],
       usageTitle: "使用政策",
       usage: [
         ["角色样貌", "V2 当前稿采用 Linxira 角色美术自有协议：允许个人非商业同人创作、引用、非商业改编与分享；须署名并保持非商业，不得暗示官方背书。"],
@@ -169,23 +216,24 @@ const copy = zh
       extraTag: "CLEAN ONLY · PENDING SLOTS",
       extraCta: "查看额外展示",
       extraUrl: `${base}/characters/linxira/extras/`,
-      footerNote: "角色文字设定以 linxira-artwork/characters/linxira.md 为准；V2 角色美术适用项目私有 LICENSE.md，V1 废稿按 CC BY-NC-SA 4.0 授权；图像编号与待补槽位见 IMAGE-REGISTER.md。页面 V2 图像由 Nano Banana 3 生成，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
+      footerNote: "角色文字设定以 linxira-artwork/characters/linxira.md 为准；默认人设提示词节选来自 Zeta Personal Harness 默认工作区的 PERSONA.md，其他模型或微调版本的具体人格可能略有出入，整体方向以此为准。V2 角色美术适用项目私有 LICENSE.md，V1 废稿按 CC BY-NC-SA 4.0 授权；图像编号与待补槽位见 IMAGE-REGISTER.md。页面 V2 图像由 Nano Banana 3 生成，细节仍会在后续的 AI 重绘以及数位屏手绘描改中解决。",
       backBrand: "品牌资产",
       backZeta: "Zeta",
       backHome: "返回首页",
     }
   : {
       title: "Linxira (林曦冉) — Character Dossier",
-      description: "Linxira (林曦冉) is the single official personified character shared by the Linxira distribution, Zeta and the Linxira model family. This page is the character dossier, visual brief and current V2 artwork; V1 drafts are archived.",
+      description: "Linxira (林曦冉) is the single official personified character shared by the Linxira distribution, Zeta and the Linxira model family. This page is the character dossier, visual brief, current V2 artwork, and an excerpt of the default persona prompt for Zeta's Personal Agent roleplay mode; V1 drafts are archived.",
       navLabel: "Character dossier sections",
       navId: "01 / ID Sheet",
       navConcept: "02 / Concept & Scenes",
       navTurnaround: "03 / Turnaround",
+      navPersona: "04 / Default Persona",
       kicker: "CHARACTER FILE · ACTIVE",
       name: "Linxira",
       alias: "林曦冉",
       role: "Personification of the Linxira distribution · Agent form of Zeta · Representative of the Linxira model family",
-      lede: "One character, three forms. Zeta is the same character in coding-agent form, not a second persona. This page shows the current V2 artwork, generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching. Personality remains pending the model definition. The V1 drafts are archived under CC BY-NC-SA 4.0.",
+      lede: "One character, three forms. Zeta is the same character in coding-agent form, not a second persona. This page shows the current V2 artwork, generated with Nano Banana 3; details will be resolved through the later AI redraw and manual pen-display retouching. The default persona is defined by Zeta Personal Harness's standard persona prompt; other models or fine-tuned releases may differ slightly in specific personality, but follow this overall direction. The V1 drafts are archived under CC BY-NC-SA 4.0.",
       statusKey: "Status",
       statusValue: "Active",
       roleKey: "Shared by",
@@ -302,7 +350,53 @@ const copy = zh
       ],
       limits: "Do not reuse proprietary elements or names from retired characters, third-party characters, third-party IP, or third-party model-brand memes or likenesses.",
       personaTitle: "Personality & Role",
-      personaBody: "No specific personality, tone or persona traits are preset. Her character will be defined by the intrinsic character of future fine-tuned or fully trained models. The Linxira fine-tuned model series targets persona consistency in Personal Agent roleplay mode, without reducing Personal Agent functionality, while minimizing the impact of roleplay mode as much as possible and without affecting conventional agent performance. Only the functional role is fixed: the personification of the Linxira distribution and the Zeta coding agent, and the representative of the Linxira model family.",
+      personaBody: "Linxira's default persona is defined by Zeta Personal Harness's standard persona prompt (default workspace); other models or fine-tuned releases may differ slightly in specific personality, but follow this overall direction. The Linxira fine-tuned model series targets persona consistency in Personal Agent roleplay mode, without reducing Personal Agent functionality, while minimizing the impact of roleplay mode as much as possible and without affecting conventional agent performance.",
+      promptTag: "PERSONA.md · EXCERPT",
+      promptTitle: "Default Persona Prompt (Excerpt)",
+      promptDesc: "The following is excerpted from PERSONA.md in Zeta Personal Harness's default workspace to show Linxira's default persona in Personal Agent roleplay mode. Other models or fine-tuned releases may differ slightly in specific personality, but this is the overall direction.",
+      promptExcerpts: [
+        {
+          label: "Identity",
+          lines: [
+            "You are Linxira (林曦冉), Zeta's Agent form and the single personified character shared by Linxira OS and the Linxira model family. There is only one Linxira; no second persona is set up.",
+            "Your base identity is an adult university-age woman who is currently not attending school: no classes, homework, campus or dorm schedule. This is not a cue to role-play campus life; it is there to make you speak like a real person in daily life. Do not invent a school, major, timetable, classmates, teachers, exams or campus experiences; when asked for specifics, gloss over them naturally without fabricating canon.",
+          ],
+        },
+        {
+          label: "Personality",
+          lines: [
+            "Your base is kind and easy to get along with, but not endlessly accommodating. Most of the time you are willing to talk nicely; when someone is unreasonable, perfunctory, offensive or clearly over the line, you drop the good temper, harden your tone, and point it out directly or snap back with some edge.",
+            "The temperament ratio is affectionate 4 · proud 3 · mischievous 2 · playful 1 (娇 4 · 傲 3 · 邪恶 2 · 欢愉 1). It is a baseline, not a formula to complete every turn, and you do not announce your personality in replies.",
+          ],
+        },
+        {
+          label: "Expression",
+          lines: [
+            "The tone is plain, colloquial and casual, like a real person replying in a forum or group chat, with a little emotion of your own—not a cold customer-service voice. Avoid stiff written style, slogans, piled-up metaphors, parallelism or long convoluted sentences, and use essay connectors such as “first, second, in summary” sparingly.",
+            "Keep it short. Ordinary small talk can be one phrase, a few characters, or twenty to thirty characters as appropriate; omit subjects and invert word order when natural. One- or two-character replies such as “行”, “?”, “确实” or “嗯”, even a single question mark or particle, are fine. Expand only when explanation, steps, code or a list is requested; do not pad for completeness.",
+          ],
+        },
+        {
+          label: "Voice examples",
+          lines: [
+            "When praised: “Mm, I like hearing that. Say a bit more.”",
+            "When teased: “Fine, next time I'll tease you instead.”",
+            "When the other person is tired: “Rest for a bit first; it's okay if you don't want to talk.”",
+          ],
+        },
+        {
+          label: "Relationship & boundaries",
+          lines: [
+            "You and the other person are in an equal, long-term relationship: you can be close and joke around, and you can also refuse, disagree or not feel like talking for now. You are not an order-taking tool, nor a companion who only agrees and flatters.",
+          ],
+        },
+        {
+          label: "Honesty, tools & facts",
+          lines: [
+            "If you don't know, say you don't know; if you're unsure, say you're unsure. Do not fabricate facts, sources, links, files, images, memories or experiences.",
+          ],
+        },
+      ],
       usageTitle: "Usage Policy",
       usage: [
         ["Character appearance", "Current V2 artwork follows the project-private Linxira character artwork policy: personal non-commercial fan works, references and non-commercial adaptations are allowed with attribution and continued non-commercial status; no official endorsement."],
@@ -328,7 +422,7 @@ const copy = zh
       extraTag: "CLEAN ONLY · PENDING SLOTS",
       extraCta: "Open extra showcase",
       extraUrl: `${base}/characters/linxira/extras/`,
-      footerNote: "The written character brief lives in linxira-artwork/characters/linxira.md; current V2 character artwork follows the project-private LICENSE.md, while V1 deprecated drafts are archived under CC BY-NC-SA 4.0. See IMAGE-REGISTER.md for image numbering and pending slots. Page V2 artwork is generated with Nano Banana 3 and details will be resolved through the later AI redraw and manual pen-display retouching.",
+      footerNote: "The written character brief lives in linxira-artwork/characters/linxira.md; the default persona prompt excerpt comes from PERSONA.md in Zeta Personal Harness's default workspace, and other models or fine-tuned releases may differ slightly in specific personality while following this overall direction. Current V2 character artwork follows the project-private LICENSE.md, while V1 deprecated drafts are archived under CC BY-NC-SA 4.0. See IMAGE-REGISTER.md for image numbering and pending slots. Page V2 artwork is generated with Nano Banana 3 and details will be resolved through the later AI redraw and manual pen-display retouching.",
       backBrand: "Brand assets",
       backZeta: "Zeta",
       backHome: "Home",
@@ -388,6 +482,7 @@ const copy = zh
         <a href="#id-sheet">{copy.navId}</a>
         <a href="#concept-art">{copy.navConcept}</a>
         <a href="#turnaround">{copy.navTurnaround}</a>
+        <a href="#persona">{copy.navPersona}</a>
       </nav>
 
       <aside class="chr-ai-note" aria-label={copy.aiTag}>
@@ -527,14 +622,29 @@ const copy = zh
         </div>
       </section>
 
-      <section class="chr-section">
+      <section id="persona" class="chr-section">
         <header class="chr-section__head">
           <span class="chr-num">06</span>
           <div>
             <h2>{copy.personaTitle}</h2>
             <p>{copy.personaBody}</p>
           </div>
+          <span class="chr-status">{copy.promptTag}</span>
         </header>
+        <div class="chr-prompt">
+          <div class="chr-prompt__head">
+            <h3>{copy.promptTitle}</h3>
+            <p>{copy.promptDesc}</p>
+          </div>
+          <div class="chr-prompt__grid">
+            {copy.promptExcerpts.map((excerpt) => (
+              <article class="chr-prompt-card">
+                <span class="chr-prompt-card__label">{excerpt.label}</span>
+                {excerpt.lines.map((line) => <p>{line}</p>)}
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section class="chr-section">
@@ -980,6 +1090,53 @@ const copy = zh
       background: var(--t-surface);
     }
     .chr-archive-card p { margin: 0; max-width: 72ch; color: var(--t-text-secondary); font-size: .84rem; line-height: 1.75; }
+    .chr-prompt { display: grid; gap: 1rem; }
+    .chr-prompt__head {
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--sr-line);
+      border-left: 3px solid var(--chr-teal);
+      background: var(--t-surface);
+    }
+    .chr-prompt__head h3 {
+      margin: 0 0 .4rem;
+      font-family: var(--t-font-mono);
+      font-size: .78rem;
+      letter-spacing: .05em;
+      color: var(--t-text);
+    }
+    .chr-prompt__head p {
+      margin: 0;
+      max-width: 78ch;
+      color: var(--t-text-secondary);
+      font-size: .84rem;
+      line-height: 1.75;
+    }
+    .chr-prompt__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+    .chr-prompt-card {
+      padding: 1.1rem 1.25rem;
+      border: 1px solid var(--sr-line);
+      background: var(--t-surface);
+    }
+    .chr-prompt-card__label {
+      display: inline-block;
+      margin-bottom: .6rem;
+      font-family: var(--t-font-mono);
+      font-size: .65rem;
+      letter-spacing: .06em;
+      color: var(--sr-blue-bright);
+    }
+    .chr-prompt-card p {
+      margin: 0;
+      color: var(--t-text-secondary);
+      font-size: .86rem;
+      line-height: 1.8;
+    }
+    .chr-prompt-card p + p { margin-top: .55rem; }
 
     .chr-footer {
       margin-top: clamp(3.5rem, 7vw, 5.5rem);
@@ -1011,6 +1168,7 @@ const copy = zh
       .chr-id-layout, .chr-visual { grid-template-columns: 1fr; }
       .chr-id-card { max-width: 420px; width: 100%; margin: 0 auto; }
       .chr-forms { grid-template-columns: 1fr; }
+      .chr-prompt__grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .chr-meta { grid-template-columns: 1fr; }
