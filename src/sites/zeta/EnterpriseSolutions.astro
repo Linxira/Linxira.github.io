@@ -1,0 +1,999 @@
+---
+import ZetaLayoutV2 from "./ZetaLayoutV2.astro";
+
+interface Props {
+	lang: "zh" | "en";
+}
+
+const { lang } = Astro.props;
+const base = lang === "zh" ? "/zeta/zh" : "/zeta/en";
+const contactUrl = "https://github.com/Linxira";
+
+const content = {
+	zh: {
+		title: "企业 AI 控制面 — Zeta 商业解决方案",
+		description:
+			"Zeta 企业 AI 控制面：统一模型入口、按人分 key、团队配额、Work 报告与领导聚合。企业 Hub 为 1.6.0 规划 / 预览，尚未全面上线；阶段 1 小团队直连作为前置路径公开。",
+		kicker: "ZETA · ENTERPRISE AI CONTROL PLANE",
+		heroLead: "企业 AI 控制面，",
+		heroAccent: "把模型入口、密钥与用量收拢到一处。",
+		heroLede:
+			"面向多团队组织的 Zeta 企业方案：一个虚拟本地 provider、每人独立 scoped key、团队/orgUnit 配额，以及只向领导暴露聚合结果的 Work 报告。provider credential 留在服务端，personal 不进入企业视图。",
+		heroTags: [
+			"企业 Hub · 1.6.0 规划 / 预览",
+			"统一模型入口",
+			"按人分 key",
+			"Work 报告与领导聚合",
+		],
+		primaryCta: "申请测试",
+		secondaryCta: "查看部署路径",
+		previewTag: "1.6.0 规划 / 预览",
+		previewTitle: "企业 Hub 尚未全面上线。",
+		previewBody:
+			"本页描述 1.6.0 企业线的规划与预览；阶段 1 的小团队直连作为前置路径公开，测试申请通过官方 GitHub 组织联系。页面不构成价格、SLA、响应时间或“已上线”承诺。",
+		fitNum: "01",
+		fitTitle: "先判断你需不需要企业 Hub。",
+		fitSub:
+			"企业 Hub 不是所有 Zeta 用户的默认组件；个人开发者与局域网小团队通常不需要它。",
+		fitCards: [
+			{
+				tag: "不需要企业 Hub",
+				title: "个人 / 局域网小团队",
+				body: "个人开发者、单机或小团队通常直接使用本地 zetacode serve + SQLite；不需要部署企业 Hub，也不需要 Go 或 PostgreSQL。",
+				note: "默认路径：本地 serve",
+				quiet: true,
+			},
+			{
+				tag: "需要企业 Hub",
+				title: "多团队 / 多级汇报",
+				body: "多团队、多级汇报、复杂网关、需要统一 key/用量/配额，且领导只看聚合报告、IT 统一管理密钥的组织。",
+				note: "目标：企业内网控制面",
+				quiet: false,
+			},
+		],
+		capNum: "02",
+		capTitle: "核心能力",
+		capSub:
+			"企业 Hub 是控制面，不是另一个公网模型中转，也不是 Zeta agent runtime 的替代品。",
+		capabilities: [
+			{
+				idx: "01",
+				title: "虚拟本地 provider",
+				body: "客户端只配置一个 Hub base URL；每人一把独立 scoped key。key 映射到 principal、team/orgUnit、模型/媒体权限与配额，本身不是 provider credential。",
+			},
+			{
+				idx: "02",
+				title: "团队与 orgUnit 权限",
+				body: "按团队/orgUnit 配置模型、图片/视频/媒体权限与配额；父级 scope 只能在自身权限与剩余额度内创建子 key，不能越权扩大。",
+			},
+			{
+				idx: "03",
+				title: "IT 管理面",
+				body: "IT/运维负责 key 的创建、轮换与撤销；领导只接收聚合报告，不接触 key 或 secret，也不需要进入密钥管理界面。",
+			},
+			{
+				idx: "04",
+				title: "Work 合作报告",
+				body: "Work 报告是唯一进入企业聚合的合作来源；personal 内容与报告永不上报。模板覆盖日/周/月/季/年/年终，零 token；可选 Work agent 叙事报告。",
+			},
+			{
+				idx: "05",
+				title: "用量与配额同源",
+				body: "每次请求写入不可变 usage event，按 key → principal → team → orgUnit 聚合；配额执行与用量报告共用同一套归属记录。",
+			},
+		],
+		reportNum: "03",
+		reportTitle: "报告与聚合",
+		reportSub:
+			"先有可复现的模板快照，再按需要叠加叙事；领导看到的是聚合，不是原始对话。",
+		reportCards: [
+			{
+				tag: "零 token 模板",
+				title: "日 / 周 / 月 / 季 / 年 / 年终",
+				body: "由既有 Work 记录生成固定模板快照，不额外调用模型，不消耗 token；适合作为周会、月报与年终汇总的底稿。",
+			},
+			{
+				tag: "可选叙事",
+				title: "Work agent 叙事报告",
+				body: "需要时由 Work agent 把聚合结果写成叙事报告；模板快照仍是默认、可复现的底稿，叙事层不改变原始归属。",
+			},
+			{
+				tag: "隐私边界",
+				title: "personal 永不上报",
+				body: "personal 内容、个人报告与个人对话不进入企业 Hub、用量账本或领导视图；只有 Work 报告进入合作聚合。",
+			},
+		],
+		deployNum: "04",
+		deployTitle: "部署路径",
+		deploySub:
+			"从局域网小团队直连，到 1.6.0 企业内网 Hub；Hub 是独立部署目标，不塞进本地 serve 或 Terminal。",
+		flow: {
+			client: {
+				tag: "客户端",
+				title: "每人 scoped key",
+				body: "一个 base URL；key 只代表访问范围与配额。",
+			},
+			hub: {
+				tag: "企业内网 Hub",
+				title: "虚拟 provider / 配额 / 用量",
+				body: "Go + PostgreSQL；密钥分发、用量/配额、多级聚合。",
+			},
+			provider: {
+				tag: "Provider",
+				title: "credential 留在服务端",
+				body: "模型/媒体 provider 的凭据不下发到客户端。",
+			},
+		},
+		stages: [
+			{
+				stage: "阶段 1",
+				status: "前置路径",
+				title: "小团队直连",
+				body: "本地 TypeScript/SQLite zetacode serve，不要求中枢；适合局域网小团队、单人开发与快速验证。测试申请通过官方 GitHub 组织联系。",
+				bullets: ["本地 serve + SQLite", "无需 Go / PostgreSQL", "不默认接入企业 Hub"],
+				foot: "定位：小团队 / 局域网",
+				preview: false,
+			},
+			{
+				stage: "阶段 2",
+				status: "1.6.0 规划 / 预览",
+				title: "企业内网 Hub",
+				body: "Go + PostgreSQL 的独立 Hub，负责密钥分发、用量/配额与多级聚合；部署在企业内网，是企业内部中转站，不是公网 relay。",
+				bullets: ["Go 数据面 + PostgreSQL", "按人分 key / 团队配额", "多级 Work 报告聚合"],
+				foot: "定位：多团队 / 多级汇报 / 复杂网关",
+				preview: true,
+			},
+		],
+		secNum: "05",
+		secTitle: "安全与边界",
+		secSub:
+			"把“谁能发 key、谁能看报告、历史怎么归属”写死，而不是靠口头约定。",
+		security: [
+			{
+				title: "Provider credential 不下发",
+				body: "provider credential 只留在认证 broker/Hub 服务端；客户端拿到的是 Hub scoped key，不是上游模型密钥。",
+			},
+			{
+				title: "Key 只存哈希 / 引用",
+				body: "Hub 侧只保存 key 哈希或不可逆引用；明文 key 仅在创建时展示一次，轮换与撤销都是显式操作。",
+			},
+			{
+				title: "单一 team/owner 归属",
+				body: "每把 key 恰好属于一个 team/orgUnit 和一个 owner；需要换团队时撤销旧 key、签发新 key，不做静默改归属。",
+			},
+			{
+				title: "历史用量按事件归属",
+				body: "每次请求写入不可变 usage event，按请求时的 team/orgUnit 记录；后续移动或轮换不改写历史。",
+			},
+			{
+				title: "领导只看聚合",
+				body: "领导按 scope 查看聚合报告；key 清单与 secret 管理属于 IT/运维管理面。personal 内容/报告不进入领导视图。",
+			},
+		],
+		ctaKicker: "下一步",
+		ctaTitle: "把团队规模、现有模型接入方式和合规要求发给我们。",
+		ctaBody:
+			"企业评估、部署与支持按项目报价；商业打包按团队/部署单独评估。目前只通过 Linxira 官方 GitHub 组织（Discussions / org）联系，不提供专用商务邮箱或表单，也不在页面公布价格；专用测试申请入口待自有域名、服务器与邮箱就绪后开放。",
+		ctaPrimary: "申请测试 / 联系我们",
+		ctaSecondary: "返回 Zeta 首页",
+		ctaNote:
+			"本页不构成价格、SLA、响应时间、客户案例或交付承诺；企业 Hub 以 1.6.0 规划 / 预览为准。法律主体、DPA、数据驻留、服务条款与 Hub 许可证待定。",
+		checklistTitle: "评估时建议说明",
+		checklist: [
+			"团队规模与汇报层级",
+			"现有 provider / 网关接入方式",
+			"是否需要图片、视频等媒体权限",
+			"Work 报告模板、保留周期与合规要求",
+			"部署在何处的企业内网",
+		],
+		footnote:
+			"Zeta 企业 Hub 为 1.6.0 企业线的规划 / 预览；阶段 1 的本地 serve 路径保持 TypeScript + SQLite。企业 Hub 的安全与归属边界以 1.6.0 规划 / 预览说明为准。",
+	},
+	en: {
+		title: "Enterprise AI Control Plane — Zeta Solutions",
+		description:
+			"Zeta's enterprise AI control plane: one model entry point, per-person scoped keys, team quotas, Work reporting, and leader aggregation. Enterprise Hub is planned / preview for 1.6.0 and not generally available; the phase 1 small-team direct path is public as a precursor.",
+		kicker: "ZETA · ENTERPRISE AI CONTROL PLANE",
+		heroLead: "An enterprise AI control plane,",
+		heroAccent: "one place for model access, keys and usage.",
+		heroLede:
+			"Zeta's enterprise offering for multi-team organizations: a virtual local provider, one scoped key per person, team/orgUnit quotas, and Work reports that expose only aggregated results to leaders. Provider credentials stay server-side; personal content never enters the enterprise view.",
+		heroTags: [
+			"Enterprise Hub · 1.6.0 planned / preview",
+			"One model entry point",
+			"Per-person keys",
+			"Work reports & leader aggregation",
+		],
+		primaryCta: "Request a test",
+		secondaryCta: "See deployment paths",
+		previewTag: "1.6.0 PLANNED / PREVIEW",
+		previewTitle: "Enterprise Hub is not generally available.",
+		previewBody:
+			"This page describes the planned and preview capabilities of the 1.6.0 enterprise line. The phase 1 small-team direct path is public as a precursor; test requests go through the official GitHub organization. This page is not a price, SLA, response-time or general-availability commitment.",
+		fitNum: "01",
+		fitTitle: "First, decide whether you need Enterprise Hub.",
+		fitSub:
+			"Enterprise Hub is not part of every Zeta deployment. Individual developers and small LAN teams usually do not need it.",
+		fitCards: [
+			{
+				tag: "No Enterprise Hub needed",
+				title: "Individuals / small LAN teams",
+				body: "Individual developers, single-machine users and small teams usually use local zetacode serve + SQLite directly. They do not need to deploy Enterprise Hub, Go or PostgreSQL.",
+				note: "Default path: local serve",
+				quiet: true,
+			},
+			{
+				tag: "Enterprise Hub fits",
+				title: "Multiple teams / multi-level reporting",
+				body: "Organizations with multiple teams, multi-level reporting, complex gateways, a need for unified keys/usage/quota, leader-only aggregate reports, and a central IT key-management plane.",
+				note: "Target: enterprise-internal control plane",
+				quiet: false,
+			},
+		],
+		capNum: "02",
+		capTitle: "Core capabilities",
+		capSub:
+			"Enterprise Hub is a control plane — not another public model relay, and not a replacement for the Zeta agent runtime.",
+		capabilities: [
+			{
+				idx: "01",
+				title: "Virtual local provider",
+				body: "Clients configure one Hub base URL; each person gets a scoped key. The key maps to a principal, team/orgUnit, model/media entitlements and quota. It is never a provider credential.",
+			},
+			{
+				idx: "02",
+				title: "Team and orgUnit entitlements",
+				body: "Configure model, image/video/media permissions and quotas by team/orgUnit. A parent scope can create child keys only within its own entitlements and remaining quota; it cannot broaden them.",
+			},
+			{
+				idx: "03",
+				title: "IT management plane",
+				body: "IT/operations owns key creation, rotation and revocation. Leaders receive aggregate reports only; they do not touch keys or secrets and do not need access to the secret-management UI.",
+			},
+			{
+				idx: "04",
+				title: "Work reporting",
+				body: "Work reporting is the only cooperation source that enters enterprise aggregation; personal content and reports are never reported. Templates cover daily/weekly/monthly/quarterly/annual/year-end snapshots with zero token cost; an optional Work agent narrative report can be added.",
+			},
+			{
+				idx: "05",
+				title: "Usage and quotas share one owner record",
+				body: "Every request writes an immutable usage event and rolls up by key → principal → team → orgUnit. Quota enforcement and usage reporting use the same ownership record.",
+			},
+		],
+		reportNum: "03",
+		reportTitle: "Reporting and aggregation",
+		reportSub:
+			"Start from a reproducible template snapshot, then add narrative when needed. Leaders see aggregates, not raw conversations.",
+		reportCards: [
+			{
+				tag: "Zero-token template",
+				title: "Daily / weekly / monthly / quarterly / annual / year-end",
+				body: "Generate fixed-template snapshots from existing Work records without an extra model call or token spend. They are suitable as the basis for team meetings, monthly reports and year-end summaries.",
+			},
+			{
+				tag: "Optional narrative",
+				title: "Work agent narrative report",
+				body: "When needed, a Work agent turns the aggregate into a narrative report. The template snapshot remains the default, reproducible basis; the narrative layer does not change attribution.",
+			},
+			{
+				tag: "Privacy boundary",
+				title: "Personal is never reported",
+				body: "Personal content, personal reports and personal conversations do not enter Enterprise Hub, the usage ledger or leader views. Only Work reports enter cooperation aggregation.",
+			},
+		],
+		deployNum: "04",
+		deployTitle: "Deployment paths",
+		deploySub:
+			"From a small-team direct setup to the 1.6.0 enterprise-internal Hub. The Hub is a separate deployment target, not part of local serve or Terminal.",
+		flow: {
+			client: {
+				tag: "Client",
+				title: "Per-person scoped key",
+				body: "One base URL; the key represents only access scope and quota.",
+			},
+			hub: {
+				tag: "Enterprise-internal Hub",
+				title: "Virtual provider / quota / usage",
+				body: "Go + PostgreSQL; key distribution, usage/quota and multi-level aggregation.",
+			},
+			provider: {
+				tag: "Provider",
+				title: "Credentials stay server-side",
+				body: "Model/media provider credentials are never sent to clients.",
+			},
+		},
+		stages: [
+			{
+				stage: "Phase 1",
+				status: "PRECURSOR PATH",
+				title: "Small-team direct",
+				body: "Local TypeScript/SQLite zetacode serve with no central service. Suitable for small LAN teams, individual development and quick validation. Test requests go through the official GitHub organization.",
+				bullets: ["Local serve + SQLite", "No Go / PostgreSQL required", "No default Enterprise Hub dependency"],
+				foot: "Fit: small teams / LAN",
+				preview: false,
+			},
+			{
+				stage: "Phase 2",
+				status: "1.6.0 PLANNED / PREVIEW",
+				title: "Enterprise-internal Hub",
+				body: "A separate Go + PostgreSQL Hub for key distribution, usage/quota and multi-level aggregation. It is deployed inside the enterprise network as an internal relay, not a public relay.",
+				bullets: ["Go data plane + PostgreSQL", "Per-person keys / team quotas", "Multi-level Work-report aggregation"],
+				foot: "Fit: multiple teams / multi-level reporting / complex gateways",
+				preview: true,
+			},
+		],
+		secNum: "05",
+		secTitle: "Security and boundaries",
+		secSub:
+			"Who can issue keys, who can see reports, and how history is attributed are fixed rules, not verbal agreements.",
+		security: [
+			{
+				title: "Provider credentials are never distributed",
+				body: "Provider credentials stay in the auth broker/Hub server. Clients receive a Hub scoped key, not an upstream model key.",
+			},
+			{
+				title: "Only key hashes / references at rest",
+				body: "The Hub stores only key hashes or non-reversible references. A plaintext key is shown once at creation; rotation and revocation are explicit actions.",
+			},
+			{
+				title: "One team and one owner per key",
+				body: "Every key belongs to exactly one team/orgUnit and one owner. Moving teams revokes the old key and issues a new one; there is no silent reassignment.",
+			},
+			{
+				title: "Usage is attributed at event time",
+				body: "Every request writes an immutable usage event with the team/orgUnit at request time. Later moves or rotations do not rewrite history.",
+			},
+			{
+				title: "Leaders see aggregates only",
+				body: "Leaders see aggregate reports for their scope. Key inventory and secret management belong to the IT/operations plane. Personal content and reports never enter leader views.",
+			},
+		],
+		ctaKicker: "Next step",
+		ctaTitle: "Tell us your team size, current model access path and compliance requirements.",
+		ctaBody:
+			"Evaluation, deployment and support are quoted per project; commercial packaging is assessed per team/deployment. Contact is through the official Linxira GitHub organization (Discussions / org) only. We do not provide a dedicated business email or form, and no prices are published on this page. A dedicated test-request entry point will open once our own domain, server and mailbox are ready.",
+		ctaPrimary: "Request a test / Contact us",
+		ctaSecondary: "Back to Zeta home",
+		ctaNote:
+			"This page is not a price, SLA, response-time, customer-case or delivery commitment. Enterprise Hub is planned / preview for 1.6.0. Legal entity, DPA, data residency, service terms and Hub licence remain pending.",
+		checklistTitle: "Useful details for an assessment",
+		checklist: [
+			"Team size and reporting levels",
+			"Current provider / gateway access path",
+			"Whether image, video or other media entitlements are needed",
+			"Work-report templates, retention period and compliance requirements",
+			"Where the enterprise-internal deployment will run",
+		],
+		footnote:
+			"Enterprise Hub is a planned / preview capability of the 1.6.0 enterprise line; the phase 1 local serve path stays on TypeScript + SQLite. Enterprise Hub security and ownership boundaries follow the 1.6.0 plan / preview description.",
+	},
+};
+
+const c = content[lang];
+---
+
+<ZetaLayoutV2
+	lang={lang}
+	title={c.title}
+	description={c.description}
+	active="enterprise"
+>
+	<div class="ent-page">
+	<section class="page-hero ent-hero">
+		<div class="container">
+			<div class="kicker">{c.kicker}</div>
+			<h1>{c.heroLead}<br /><span class="accent">{c.heroAccent}</span></h1>
+			<p class="lede">{c.heroLede}</p>
+			<div class="tag-row ent-tags">
+				{c.heroTags.map((tag) => <span class="tag">{tag}</span>)}
+			</div>
+			<div class="cta-row ent-hero__ctas">
+				<a class="cta primary" href={contactUrl} target="_blank" rel="noopener">{c.primaryCta} →</a>
+				<a class="cta ghost" href="#deployment">{c.secondaryCta} →</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="block ent-notice-block">
+		<div class="container">
+			<aside class="ent-notice">
+				<span class="ent-notice__tag">{c.previewTag}</span>
+				<div class="ent-notice__copy">
+					<strong>{c.previewTitle}</strong>
+					<p>{c.previewBody}</p>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="block" id="fit">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">{c.fitNum}</div>
+				<div>
+					<h2>{c.fitTitle}</h2>
+					<div class="sub">{c.fitSub}</div>
+				</div>
+			</div>
+			<div class="ent-fit">
+				{c.fitCards.map((card) => (
+					<article class:list={["ent-fit-card", { "ent-fit-card--quiet": card.quiet }]}>
+						<span class="ent-fit-card__tag">{card.tag}</span>
+						<h3>{card.title}</h3>
+						<p>{card.body}</p>
+						<div class="ent-fit-card__note">{card.note}</div>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="capabilities">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">{c.capNum}</div>
+				<div>
+					<h2>{c.capTitle}</h2>
+					<div class="sub">{c.capSub}</div>
+				</div>
+			</div>
+			<div class="grid-table">
+				{c.capabilities.map((cap) => (
+					<article class="grid-item ent-capability">
+						<div class="idx">{cap.idx}</div>
+						<h3>{cap.title}</h3>
+						<p>{cap.body}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="reporting">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">{c.reportNum}</div>
+				<div>
+					<h2>{c.reportTitle}</h2>
+					<div class="sub">{c.reportSub}</div>
+				</div>
+			</div>
+			<div class="ent-report">
+				{c.reportCards.map((card) => (
+					<article class="ent-report-card">
+						<span class="ent-report-card__tag">{card.tag}</span>
+						<h3>{card.title}</h3>
+						<p>{card.body}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="deployment">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">{c.deployNum}</div>
+				<div>
+					<h2>{c.deployTitle}</h2>
+					<div class="sub">{c.deploySub}</div>
+				</div>
+			</div>
+			<div class="ent-flow" aria-label={lang === "zh" ? "企业 Hub 数据路径" : "Enterprise Hub data path"}>
+				<div class="ent-flow__node">
+					<span>{c.flow.client.tag}</span>
+					<strong>{c.flow.client.title}</strong>
+					<p>{c.flow.client.body}</p>
+				</div>
+				<div class="ent-flow__arrow" aria-hidden="true">→</div>
+				<div class="ent-flow__node ent-flow__node--hub">
+					<span>{c.flow.hub.tag}</span>
+					<strong>{c.flow.hub.title}</strong>
+					<p>{c.flow.hub.body}</p>
+				</div>
+				<div class="ent-flow__arrow" aria-hidden="true">→</div>
+				<div class="ent-flow__node">
+					<span>{c.flow.provider.tag}</span>
+					<strong>{c.flow.provider.title}</strong>
+					<p>{c.flow.provider.body}</p>
+				</div>
+			</div>
+			<div class="ent-stages">
+				{c.stages.map((stage) => (
+					<article class:list={["ent-stage", { "ent-stage--preview": stage.preview }]}>
+						<div class="ent-stage__top">
+							<span class="ent-stage__stage">{stage.stage}</span>
+							<span class="ent-stage__status">{stage.status}</span>
+						</div>
+						<h3>{stage.title}</h3>
+						<p>{stage.body}</p>
+						<ul>
+							{stage.bullets.map((bullet) => <li>{bullet}</li>)}
+						</ul>
+						<div class="ent-stage__foot">{stage.foot}</div>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="security">
+		<div class="container">
+			<div class="section-head">
+				<div class="num">{c.secNum}</div>
+				<div>
+					<h2>{c.secTitle}</h2>
+					<div class="sub">{c.secSub}</div>
+				</div>
+			</div>
+			<div class="ent-boundaries">
+				{c.security.map((item) => (
+					<article class="ent-boundary">
+						<h3>{item.title}</h3>
+						<p>{item.body}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="block" id="contact">
+		<div class="container">
+			<div class="ent-cta-panel">
+				<div>
+					<div class="kicker">{c.ctaKicker}</div>
+					<h2>{c.ctaTitle}</h2>
+					<p>{c.ctaBody}</p>
+					<div class="ent-checklist">
+						<strong>{c.checklistTitle}</strong>
+						<ul>
+							{c.checklist.map((item) => <li>{item}</li>)}
+						</ul>
+					</div>
+				</div>
+				<div class="ent-cta-actions">
+					<a class="cta primary" href={contactUrl} target="_blank" rel="noopener">{c.ctaPrimary} →</a>
+					<a class="cta ghost" href={base + "/"}>{c.ctaSecondary} →</a>
+					<p class="ent-cta-note">{c.ctaNote}</p>
+				</div>
+			</div>
+			<p class="ent-footnote">{c.footnote}</p>
+		</div>
+	</section>
+	</div>
+</ZetaLayoutV2>
+
+<style>
+	.ent-hero .lede {
+		max-width: 64ch;
+	}
+	.ent-hero .ent-tags {
+		margin-top: 1.5rem;
+	}
+	.ent-hero__ctas {
+		margin-top: 1.6rem;
+	}
+	.ent-hero__ctas .cta.ghost,
+	.ent-cta-actions .cta.ghost {
+		color: var(--ink) !important;
+		background: transparent !important;
+		border-color: var(--line-2) !important;
+	}
+	.ent-hero__ctas .cta.ghost:hover,
+	.ent-cta-actions .cta.ghost:hover {
+		color: var(--brand-2) !important;
+		border-color: var(--brand-2) !important;
+	}
+	.ent-notice-block {
+		padding-top: 2.4rem;
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+	.ent-notice {
+		display: grid;
+		grid-template-columns: 9rem minmax(0, 1fr);
+		gap: 1.2rem;
+		align-items: start;
+		padding: 1.2rem 1.4rem;
+		border: 1px solid var(--line-2);
+		border-left: 3px solid var(--accent);
+		background: var(--panel);
+	}
+	.ent-notice__tag,
+	.ent-fit-card__tag,
+	.ent-report-card__tag,
+	.ent-stage__stage,
+	.ent-stage__status {
+		font-family: var(--mono);
+		font-size: .68rem;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+	}
+	.ent-notice__tag {
+		color: var(--brand-2);
+		border: 1px solid var(--line-2);
+		padding: .28rem .6rem;
+		white-space: nowrap;
+	}
+	.ent-notice__copy strong {
+		display: block;
+		margin-bottom: .35rem;
+		color: var(--ink);
+		font-size: .96rem;
+	}
+	.ent-notice__copy p {
+		margin: 0;
+		color: var(--muted);
+		font-size: .86rem;
+		line-height: 1.7;
+	}
+	.ent-fit {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: .9rem;
+	}
+	.ent-fit-card {
+		padding: 1.45rem 1.5rem;
+		border: 1px solid var(--line);
+		border-top: 2px solid var(--brand);
+		background: var(--panel);
+	}
+	.ent-fit-card--quiet {
+		border-top-color: var(--line-2);
+		background: color-mix(in oklab, var(--panel) 74%, transparent);
+	}
+	.ent-fit-card__tag {
+		color: var(--brand-2);
+	}
+	.ent-fit-card h3,
+	.ent-report-card h3,
+	.ent-stage h3,
+	.ent-boundary h3 {
+		margin: .7rem 0 .5rem;
+		font-size: 1.05rem;
+		font-weight: 650;
+		color: var(--ink);
+	}
+	.ent-fit-card p,
+	.ent-report-card p,
+	.ent-stage p,
+	.ent-boundary p {
+		margin: 0;
+		color: var(--muted);
+		font-size: .86rem;
+		line-height: 1.7;
+	}
+	.ent-fit-card__note {
+		margin-top: 1rem;
+		padding-top: .7rem;
+		border-top: 1px solid var(--line);
+		color: var(--faint);
+		font-family: var(--mono);
+		font-size: .68rem;
+		letter-spacing: .04em;
+	}
+	.ent-report {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: .9rem;
+	}
+	.ent-report-card {
+		padding: 1.35rem 1.4rem;
+		border: 1px solid var(--line);
+		background: var(--panel);
+	}
+	.ent-report-card__tag {
+		color: var(--brand-2);
+	}
+	.ent-flow {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr);
+		align-items: stretch;
+		gap: .7rem;
+		margin-bottom: 1rem;
+	}
+	.ent-flow__node {
+		padding: 1.1rem 1.2rem;
+		border: 1px solid var(--line);
+		background: var(--panel);
+	}
+	.ent-flow__node--hub {
+		border-color: var(--line-2);
+		background: linear-gradient(145deg, color-mix(in oklab, var(--brand) 13%, transparent), transparent 70%), var(--panel);
+	}
+	.ent-flow__node span {
+		display: block;
+		margin-bottom: .45rem;
+		color: var(--brand-2);
+		font-family: var(--mono);
+		font-size: .65rem;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+	}
+	.ent-flow__node strong {
+		display: block;
+		color: var(--ink);
+		font-size: .92rem;
+	}
+	.ent-flow__node p {
+		margin: .45rem 0 0;
+		color: var(--muted);
+		font-size: .8rem;
+		line-height: 1.6;
+	}
+	.ent-flow__arrow {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--brand-2);
+		font-family: var(--mono);
+		font-weight: 700;
+	}
+	.ent-stages {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: .9rem;
+	}
+	.ent-stage {
+		padding: 1.35rem 1.45rem;
+		border: 1px solid var(--line);
+		background: var(--panel);
+	}
+	.ent-stage--preview {
+		border-color: var(--line-2);
+		background: linear-gradient(150deg, color-mix(in oklab, var(--brand) 10%, transparent), transparent 70%), var(--panel);
+	}
+	.ent-stage__top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: .5rem .8rem;
+	}
+	.ent-stage__stage {
+		color: var(--brand-2);
+	}
+	.ent-stage__status {
+		color: var(--faint);
+		font-size: .62rem;
+	}
+	.ent-stage h3 {
+		font-size: 1.15rem;
+	}
+	.ent-stage ul {
+		margin: .8rem 0 0;
+		padding-left: 1.1rem;
+		color: var(--muted);
+		font-size: .84rem;
+		line-height: 1.75;
+	}
+	.ent-stage__foot {
+		margin-top: 1rem;
+		padding-top: .7rem;
+		border-top: 1px solid var(--line);
+		color: var(--faint);
+		font-family: var(--mono);
+		font-size: .68rem;
+	}
+	.ent-boundaries {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: .9rem;
+	}
+	.ent-boundary {
+		padding: 1.2rem 1.35rem;
+		border: 1px solid var(--line);
+		border-left: 2px solid var(--brand-2);
+		background: var(--panel);
+	}
+	.ent-boundary:last-child {
+		grid-column: 1 / -1;
+	}
+	.ent-cta-panel {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+		gap: clamp(1.5rem, 4vw, 3rem);
+		align-items: start;
+		padding: clamp(1.5rem, 4vw, 2.5rem);
+		border: 1px solid var(--line-2);
+		background: linear-gradient(145deg, color-mix(in oklab, var(--brand) 12%, transparent), transparent 62%), var(--panel);
+	}
+	.ent-cta-panel h2 {
+		margin: 0 0 .8rem;
+		font-size: clamp(1.5rem, 3vw, 2.2rem);
+		font-weight: 750;
+		letter-spacing: -.02em;
+		color: var(--ink);
+	}
+	.ent-cta-panel p {
+		margin: 0;
+		color: var(--muted);
+		font-size: .88rem;
+		line-height: 1.75;
+	}
+	.ent-checklist {
+		margin-top: 1.2rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+	}
+	.ent-checklist strong {
+		display: block;
+		margin-bottom: .5rem;
+		color: var(--ink);
+		font-family: var(--mono);
+		font-size: .7rem;
+		letter-spacing: .06em;
+	}
+	.ent-checklist ul {
+		margin: 0;
+		padding-left: 1.1rem;
+		color: var(--muted);
+		font-size: .82rem;
+		line-height: 1.75;
+	}
+	.ent-cta-actions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: .8rem;
+	}
+	.ent-cta-actions .cta {
+		width: 100%;
+		justify-content: center;
+	}
+	.ent-cta-note {
+		padding-top: .3rem;
+		color: var(--faint);
+		font-size: .76rem;
+		line-height: 1.65;
+	}
+	.ent-footnote {
+		margin: 1rem 0 0;
+		color: var(--faint);
+		font-size: .76rem;
+		line-height: 1.7;
+	}
+	@media (max-width: 900px) {
+		.ent-fit,
+		.ent-stages,
+		.ent-cta-panel {
+			grid-template-columns: 1fr;
+		}
+		.ent-report {
+			grid-template-columns: 1fr;
+		}
+		.ent-flow {
+			grid-template-columns: 1fr;
+		}
+		.ent-flow__arrow {
+			justify-content: flex-start;
+			padding-left: 1rem;
+		}
+		.ent-boundaries {
+			grid-template-columns: 1fr;
+		}
+		.ent-boundary:last-child {
+			grid-column: auto;
+		}
+	}
+	@media (max-width: 680px) {
+		.ent-notice {
+			grid-template-columns: 1fr;
+			gap: .7rem;
+		}
+		.ent-notice__tag {
+			justify-self: start;
+		}
+	}
+
+	/* Type pass: +2px across the enterprise page for 1080p legibility. */
+	.ent-page .kicker {
+		font-size: .845rem;
+	}
+	.ent-page .page-hero h1 {
+		font-size: clamp(2.55rem, 6.35vw, 4.95rem);
+	}
+	.ent-page .page-hero .lede {
+		font-size: 1.075rem;
+	}
+	.ent-page .tag {
+		font-size: .905rem;
+	}
+	.ent-page .cta {
+		height: 46px;
+		font-size: .84rem;
+	}
+	.ent-page .section-head .num {
+		font-size: .95rem;
+	}
+	.ent-page .section-head h2 {
+		font-size: clamp(1.925rem, 3.75vw, 2.95rem);
+	}
+	.ent-page .section-head .sub {
+		font-size: 1.045rem;
+	}
+	.ent-page .grid-item .idx {
+		font-size: .845rem;
+	}
+	.ent-page .grid-item h3 {
+		font-size: 1.125rem;
+	}
+	.ent-page .grid-item p {
+		font-size: .985rem;
+	}
+	.ent-page .ent-notice__tag,
+	.ent-page .ent-fit-card__tag,
+	.ent-page .ent-report-card__tag,
+	.ent-page .ent-stage__stage,
+	.ent-page .ent-stage__status {
+		font-size: .805rem;
+	}
+	.ent-page .ent-stage__status {
+		font-size: .745rem;
+	}
+	.ent-page .ent-notice__copy strong {
+		font-size: 1.085rem;
+	}
+	.ent-page .ent-notice__copy p {
+		font-size: .985rem;
+	}
+	.ent-page .ent-fit-card h3,
+	.ent-page .ent-report-card h3,
+	.ent-page .ent-boundary h3 {
+		font-size: 1.175rem;
+	}
+	.ent-page .ent-stage h3 {
+		font-size: 1.275rem;
+	}
+	.ent-page .ent-fit-card p,
+	.ent-page .ent-report-card p,
+	.ent-page .ent-stage p,
+	.ent-page .ent-boundary p {
+		font-size: .985rem;
+	}
+	.ent-page .ent-fit-card__note {
+		font-size: .805rem;
+	}
+	.ent-page .ent-flow__node span {
+		font-size: .775rem;
+	}
+	.ent-page .ent-flow__node strong {
+		font-size: 1.045rem;
+	}
+	.ent-page .ent-flow__node p {
+		font-size: .925rem;
+	}
+	.ent-page .ent-stage ul {
+		font-size: .965rem;
+	}
+	.ent-page .ent-stage__foot {
+		font-size: .805rem;
+	}
+	.ent-page .ent-cta-panel h2 {
+		font-size: clamp(1.625rem, 3.15vw, 2.35rem);
+	}
+	.ent-page .ent-cta-panel p {
+		font-size: 1.005rem;
+	}
+	.ent-page .ent-checklist strong {
+		font-size: .825rem;
+	}
+	.ent-page .ent-checklist ul {
+		font-size: .945rem;
+	}
+	.ent-page .ent-cta-note,
+	.ent-page .ent-footnote {
+		font-size: .885rem;
+	}
+	@media (max-width: 520px) {
+		.ent-page .page-hero h1 {
+			font-size: clamp(2rem, 8.5vw, 2.6rem);
+		}
+		.ent-page .section-head h2 {
+			font-size: 1.65rem;
+		}
+		.ent-page .ent-cta-panel h2 {
+			font-size: 1.45rem;
+		}
+	}
+</style>

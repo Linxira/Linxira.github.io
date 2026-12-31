@@ -7,19 +7,20 @@ interface Props {
 	lang: "zh" | "en";
 	title: string;
 	description: string;
-	active: "home" | "features" | "ecosystem";
+	active: "home" | "features" | "ecosystem" | "enterprise";
+	noindex?: boolean;
 }
-const { lang, title, description, active } = Astro.props;
+const { lang, title, description, active, noindex = false } = Astro.props;
 const zh = lang === "zh";
 const copy = zh
 	? {
-			navHome: "首页", navFeatures: "特性", navEcosystem: "生态",
+			navHome: "首页", navFeatures: "特性", navEcosystem: "生态", navEnterprise: "企业",
 			themeBtn: "深浅切换",
 			footCopy: "© 2026 Zeta · Linxira-OS",
 			footOrg: "Linxira", footGitHub: "GitHub",
 	  }
 	: {
-			navHome: "Home", navFeatures: "Features", navEcosystem: "Ecosystem",
+			navHome: "Home", navFeatures: "Features", navEcosystem: "Ecosystem", navEnterprise: "Enterprise",
 			themeBtn: "Theme",
 			footCopy: "© 2026 Zeta · Linxira-OS",
 			footOrg: "Linxira", footGitHub: "GitHub",
@@ -33,6 +34,7 @@ const base = zh ? "/zeta/zh" : "/zeta/en";
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>{title}</title>
 	<meta name="description" content={description}>
+	{noindex && <meta name="robots" content="noindex,nofollow" />}
 	<meta property="og:site_name" content="Zeta">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content={title}>
@@ -748,6 +750,32 @@ const base = zh ? "/zeta/zh" : "/zeta/en";
 			.page-hero { padding: 4rem 0 2.8rem; }
 			.page-hero::after { display: none; }
 		}
+
+		/* Mobile sub-nav: the later instrument layer must not pin the
+		   wrapped two-row nav to a single-row height. */
+		@media (max-width: 720px) {
+			.v2nav-inner {
+				height: auto;
+				gap: .8rem;
+				flex-wrap: wrap;
+				padding: .55rem 5vw;
+			}
+			.v2-links {
+				order: 3;
+				width: 100%;
+				margin: 0;
+				gap: .2rem;
+			}
+			.v2-links a {
+				padding: .32rem .7rem;
+				font-size: .78rem;
+			}
+		}
+
+		/* The shared button skin sets brand-ink on every .cta; ghost
+		   buttons need the normal text color, not the primary label color. */
+		.cta.ghost { color: var(--ink) !important; }
+		.cta.ghost:hover { color: var(--brand-2) !important; }
 	</style>
 
 </head>
@@ -766,6 +794,7 @@ const base = zh ? "/zeta/zh" : "/zeta/en";
 						<a href={base + "/"} class:list={{ active: active === "home" }}>{copy.navHome}</a>
 						<a href={base + "/features/"} class:list={{ active: active === "features" }}>{copy.navFeatures}</a>
 						<a href={base + "/ecosystem/"} class:list={{ active: active === "ecosystem" }}>{copy.navEcosystem}</a>
+						<a href={base + "/enterprise/"} class:list={{ active: active === "enterprise" }}>{copy.navEnterprise}</a>
 					</nav>
 					<div class="v2-right">
 						<a class="gh" href="https://github.com/Linxira/linxira-zeta" target="_blank" rel="noopener" aria-label="GitHub">
